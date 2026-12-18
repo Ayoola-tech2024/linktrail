@@ -1,17 +1,21 @@
 import { z } from "zod";
 
 const ServerEnvSchema = z.object({
-  NEXT_PUBLIC_SUPABASE_URL: z
+  DATABASE_URL: z
     .string()
-    .url("NEXT_PUBLIC_SUPABASE_URL must be a valid URL"),
-  SUPABASE_SERVICE_ROLE_KEY: z
-    .string()
-    .min(1, "SUPABASE_SERVICE_ROLE_KEY is required"),
+    .min(1, "DATABASE_URL is required")
+    .refine(
+      (val) => val.startsWith("postgres://") || val.startsWith("postgresql://"),
+      { message: "DATABASE_URL must be a valid PostgreSQL connection string" }
+    ),
   ADMIN_PASSWORD: z.string().min(1, "ADMIN_PASSWORD is required"),
   TELEGRAM_BOT_TOKEN: z.string().optional().default(""),
   TELEGRAM_CHAT_ID: z.string().optional().default(""),
   DISCORD_WEBHOOK_URL: z.string().optional().default(""),
-  ALLOWED_ORIGINS: z.string().optional().default("http://localhost:3000"),
+  ALLOWED_ORIGINS: z
+    .string()
+    .optional()
+    .default("http://localhost:3000,https://linktrail.damisile.name.ng"),
 });
 
 export type ServerEnv = z.infer<typeof ServerEnvSchema>;
@@ -28,8 +32,7 @@ export function getServerEnv(): ServerEnv {
   }
 
   const parsed = ServerEnvSchema.safeParse({
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    DATABASE_URL: process.env.DATABASE_URL,
     ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
     TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN,
     TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID,
@@ -49,10 +52,29 @@ export function getServerEnv(): ServerEnv {
 }
 
 /**
+ * Returns the Neon DATABASE_URL for database-only routes that don't require
+ * ADMIN_PASSWORD (e.g. /r/[slug] and /api/event).
+ */
+export function getDatabaseUrl(): string {
+  const url = process.env.DATABASE_URL?.trim();
+  if (
+    !url ||
+    (!url.startsWith("postgres://") && !url.startsWith("postgresql://"))
+  ) {
+    throw new Error(
+      "DATABASE_URL is missing or must be a valid PostgreSQL connection string"
+    );
+  }
+  return url;
+}
+
+/**
  * Parses ALLOWED_ORIGINS into a normalized list of origin strings.
  */
 export function getAllowedOrigins(): string[] {
-  const raw = process.env.ALLOWED_ORIGINS ?? "http://localhost:3000";
+  const raw =
+    process.env.ALLOWED_ORIGINS ??
+    "http://localhost:3000,https://linktrail.damisile.name.ng";
   return raw
     .split(",")
     .map((origin) => origin.trim())

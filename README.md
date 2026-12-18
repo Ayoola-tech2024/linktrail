@@ -66,7 +66,7 @@ Supabase PostgreSQL + Real-Time Alerts (Telegram / Discord) + /admin Timeline
 ## Tech Stack
 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router, TypeScript, Tailwind CSS)
-- **Database:** [Supabase](https://supabase.com/) (PostgreSQL + Row Level Security)
+- **Database:** [Neon](https://neon.tech/) (Serverless PostgreSQL)
 - **Validation:** [Zod](https://zod.dev/)
 - **Notifications:** Telegram Bot API & Discord Webhooks
 - **Deployment:** Vercel Edge / Serverless
@@ -91,10 +91,9 @@ cp .env.example .env.local
 
 | Variable | Required | Description |
 | :--- | :---: | :--- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Your Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-only Supabase Service Role key (never expose to client) |
+| `DATABASE_URL` | Yes | Your Neon PostgreSQL connection string (`?sslmode=require`) |
 | `ADMIN_PASSWORD` | Yes | Password protecting the `/admin` dashboard and link mutations |
-| `ALLOWED_ORIGINS` | Yes | Comma-separated origins permitted to post to `/api/event` |
+| `ALLOWED_ORIGINS` | Yes | Comma-separated origins permitted to post to `/ingest` & `/api/event` |
 | `TELEGRAM_BOT_TOKEN` | No | Telegram bot token for instant high-intent alerts |
 | `TELEGRAM_CHAT_ID` | No | Target Telegram chat/channel ID |
 | `DISCORD_WEBHOOK_URL` | No | Optional Discord webhook URL for notifications |

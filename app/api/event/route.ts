@@ -1,9 +1,9 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { isBotUserAgent, parseDevice } from "@/lib/bot";
 import { buildCorsHeaders, isOriginAllowed } from "@/lib/cors";
+import { getDb } from "@/lib/db";
 import { dispatchAlert } from "@/lib/notify";
 import { decodeEdgeHeader } from "@/lib/redirect";
-import { getSupabaseAdmin } from "@/lib/supabase";
 import { EventIngestSchema } from "@/lib/types";
 
 const MAX_PAYLOAD_BYTES = 32 * 1024; // 32 KB
@@ -77,11 +77,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let supabase;
+  let sql;
   try {
-    supabase = getSupabaseAdmin();
+    sql = getDb();
   } catch (err) {
-    console.error("Supabase configuration error in /api/event:", err);
+    console.error("Database configuration error in /api/event:", err);
     return NextResponse.json(
       { error: "Service unavailable" },
       { status: 503, headers: corsHeaders }
@@ -109,32 +109,44 @@ export async function POST(request: NextRequest) {
 
   after(async () => {
     try {
-      // Attempt to stitch link_id from the session's initial link_click event
-      const { data: initialClick } = await supabase
-        .from("events")
-        .select("link_id")
-        .eq("session_id", session_id)
-        .not("link_id", "is", null)
-        .order("created_at", { ascending: true })
-        .limit(1)
-        .maybeSingle();
+      const initialRows = (await sql`
+        select link_id
+        from public.events
+        where session_id = ${session_id}
+          and link_id is not null
+        order by created_at asc
+        limit 1
+      `) as { link_id: string | null }[];
 
-      const { error: insertError } = await supabase.from("events").insert({
-        session_id,
-        link_id: initialClick?.link_id ?? null,
-        event_name,
-        site: resolvedSite,
-        path: path ?? null,
-        properties,
-        country,
-        city,
-        device,
-        is_bot: isBot,
-      });
+      const linkId = initialRows[0]?.link_id ?? null;
+      const propertiesJson = JSON.stringify(properties ?? {});
 
-      if (insertError) {
-        console.error("Failed to persist event:", insertError);
-      }
+      await sql`
+        insert into public.events (
+          session_id,
+          link_id,
+          event_name,
+          site,
+          path,
+          properties,
+          country,
+          city,
+          device,
+          is_bot
+        )
+        values (
+          ${session_id},
+          ${linkId},
+          ${event_name},
+          ${resolvedSite},
+          ${path ?? null},
+          ${propertiesJson}::jsonb,
+          ${country},
+          ${city},
+          ${device},
+          ${isBot}
+        )
+      `;
 
       await dispatchAlert({
         eventName: event_name,
