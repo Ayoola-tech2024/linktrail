@@ -148,7 +148,7 @@ linktrail/
 - [x] **Phase 4:** Bot Filtering & Real-Time Alerts (`lib/bot.ts`, `lib/notify.ts`)
 - [x] **Phase 5:** Event Ingestion API (`app/api/event/route.ts`)
 - [x] **Phase 6:** Lightweight Embed Script (`public/t.js`) & Session Stitching
-- [ ] **Phase 7:** Auth & Security Hardening
-- [ ] **Phase 8:** Minimalist Dashboard (`/admin`)
+- [x] **Phase 7:** Auth & Security Hardening
+- [x] **Phase 8:** Minimalist Dashboard (`/admin`)
 - [ ] **Phase 9:** Custom Domain & Live Integration
 - [ ] **Phase 10:** Public Launch, Multi-User Expansion & Open-Source Packaging

@@ -3,6 +3,7 @@ import { isBotUserAgent, parseDevice } from "@/lib/bot";
 import { buildCorsHeaders, isOriginAllowed } from "@/lib/cors";
 import { getDb } from "@/lib/db";
 import { dispatchAlert } from "@/lib/notify";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { decodeEdgeHeader } from "@/lib/redirect";
 import { EventIngestSchema } from "@/lib/types";
 
@@ -30,6 +31,15 @@ export async function POST(request: NextRequest) {
   }
 
   const corsHeaders = buildCorsHeaders(origin);
+
+  const ip = getClientIp(request);
+  const rate = checkRateLimit(`event:${ip}`, 120, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests" },
+      { status: 429, headers: corsHeaders }
+    );
+  }
 
   const contentLengthHeader = request.headers.get("content-length");
   if (contentLengthHeader) {

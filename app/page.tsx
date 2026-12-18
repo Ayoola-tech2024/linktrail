@@ -63,9 +63,9 @@ const ROADMAP = [
   { phase: "04", title: "Bot Filtering & Alerts", status: "Done" },
   { phase: "05", title: "Event Ingestion API", status: "Done" },
   { phase: "06", title: "2 KB Embed Script (t.js)", status: "Done" },
-  { phase: "07", title: "Auth & Security Hardening", status: "Next" },
-  { phase: "08", title: "Minimalist /admin Dashboard", status: "Planned" },
-  { phase: "09", title: "Custom Domain & Live Integration", status: "Planned" },
+  { phase: "07", title: "Auth & Security Hardening", status: "Done" },
+  { phase: "08", title: "Minimalist /admin Dashboard", status: "Done" },
+  { phase: "09", title: "Custom Domain & Live Integration", status: "Next" },
   { phase: "10", title: "Open-Source & SaaS Packaging", status: "Planned" },
 ];
 
@@ -115,11 +115,18 @@ export default function Home() {
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <a
+              href="/admin"
+              id="nav-admin"
+              className="inline-flex h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3.5 text-sm font-medium text-slate-800 transition-all hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              Admin
+            </a>
+            <a
               href={GITHUB_URL}
               id="nav-github"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3.5 text-sm font-medium text-slate-800 transition-all hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="hidden h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3.5 text-sm font-medium text-slate-800 transition-all hover:bg-slate-50 sm:inline-flex dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               GitHub
             </a>
