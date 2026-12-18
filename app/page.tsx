@@ -147,54 +147,51 @@ export default function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <p className="animate-fade-up font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                Dub.co + PostHog Hybrid · {APP_DOMAIN}
+                Smart links + simple analytics
               </p>
               <h1 className="animate-fade-up-delay-1 mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.1] dark:text-slate-50">
-                See the full story after every click.
+                Know what happens after someone clicks your link.
               </h1>
               <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
-                Built for online stores, affiliates, creators, and product
-                teams—not just developers. LinkTrail pairs branded smart links
-                with a 1.9 KB privacy-safe script, turning every click into a
-                plain-English visitor timeline with zero complex setup.
+                Most link shorteners stop at the click. LinkTrail shows you who
+                came from your bio, store, or email—how far they scrolled, how
+                long they stayed, and sends you a ping when they take action.
               </p>
 
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#quickstart"
+                  href="/signup"
                   id="hero-quickstart-cta"
                   data-pl-event="cta_quickstart"
                   className="inline-flex h-11 items-center justify-center rounded-lg bg-slate-900 px-5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
                 >
-                  Start in 60 Seconds
+                  Create Free Account
                 </a>
                 <a
-                  href={GITHUB_URL}
+                  href="#quickstart"
                   id="hero-github-cta"
-                  data-pl-event="cta_github"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  data-pl-event="cta_setup"
                   className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-900/12 bg-white px-5 text-sm font-medium text-slate-800 transition-all hover:-translate-y-0.5 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  View Repository
+                  See How It Works
                 </a>
               </div>
 
               <dl className="animate-fade-up-delay-3 mt-10 grid grid-cols-3 gap-6 border-t border-slate-900/8 pt-6 dark:border-slate-800">
                 <div>
                   <dt className="text-xs text-slate-500 dark:text-slate-400">
-                    Embed footprint
+                    Script size
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    ~2 KB
+                    Under 2 KB
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-slate-500 dark:text-slate-400">
-                    Redirect status
+                    Setup time
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    HTTP 307
+                    ~1 min
                   </dd>
                 </div>
                 <div>
@@ -202,7 +199,7 @@ export default function Home() {
                     Bot filtering
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    Built-in
+                    Automatic
                   </dd>
                 </div>
               </dl>
@@ -222,14 +219,14 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                Architecture
+                How it works
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-                Three lightweight pieces, end-to-end visibility.
+                Three simple pieces, zero clutter.
               </h2>
               <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                No heavy analytics SDKs, no fragile UTM spreadsheets, and no
-                broken 1x1 tracking pixels.
+                No messy UTM spreadsheets, no bloated dashboards, and no broken
+                email tracking pixels.
               </p>
             </div>
 
@@ -269,14 +266,14 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                Platform Reality Check
+                Where it works
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-                Built for how external platforms actually work.
+                Made for the places you actually share links.
               </h2>
               <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                Closed social networks and email clients block scripts and proxy
-                images. LinkTrail adapts to each surface cleanly.
+                Social apps and email clients block normal tracking scripts.
+                LinkTrail handles each one without breaking your links.
               </p>
             </div>
 
