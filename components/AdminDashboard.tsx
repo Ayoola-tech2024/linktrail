@@ -64,8 +64,54 @@ export function AdminDashboard({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDestination, setEditDestination] = useState("");
   const [tourOpen, setTourOpen] = useState(false);
+  const [showEmbedCode, setShowEmbedCode] = useState(false);
+  const [linkQuery, setLinkQuery] = useState("");
+  const [timelineQuery, setTimelineQuery] = useState("");
+  const [timelineFilter, setTimelineFilter] = useState<
+    "all" | "conversions" | "clicks"
+  >("all");
+  const [timelinePage, setTimelinePage] = useState(1);
+  const [expandedSessions, setExpandedSessions] = useState<Record<string, boolean>>({});
 
+  const SESSIONS_PER_PAGE = 6;
   const tourStorageKey = `linktrail-tour-done-${embedKey || "admin"}`;
+
+  const filteredLinks = links.filter((link) => {
+    const q = linkQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      link.slug.toLowerCase().includes(q) ||
+      link.destination_url.toLowerCase().includes(q) ||
+      link.source_tag.toLowerCase().includes(q)
+    );
+  });
+
+  const filteredSessions = sessions.filter((session) => {
+    if (timelineFilter === "conversions" && !session.hasConversion) return false;
+    if (timelineFilter === "clicks" && !session.hasLinkClick) return false;
+    const q = timelineQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      session.location.toLowerCase().includes(q) ||
+      session.source.toLowerCase().includes(q) ||
+      session.device.toLowerCase().includes(q) ||
+      session.items.some((item) => item.sentence.toLowerCase().includes(q))
+    );
+  });
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredSessions.length / SESSIONS_PER_PAGE)
+  );
+  const safePage = Math.min(timelinePage, totalPages);
+  const paginatedSessions = filteredSessions.slice(
+    (safePage - 1) * SESSIONS_PER_PAGE,
+    safePage * SESSIONS_PER_PAGE
+  );
+
+  const toggleSessionExpand = (id: string) => {
+    setExpandedSessions((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -337,29 +383,40 @@ export function AdminDashboard({
         {/* 1-Click Embed Snippet */}
         <section
           data-tour="tour-embed"
-          className="rounded-xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/80"
+          className="rounded-xl border border-slate-900/10 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900/80"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 1-Click Website Embed Script
               </h2>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                Paste this into Shopify, WordPress, Webflow, Carrd, or Next.js to stitch sessions automatically.
+                Paste into Shopify, WordPress, Webflow, Carrd, or Next.js to track scrolls and clicks.
               </p>
             </div>
-            <button
-              type="button"
-              id="copy-embed-btn"
-              onClick={() => copyText("embed", embedSnippet)}
-              className="inline-flex h-8 items-center rounded-lg border border-slate-900/12 bg-slate-50 px-3 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              {copiedId === "embed" ? "Copied!" : "Copy Script Tag"}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowEmbedCode((prev) => !prev)}
+                className="inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              >
+                {showEmbedCode ? "Hide code" : "Show code"}
+              </button>
+              <button
+                type="button"
+                id="copy-embed-btn"
+                onClick={() => copyText("embed", embedSnippet)}
+                className="inline-flex h-8 items-center rounded-lg border border-slate-900/12 bg-slate-50 px-3 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              >
+                {copiedId === "embed" ? "Copied!" : "Copy Script Tag"}
+              </button>
+            </div>
           </div>
-          <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 px-4 py-2.5 font-mono text-xs text-teal-300">
-            <code>{embedSnippet}</code>
-          </pre>
+          {showEmbedCode && (
+            <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 px-4 py-2.5 font-mono text-xs text-teal-300">
+              <code>{embedSnippet}</code>
+            </pre>
+          )}
         </section>
 
         {/* Create Smart Link + Links Manager */}
@@ -480,22 +537,38 @@ export function AdminDashboard({
               data-tour="tour-links-list"
               className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80"
             >
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Smart Links
-                </h2>
-                <span className="font-mono text-xs text-slate-400">
-                  {links.length} total
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                    Smart Links
+                  </h2>
+                  <span className="font-mono text-xs text-slate-400">
+                    {filteredLinks.length}
+                  </span>
+                </div>
+                {links.length > 0 && (
+                  <input
+                    type="search"
+                    value={linkQuery}
+                    onChange={(e) => setLinkQuery(e.target.value)}
+                    placeholder="Filter links..."
+                    aria-label="Filter smart links"
+                    className="h-8 w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] px-3 text-xs text-slate-900 outline-none focus:border-teal-600 sm:w-48 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  />
+                )}
               </div>
 
               {links.length === 0 ? (
                 <p className="mt-6 rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
                   No links yet. Create your first Smart Link on the left!
                 </p>
+              ) : filteredLinks.length === 0 ? (
+                <p className="mt-6 rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                  No links match &ldquo;{linkQuery}&rdquo;.
+                </p>
               ) : (
-                <ul className="mt-4 divide-y divide-slate-900/8 dark:divide-slate-800">
-                  {links.map((link) => {
+                <ul className="mt-4 max-h-[380px] divide-y divide-slate-900/8 overflow-y-auto pr-1 dark:divide-slate-800">
+                  {filteredLinks.map((link) => {
                     const fullUrl = `${appOrigin}/r/${link.slug}`;
                     const isEditing = editingId === link.id;
                     return (
@@ -598,68 +671,209 @@ export function AdminDashboard({
           data-tour="tour-timelines"
           className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Plain-English Visitor Timelines
               </h2>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                Recent human sessions stitched across redirects and on-page behavior.
+                Consecutive scrolls &amp; read time are merged automatically so each visit stays easy to scan.
               </p>
             </div>
             <span className="font-mono text-xs text-slate-400">
-              {sessions.length} recent sessions
+              {filteredSessions.length} session{filteredSessions.length === 1 ? "" : "s"}
             </span>
           </div>
+
+          {sessions.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-900/8 pb-4 dark:border-slate-800">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    { id: "all", label: "All" },
+                    { id: "clicks", label: "Smart Links" },
+                    { id: "conversions", label: "Actions" },
+                  ] as const
+                ).map((chip) => {
+                  const active = timelineFilter === chip.id;
+                  return (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      onClick={() => {
+                        setTimelineFilter(chip.id);
+                        setTimelinePage(1);
+                      }}
+                      className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                        active
+                          ? "bg-slate-900 text-white dark:bg-teal-500 dark:text-slate-950"
+                          : "border border-slate-900/10 bg-slate-50 text-slate-600 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:text-slate-100"
+                      }`}
+                    >
+                      {chip.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <input
+                type="search"
+                value={timelineQuery}
+                onChange={(e) => {
+                  setTimelineQuery(e.target.value);
+                  setTimelinePage(1);
+                }}
+                placeholder="Search city, source, or page..."
+                aria-label="Search visitor timelines"
+                className="h-8 w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] px-3 text-xs text-slate-900 outline-none focus:border-teal-600 sm:w-56 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              />
+            </div>
+          )}
 
           {sessions.length === 0 ? (
             <p className="mt-6 rounded-lg border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
               No visitor sessions recorded yet. Share one of your Smart Links or embed <code className="font-mono">/s.js</code> to see live timelines here.
             </p>
+          ) : paginatedSessions.length === 0 ? (
+            <p className="mt-6 rounded-lg border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              No sessions match your current filter.
+            </p>
           ) : (
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {sessions.map((session) => (
-                <div
-                  key={session.sessionId}
-                  className="rounded-xl border border-slate-900/8 bg-[#FAFAF9] p-4 dark:border-slate-800 dark:bg-slate-950/70"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/8 pb-2.5 text-xs dark:border-slate-800">
-                    <span className="font-medium text-slate-900 dark:text-slate-100">
-                      {session.location} · {session.device}
-                    </span>
-                    <span className="rounded bg-teal-50 px-2 py-0.5 font-mono text-[11px] font-medium text-teal-700 dark:bg-teal-950/80 dark:text-teal-300">
-                      {session.source}
-                    </span>
-                  </div>
+            <>
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                {paginatedSessions.map((session) => {
+                  const isExpanded = Boolean(expandedSessions[session.sessionId]);
+                  const PREVIEW_COUNT = 3;
+                  const visibleItems = isExpanded
+                    ? session.items
+                    : session.items.slice(0, PREVIEW_COUNT);
+                  const hiddenCount = Math.max(
+                    0,
+                    session.items.length - PREVIEW_COUNT
+                  );
 
-                  <ol className="mt-3 space-y-2.5">
-                    {session.items.map((item) => (
-                      <li key={item.id} className="flex items-start gap-2.5 text-xs">
-                        <span className="mt-0.5 shrink-0 font-mono text-slate-400 dark:text-slate-500">
-                          {item.time}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p
-                            className={
-                              item.isConversion
-                                ? "font-semibold text-teal-700 dark:text-teal-300"
-                                : "text-slate-700 dark:text-slate-200"
-                            }
-                          >
-                            {item.sentence}
-                          </p>
-                          {item.detail && (
-                            <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">
-                              {item.detail}
-                            </p>
-                          )}
+                  return (
+                    <div
+                      key={session.sessionId}
+                      className="flex flex-col rounded-xl border border-slate-900/8 bg-[#FAFAF9] p-4 dark:border-slate-800 dark:bg-slate-950/70"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/8 pb-2.5 text-xs dark:border-slate-800">
+                        <div className="min-w-0">
+                          <span className="font-medium text-slate-900 dark:text-slate-100">
+                            {session.location}
+                          </span>
+                          <span className="ml-1.5 text-slate-400">
+                            · {session.device} · {session.lastTime}
+                          </span>
                         </div>
-                      </li>
-                    ))}
-                  </ol>
+                        <span className="rounded bg-teal-50 px-2 py-0.5 font-mono text-[11px] font-medium text-teal-700 dark:bg-teal-950/80 dark:text-teal-300">
+                          {session.source}
+                        </span>
+                      </div>
+
+                      {/* Quick scan summary pills */}
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
+                        <span className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          {session.rawEventCount} events
+                        </span>
+                        {session.maxScroll > 0 && (
+                          <span className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {session.maxScroll}% scroll
+                          </span>
+                        )}
+                        {session.totalDwellLabel && (
+                          <span className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {session.totalDwellLabel} read
+                          </span>
+                        )}
+                        {session.hasConversion && (
+                          <span className="rounded bg-teal-500/15 px-1.5 py-0.5 font-medium text-teal-700 dark:text-teal-300">
+                            Action taken
+                          </span>
+                        )}
+                      </div>
+
+                      <ol className="mt-3 space-y-2">
+                        {visibleItems.map((item) => (
+                          <li
+                            key={item.id}
+                            className="flex items-start gap-2.5 text-xs"
+                          >
+                            <span className="mt-0.5 shrink-0 font-mono text-slate-400 dark:text-slate-500">
+                              {item.time}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p
+                                className={
+                                  item.isConversion
+                                    ? "font-semibold text-teal-700 dark:text-teal-300"
+                                    : "text-slate-700 dark:text-slate-200"
+                                }
+                              >
+                                {item.sentence}
+                              </p>
+                              {item.detail && (
+                                <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">
+                                  {item.detail}
+                                </p>
+                              )}
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+
+                      {hiddenCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => toggleSessionExpand(session.sessionId)}
+                          className="mt-3 self-start text-xs font-medium text-teal-700 transition-colors hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+                        >
+                          {isExpanded
+                            ? "Show less"
+                            : `Show ${hiddenCount} more step${hiddenCount === 1 ? "" : "s"}`}
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {totalPages > 1 && (
+                <div className="mt-5 flex items-center justify-between border-t border-slate-900/8 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                  <span>
+                    Showing {(safePage - 1) * SESSIONS_PER_PAGE + 1}–
+                    {Math.min(
+                      safePage * SESSIONS_PER_PAGE,
+                      filteredSessions.length
+                    )}{" "}
+                    of {filteredSessions.length}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={safePage <= 1}
+                      onClick={() => setTimelinePage((p) => Math.max(1, p - 1))}
+                      className="rounded-md border border-slate-900/12 px-2.5 py-1 font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                    >
+                      Prev
+                    </button>
+                    <span className="font-mono">
+                      {safePage} / {totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={safePage >= totalPages}
+                      onClick={() =>
+                        setTimelinePage((p) => Math.min(totalPages, p + 1))
+                      }
+                      className="rounded-md border border-slate-900/12 px-2.5 py-1 font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                    >
+                      Next
+                    </button>
+                  </div>
                 </div>
-              ))}
-            </div>
+              )}
+            </>
           )}
         </section>
       </main>

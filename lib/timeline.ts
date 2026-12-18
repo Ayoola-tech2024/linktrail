@@ -26,9 +26,15 @@ export interface TimelineItem {
 export interface SessionNarrative {
   sessionId: string;
   startedAt: string;
+  lastTime: string;
   location: string;
   device: string;
   source: string;
+  rawEventCount: number;
+  hasConversion: boolean;
+  hasLinkClick: boolean;
+  maxScroll: number;
+  totalDwellLabel?: string;
   items: TimelineItem[];
 }
 
@@ -56,6 +62,12 @@ function formatDwell(ms: number): string {
 function formatLocation(city: string | null, country: string | null): string {
   const parts = [city, country].filter((p): p is string => Boolean(p && p.trim()));
   return parts.length > 0 ? parts.join(", ") : "Unknown location";
+}
+
+function parseScrollPct(eventName: string): number | null {
+  if (!eventName.startsWith("scroll_")) return null;
+  const num = Number(eventName.replace("scroll_", ""));
+  return Number.isFinite(num) ? num : null;
 }
 
 function describeEvent(ev: RawEventRow, isFirstPageview: boolean): TimelineItem {
@@ -87,12 +99,12 @@ function describeEvent(ev: RawEventRow, isFirstPageview: boolean): TimelineItem 
     };
   }
 
-  if (ev.event_name.startsWith("scroll_")) {
-    const pct = ev.event_name.replace("scroll_", "");
+  const pct = parseScrollPct(ev.event_name);
+  if (pct !== null) {
     return {
       id: ev.id,
       time,
-      sentence: `Scrolled ${pct}% down ${ev.path || "page"}`,
+      sentence: `Scrolled up to ${pct}% on ${ev.path || "page"}`,
       isConversion: false,
     };
   }
@@ -124,12 +136,13 @@ function describeEvent(ev: RawEventRow, isFirstPageview: boolean): TimelineItem 
 }
 
 /**
- * Groups chronological human events by session_id into plain-English timelines,
- * ordered by most recent activity first.
+ * Groups chronological human events by session_id into compact, plain-English
+ * timelines. Consecutive scroll milestones and dwell pings on the same page
+ * are merged so sessions stay clean and scannable instead of scrolling forever.
  */
 export function buildSessionTimelines(
   events: RawEventRow[],
-  maxSessions = 25
+  maxSessions = 30
 ): SessionNarrative[] {
   const bySession = new Map<string, RawEventRow[]>();
 
@@ -151,14 +164,76 @@ export function buildSessionTimelines(
     const first = sorted[0];
     const last = sorted[sorted.length - 1];
     let seenPageview = false;
+    let maxScroll = 0;
+    let totalDwellMs = 0;
+    let hasConversion = false;
+    let hasLinkClick = false;
 
-    const items = sorted.map((ev) => {
+    const compacted: {
+      ev: RawEventRow;
+      isFirstPv: boolean;
+      scrollPct: number | null;
+      dwellMs: number;
+    }[] = [];
+
+    for (const ev of sorted) {
+      if (ev.event_name === "link_click") hasLinkClick = true;
+
+      const scrollPct = parseScrollPct(ev.event_name);
+      if (scrollPct !== null) {
+        if (scrollPct > maxScroll) maxScroll = scrollPct;
+        const prev = compacted[compacted.length - 1];
+        if (
+          prev &&
+          prev.scrollPct !== null &&
+          (prev.ev.path || "/") === (ev.path || "/")
+        ) {
+          prev.scrollPct = Math.max(prev.scrollPct, scrollPct);
+          prev.ev = { ...prev.ev, event_name: `scroll_${prev.scrollPct}`, created_at: ev.created_at };
+          continue;
+        }
+        compacted.push({ ev, isFirstPv: false, scrollPct, dwellMs: 0 });
+        continue;
+      }
+
+      if (ev.event_name === "dwell") {
+        const ms =
+          typeof ev.properties?.dwell_ms === "number" ? ev.properties.dwell_ms : 0;
+        totalDwellMs += ms;
+        const prev = compacted[compacted.length - 1];
+        if (
+          prev &&
+          prev.ev.event_name === "dwell" &&
+          (prev.ev.path || "/") === (ev.path || "/")
+        ) {
+          prev.dwellMs += ms;
+          prev.ev = {
+            ...prev.ev,
+            created_at: ev.created_at,
+            properties: { ...(prev.ev.properties ?? {}), dwell_ms: prev.dwellMs },
+          };
+          continue;
+        }
+        compacted.push({ ev, isFirstPv: false, scrollPct: null, dwellMs: ms });
+        continue;
+      }
+
       const isFirstPv = ev.event_name === "pageview" && !seenPageview;
       if (ev.event_name === "pageview") seenPageview = true;
-      return describeEvent(ev, isFirstPv);
-    });
+      if (ev.event_name !== "pageview" && ev.event_name !== "link_click") {
+        hasConversion = true;
+      }
 
-    const sourceEvent = sorted.find((e) => e.link_source || e.properties?.source_tag);
+      compacted.push({ ev, isFirstPv, scrollPct: null, dwellMs: 0 });
+    }
+
+    const items = compacted.map((entry) =>
+      describeEvent(entry.ev, entry.isFirstPv)
+    );
+
+    const sourceEvent = sorted.find(
+      (e) => e.link_source || e.properties?.source_tag
+    );
     const source =
       sourceEvent?.link_source ||
       (typeof sourceEvent?.properties?.source_tag === "string"
@@ -168,9 +243,15 @@ export function buildSessionTimelines(
     narratives.push({
       sessionId,
       startedAt: last.created_at,
+      lastTime: formatTime(last.created_at),
       location: formatLocation(first.city, first.country),
       device: first.device || "Desktop",
       source,
+      rawEventCount: sorted.length,
+      hasConversion,
+      hasLinkClick,
+      maxScroll,
+      totalDwellLabel: totalDwellMs >= 1000 ? formatDwell(totalDwellMs) : undefined,
       items,
     });
   }
