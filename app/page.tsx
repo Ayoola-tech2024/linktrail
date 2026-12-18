@@ -65,8 +65,8 @@ const ROADMAP = [
   { phase: "06", title: "2 KB Embed Script (t.js)", status: "Done" },
   { phase: "07", title: "Auth & Security Hardening", status: "Done" },
   { phase: "08", title: "Minimalist /admin Dashboard", status: "Done" },
-  { phase: "09", title: "Custom Domain & Live Integration", status: "Next" },
-  { phase: "10", title: "Open-Source & SaaS Packaging", status: "Planned" },
+  { phase: "09", title: "Custom Domain & Live Integration", status: "Done" },
+  { phase: "10", title: "Open-Source & SaaS Packaging", status: "Done" },
 ];
 
 export default function Home() {
@@ -163,6 +163,7 @@ export default function Home() {
                 <a
                   href="#quickstart"
                   id="hero-quickstart-cta"
+                  data-pl-event="cta_quickstart"
                   className="inline-flex h-11 items-center justify-center rounded-lg bg-slate-900 px-5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
                 >
                   Start in 60 Seconds
@@ -170,6 +171,7 @@ export default function Home() {
                 <a
                   href={GITHUB_URL}
                   id="hero-github-cta"
+                  data-pl-event="cta_github"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-900/12 bg-white px-5 text-sm font-medium text-slate-800 transition-all hover:-translate-y-0.5 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"

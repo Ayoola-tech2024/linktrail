@@ -140,15 +140,58 @@ linktrail/
 
 ---
 
+## 1-Click Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAyoola-tech2024%2Flinktrail&env=DATABASE_URL,ADMIN_PASSWORD&project-name=linktrail&repository-name=linktrail)
+
+---
+
+## Framework Embed Snippets
+
+### Static HTML / Shopify / Webflow / Carrd
+```html
+<script src="https://linktrail.damisile.name.ng/s.js" defer></script>
+```
+
+### Next.js (App Router + First-Party Proxy)
+```ts
+// next.config.ts
+import { withLinkTrailRewrites } from "@linktrail/sdk/next";
+
+export default {
+  async rewrites() {
+    return [...withLinkTrailRewrites("https://linktrail.damisile.name.ng")];
+  },
+};
+```
+```tsx
+// app/layout.tsx
+<head>
+  <script src="/s.js" defer />
+</head>
+```
+
+### React / Vite / Vue / Svelte
+```html
+<!-- index.html / app.html -->
+<script src="https://linktrail.damisile.name.ng/s.js" defer></script>
+```
+```ts
+import { track } from "@linktrail/sdk";
+track("checkout_start", { plan: "pro" });
+```
+
+---
+
 ## 10-Phase Build Roadmap
 
 - [x] **Phase 1:** Repo Setup & Environment Configuration
-- [x] **Phase 2:** Database Schema & Indexes (`links`, `events`, RLS)
+- [x] **Phase 2:** Database Schema & Indexes (`links`, `events`, Neon PostgreSQL)
 - [x] **Phase 3:** Smart Redirect Engine (`app/r/[slug]/route.ts`)
 - [x] **Phase 4:** Bot Filtering & Real-Time Alerts (`lib/bot.ts`, `lib/notify.ts`)
-- [x] **Phase 5:** Event Ingestion API (`app/api/event/route.ts`)
-- [x] **Phase 6:** Lightweight Embed Script (`public/t.js`) & Session Stitching
+- [x] **Phase 5:** Event Ingestion API (`app/api/event/route.ts` + `/ingest`)
+- [x] **Phase 6:** Lightweight Embed Script (`public/t.js` + `/s.js`) & Session Stitching
 - [x] **Phase 7:** Auth & Security Hardening
 - [x] **Phase 8:** Minimalist Dashboard (`/admin`)
-- [ ] **Phase 9:** Custom Domain & Live Integration
-- [ ] **Phase 10:** Public Launch, Multi-User Expansion & Open-Source Packaging
+- [x] **Phase 9:** Custom Domain & Live Integration (`linktrail.damisile.name.ng`)
+- [x] **Phase 10:** Public Launch, Multi-User Schema & `@linktrail/sdk` Packaging

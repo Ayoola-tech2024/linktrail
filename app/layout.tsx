@@ -50,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script src="/s.js" defer />
       </head>
       <body className="min-h-full flex flex-col bg-[#FAFAF9] text-slate-900 selection:bg-teal-100 selection:text-teal-900 dark:bg-[#090D16] dark:text-slate-50 dark:selection:bg-teal-900/60 dark:selection:text-teal-100">
         {children}

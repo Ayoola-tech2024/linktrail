@@ -50,3 +50,20 @@ create index if not exists idx_events_created_desc
 
 create index if not exists idx_events_link_id
   on public.events(link_id);
+
+-- ============================================================================
+-- Phase 10: Multi-Tenant SaaS Readiness (Workspaces)
+-- ============================================================================
+create table if not exists public.workspaces (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text not null unique,
+  custom_domain text unique,
+  created_at timestamptz not null default now()
+);
+
+alter table public.links
+  add column if not exists workspace_id uuid references public.workspaces(id) on delete cascade;
+
+create index if not exists idx_links_workspace_id
+  on public.links(workspace_id);
