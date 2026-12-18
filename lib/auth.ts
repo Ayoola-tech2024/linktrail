@@ -172,9 +172,25 @@ export function verifySessionToken(token: string | undefined): boolean {
 }
 
 /**
- * Returns the authenticated user/admin session from cookies, or null.
+ * Returns the authenticated user (Neon Auth) or super-admin session, or null.
  */
 export async function getSession(): Promise<AuthSession | null> {
+  try {
+    const { auth } = await import("@/lib/auth/server");
+    const { data } = await auth.getSession();
+    if (data?.user) {
+      return {
+        userId: data.user.id,
+        email: data.user.email,
+        name: data.user.name || data.user.email,
+        role: "user",
+        exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+      };
+    }
+  } catch {
+    // Fall back to super-admin session cookie when Neon Auth is not configured
+  }
+
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   return parseSessionToken(token);

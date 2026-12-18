@@ -27,7 +27,7 @@ create table if not exists public.links (
   source_tag text not null,
   notify_on_click boolean not null default false,
   created_at timestamptz not null default now(),
-  user_id uuid references public.users(id) on delete cascade
+  user_id uuid
 );
 
 -- ============================================================================
@@ -38,7 +38,7 @@ create table if not exists public.events (
   id uuid primary key default gen_random_uuid(),
   session_id text not null,
   link_id uuid references public.links(id) on delete set null,
-  owner_user_id uuid references public.users(id) on delete set null,
+  owner_user_id uuid,
   event_name text not null,
   site text,
   path text,
@@ -52,7 +52,11 @@ create table if not exists public.events (
 
 -- Safe migrations for existing Neon databases
 alter table public.events
-  add column if not exists owner_user_id uuid references public.users(id) on delete set null;
+  add column if not exists owner_user_id uuid;
+alter table public.links
+  drop constraint if exists links_user_id_fkey;
+alter table public.events
+  drop constraint if exists events_owner_user_id_fkey;
 
 -- ============================================================================
 -- Indexes

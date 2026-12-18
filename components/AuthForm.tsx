@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LinkTrailLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { authClient } from "@/lib/auth/client";
 
 interface AuthFormProps {
   mode: "login" | "signup";
@@ -19,6 +20,25 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  const handleGoogleSignIn = async () => {
+    setError(null);
+    setGoogleLoading(true);
+    try {
+      const { error: socialError } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/dashboard",
+      });
+      if (socialError) {
+        setError(socialError.message || "Google sign-in failed");
+        setGoogleLoading(false);
+      }
+    } catch {
+      setError("Could not start Google sign-in. Please try again.");
+      setGoogleLoading(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -26,22 +46,31 @@ export function AuthForm({ mode }: AuthFormProps) {
     setLoading(true);
 
     try {
-      const endpoint = isSignup ? "/api/auth/signup" : "/api/auth/login";
-      const payload = isSignup
-        ? { name: name.trim(), email: email.trim(), password }
-        : { email: email.trim(), password };
+      if (isSignup) {
+        const { error: signUpError } = await authClient.signUp.email({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+          callbackURL: "/dashboard",
+        });
 
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+        if (signUpError) {
+          setError(signUpError.message || "Could not create account");
+          setLoading(false);
+          return;
+        }
+      } else {
+        const { error: signInError } = await authClient.signIn.email({
+          email: email.trim(),
+          password,
+          callbackURL: "/dashboard",
+        });
 
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) {
-        setError(data.error || "Authentication failed");
-        setLoading(false);
-        return;
+        if (signInError) {
+          setError(signInError.message || "Invalid email or password");
+          setLoading(false);
+          return;
+        }
       }
 
       router.push("/dashboard");
@@ -75,7 +104,44 @@ export function AuthForm({ mode }: AuthFormProps) {
               : "Sign in to manage your smart links and visitor timelines."}
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          {/* Google OAuth */}
+          <button
+            type="button"
+            id="auth-google-btn"
+            onClick={handleGoogleSignIn}
+            disabled={googleLoading || loading}
+            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-slate-900/15 bg-white px-4 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#4285F4"
+                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+              />
+            </svg>
+            {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+          </button>
+
+          <div className="my-5 flex items-center gap-3">
+            <span className="h-px flex-1 bg-slate-900/10 dark:bg-slate-800" />
+            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+              or with email
+            </span>
+            <span className="h-px flex-1 bg-slate-900/10 dark:bg-slate-800" />
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
             {isSignup && (
               <div>
                 <label
@@ -88,7 +154,6 @@ export function AuthForm({ mode }: AuthFormProps) {
                   id="auth-name"
                   type="text"
                   required
-                  autoFocus
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Damisile Store"
@@ -108,7 +173,6 @@ export function AuthForm({ mode }: AuthFormProps) {
                 id="auth-email"
                 type="email"
                 required
-                autoFocus={!isSignup}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
@@ -147,7 +211,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             <button
               type="submit"
               id="auth-submit"
-              disabled={loading}
+              disabled={loading || googleLoading}
               className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:opacity-60 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
             >
               {loading
@@ -187,7 +251,7 @@ export function AuthForm({ mode }: AuthFormProps) {
       </main>
 
       <p className="text-center text-xs text-slate-400 dark:text-slate-500">
-        Protected by scrypt hashing &amp; HTTP-only signed session cookies.
+        Powered by Neon Managed Better Auth.
       </p>
     </div>
   );

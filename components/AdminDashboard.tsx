@@ -171,7 +171,12 @@ export function AdminDashboard({
   };
 
   const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
+    try {
+      const { authClient } = await import("@/lib/auth/client");
+      await authClient.signOut();
+    } catch {}
+    await fetch("/api/admin/logout", { method: "POST" });
+    router.push("/");
     router.refresh();
   };
 
