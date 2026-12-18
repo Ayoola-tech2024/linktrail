@@ -147,8 +147,8 @@ linktrail/
 - [x] **Phase 2:** Database Schema & Indexes (`links`, `events`, RLS)
 - [x] **Phase 3:** Smart Redirect Engine (`app/r/[slug]/route.ts`)
 - [x] **Phase 4:** Bot Filtering & Real-Time Alerts (`lib/bot.ts`, `lib/notify.ts`)
-- [ ] **Phase 5:** Event Ingestion API (`app/api/event/route.ts`)
-- [ ] **Phase 6:** Lightweight Embed Script (`public/t.js`) & Session Stitching
+- [x] **Phase 5:** Event Ingestion API (`app/api/event/route.ts`)
+- [x] **Phase 6:** Lightweight Embed Script (`public/t.js`) & Session Stitching
 - [ ] **Phase 7:** Auth & Security Hardening
 - [ ] **Phase 8:** Minimalist Dashboard (`/admin`)
 - [ ] **Phase 9:** Custom Domain & Live Integration
