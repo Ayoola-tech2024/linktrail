@@ -1,0 +1,32 @@
+# LinkTrail — Complete Product & Technical Reference
+
+> LinkTrail bridges the gap between link shorteners (which stop counting at the click) and heavy product analytics suites (which are complex to configure and hard to tie back to outbound links).
+
+## Core Architecture
+1. **Smart Redirect Engine (`GET /r/[slug]`)**
+   - Resolves vanity slugs from Neon PostgreSQL.
+   - Detects and flags preview crawlers (`Twitterbot`, `LinkedInBot`, `Slackbot`, `WhatsApp`, `Discordbot`, `facebookexternalhit`, `TelegramBot`, `Googlebot`, etc.) with `is_bot = true`.
+   - Generates a high-entropy UUID `session_id`, appends `?__pl=<session_id>` while preserving existing query parameters, and returns an immediate HTTP 307 redirect.
+   - Persists the initial `link_click` event and dispatches Telegram/Discord notifications asynchronously via Next.js `after()`.
+
+2. **Lightweight Embed Script (`/s.js` / `/t.js`, ~1.9 KB gzipped)**
+   - Reads `?__pl=<session_id>`, stores it in `sessionStorage`, and strips `__pl` from the browser URL bar via `window.history.replaceState`.
+   - Tracks initial and SPA page views (`history.pushState` + `popstate`), scroll milestones (`scroll_25`, `scroll_50`, `scroll_75`, `scroll_100`), active dwell time (`visibilitychange` + `pagehide`), and declarative clicks (`data-pl-event="action_name"`).
+   - Dispatches events via `navigator.sendBeacon` (fallback `fetch` with `keepalive: true`) to `/ingest` (or `/api/event`).
+   - Supports workspace attribution via `?k=<user_id>` or `data-key="<user_id>"`.
+
+3. **Security & Anti-Flagging Design**
+   - Neutral route aliases (`/s.js`, `/ingest`, `/api/pulse`) avoid ad-blocker filter lists.
+   - Optional 1-line first-party Next.js proxy helper (`withLinkTrailRewrites` in `@linktrail/sdk/next`).
+   - Zero keylogging, zero input-field scraping, zero third-party cookies, and strict 32 KB payload caps with IP rate limiting.
+
+## Comparison: LinkTrail vs. Traditional Tools
+- **vs. Bitly / Dub.co:** Link shorteners stop observability at the redirect. LinkTrail continues tracking on-page scroll depth, dwell time, and conversions under the same session.
+- **vs. Google Analytics (GA4) / PostHog:** Full suites require heavy SDKs, complex dashboards, and manual UTM tagging. LinkTrail uses a <2 KB script and presents each visit as a plain-English timeline.
+- **vs. Email Open Pixels:** Apple Mail Privacy Protection (MPP) and Gmail image proxies pre-fetch 1x1 pixels and fabricate opens. LinkTrail uses deterministic Smart Links instead of fragile pixels.
+
+## Frequently Asked Questions
+- **Who is LinkTrail built for?** Online store owners (Shopify, WooCommerce), affiliate marketers, creators, freelancers, job seekers, and engineering teams.
+- **Do I need to know how to code?** No. Non-technical users can create Smart Links in the dashboard using one-click presets and paste a single `<script>` tag into Shopify, Webflow, Carrd, or WordPress.
+- **How is LinkTrail authenticated?** Powered by Neon Managed Better Auth supporting Google OAuth and email/password workspaces.
+- **Can I self-host LinkTrail?** Yes. LinkTrail is open source (Next.js App Router, TypeScript, Tailwind CSS, Neon PostgreSQL) with a 1-click Vercel deploy option.

@@ -69,9 +69,141 @@ const ROADMAP = [
   { phase: "10", title: "Open-Source & SaaS Packaging", status: "Done" },
 ];
 
+const COMPARISON_ROWS = [
+  {
+    feature: "Setup time",
+    shorteners: "1 minute (link only)",
+    heavy: "Hours (SDKs + UTM tags)",
+    linktrail: "1 minute (link + 1 script tag)",
+  },
+  {
+    feature: "After-the-click visibility",
+    shorteners: "Stops at the redirect",
+    heavy: "Disconnected from links",
+    linktrail: "Stitched in one session",
+  },
+  {
+    feature: "Reporting format",
+    shorteners: "Click counter",
+    heavy: "Complex charts & acronyms",
+    linktrail: "Plain-English timeline",
+  },
+  {
+    feature: "Ad-blocker & EDR safety",
+    shorteners: "Link only",
+    heavy: "Often blocked or flagged",
+    linktrail: "Neutral /s.js + zero keylogging",
+  },
+  {
+    feature: "Instant click & action alerts",
+    shorteners: "Rare / paid tiers",
+    heavy: "Complex webhooks",
+    linktrail: "Built-in Telegram & Discord",
+  },
+];
+
+const FAQS = [
+  {
+    q: "What is LinkTrail?",
+    a: "LinkTrail is a smart link router and lightweight (<2 KB) behavioral tracker combined into one tool. It connects outbound clicks from your bio, store, or email to on-page scroll depth, dwell time, and button clicks in a plain-English timeline.",
+  },
+  {
+    q: "How is LinkTrail different from Bitly or Google Analytics?",
+    a: "Bitly stops counting the moment someone clicks your link, while Google Analytics and PostHog require heavy setup and don't easily tie back to individual outreach links. LinkTrail stitches both layers together automatically in under a minute.",
+  },
+  {
+    q: "Will ad blockers or antivirus tools flag LinkTrail?",
+    a: "No. LinkTrail uses neutral first-party routes (/s.js and /ingest), never captures keystrokes or form inputs, uses zero third-party cookies, and supports a 1-line first-party reverse proxy via @linktrail/sdk.",
+  },
+  {
+    q: "Can I use LinkTrail on Shopify, WordPress, or Carrd without coding?",
+    a: "Yes. Create your Smart Links in the dashboard using one-click presets, then paste a single <script> tag into your site's header—no npm, build step, or developer setup required.",
+  },
+  {
+    q: "Does LinkTrail work on LinkedIn, GitHub, and email signatures?",
+    a: "Yes. Because LinkedIn, GitHub, and email clients block scripts and proxy 1x1 tracking pixels, LinkTrail uses deterministic Smart Links on those surfaces and stitches the visitor's session the moment they land on your site.",
+  },
+];
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://linktrail.damisile.name.ng/#website",
+      url: "https://linktrail.damisile.name.ng",
+      name: "LinkTrail",
+      description:
+        "Smart link routing and privacy-safe behavioral analytics with plain-English visitor timelines.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://linktrail.damisile.name.ng/#software",
+      name: "LinkTrail",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: "https://linktrail.damisile.name.ng",
+      description:
+        "A lightweight smart link shortener and <2 KB website tracker that stitches outbound clicks to scroll depth, dwell time, and real-time Telegram/Discord alerts.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      featureList: [
+        "Branded HTTP 307 Smart Links",
+        "Under 2 KB zero-dependency embed script (/s.js)",
+        "Plain-English visitor session timelines",
+        "Automatic preview-bot filtering",
+        "Real-time Telegram and Discord alerts",
+        "Ad-blocker resilient first-party proxy support",
+      ],
+    },
+    {
+      "@type": "HowTo",
+      name: "How to track link clicks and page behavior with LinkTrail",
+      step: [
+        {
+          "@type": "HowToStep",
+          position: 1,
+          name: "Create a Smart Link",
+          text: "Create a branded short link in your LinkTrail dashboard and share it on LinkedIn, GitHub, Instagram, or email.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 2,
+          name: "Paste the <2 KB embed script",
+          text: "Add <script src='https://linktrail.damisile.name.ng/s.js' defer></script> to your website or online store.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 3,
+          name: "Read plain-English visitor timelines",
+          text: "View stitched sessions showing source, location, scroll depth, active dwell time, and key button clicks.",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
       <header className="sticky top-0 z-30 border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#090D16]/90">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#" id="nav-logo" aria-label="LinkTrail home">
@@ -445,6 +577,94 @@ export default function Home() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* Comparison (SXO / AEO) */}
+        <section
+          id="compare"
+          className="border-t border-slate-900/8 bg-white py-16 transition-colors sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                Comparison
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+                Why people switch to LinkTrail.
+              </h2>
+            </div>
+
+            <div className="mt-8 overflow-hidden rounded-xl border border-slate-900/10 bg-[#FAFAF9] dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-900/8 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+                      <th className="px-5 py-3.5">Capability</th>
+                      <th className="px-5 py-3.5">Basic Shorteners</th>
+                      <th className="px-5 py-3.5">Heavy Analytics</th>
+                      <th className="px-5 py-3.5 text-teal-700 dark:text-teal-400">
+                        LinkTrail
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-900/8 dark:divide-slate-800">
+                    {COMPARISON_ROWS.map((row) => (
+                      <tr key={row.feature} className="align-top">
+                        <td className="px-5 py-3.5 font-medium text-slate-900 dark:text-slate-100">
+                          {row.feature}
+                        </td>
+                        <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400">
+                          {row.shorteners}
+                        </td>
+                        <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400">
+                          {row.heavy}
+                        </td>
+                        <td className="px-5 py-3.5 font-medium text-teal-800 dark:text-teal-300">
+                          {row.linktrail}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ (AEO / SXO) */}
+        <section
+          id="faq"
+          className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                FAQ
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+                Common questions
+              </h2>
+            </div>
+
+            <div className="mt-8 space-y-3">
+              {FAQS.map((item) => (
+                <details
+                  key={item.q}
+                  className="group rounded-xl border border-slate-900/10 bg-white px-5 py-4 transition-colors dark:border-slate-800 dark:bg-slate-900/70"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <span>{item.q}</span>
+                    <span className="font-mono text-xs text-slate-400 transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

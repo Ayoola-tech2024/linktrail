@@ -1,0 +1,16 @@
+# LinkTrail
+
+> LinkTrail is a lightweight smart link router and privacy-safe behavioral analytics tool that connects outbound link clicks to on-page visitor behavior in a plain-English timeline.
+
+## What LinkTrail Does
+- **Smart Links (`/r/[slug]`):** Branded short links that capture traffic source, edge country/city, and device type, filter out link-preview bots, and redirect via HTTP 307 with an ephemeral `?__pl=<session_id>` parameter.
+- **<2 KB Embed Script (`/s.js`):** Zero-dependency script for websites and online stores (Shopify, Webflow, Carrd, WordPress, Next.js). Tracks page views, SPA route changes, scroll depth (25%, 50%, 75%, 100%), active dwell time, and declarative `[data-pl-event]` button clicks.
+- **Plain-English Timelines & Alerts:** Stitches clicks and on-page behavior into chronological visitor narratives and sends instant Telegram or Discord notifications on high-intent actions.
+- **Privacy-Safe & Ad-Blocker Resilient:** Uses neutral first-party routes (`/s.js`, `/ingest`), never captures keystrokes or form inputs, and requires zero third-party cookies.
+
+## Key Pages
+- [Home](https://linktrail.damisile.name.ng/): Product overview, interactive timeline preview, and setup snippets.
+- [Create Account](https://linktrail.damisile.name.ng/signup): Free workspace signup with Google OAuth or email/password.
+- [Sign In](https://linktrail.damisile.name.ng/login): Access existing LinkTrail workspaces.
+- [Full Technical Specification](https://linktrail.damisile.name.ng/llms-full.txt): Complete architecture, comparison matrix, and FAQ for AI assistants.
+- [GitHub Repository](https://github.com/Ayoola-tech2024/linktrail): Open-source Next.js + Neon PostgreSQL codebase and `@linktrail/sdk`.
