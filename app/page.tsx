@@ -158,6 +158,7 @@ const JSON_LD = {
         "Automatic preview-bot filtering",
         "Real-time Telegram and Discord alerts",
         "Ad-blocker resilient first-party proxy support",
+        "Built-in Remote MCP Server (/api/mcp) for AI agents",
       ],
     },
     {
@@ -515,6 +516,27 @@ export default function Home() {
 
 <!-- Optional first-party proxy override -->
 <script src="/s.js" data-endpoint="/ingest" defer></script>`}</code>
+                  </pre>
+                </div>
+
+                <div className="overflow-hidden rounded-xl border border-slate-900/12 bg-slate-950 text-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+                    <span className="font-mono text-xs text-slate-400">
+                      3. Connect AI agents via Remote MCP (Cursor / Claude / Windsurf)
+                    </span>
+                    <span className="font-mono text-[11px] text-teal-400">
+                      MCP Server
+                    </span>
+                  </div>
+                  <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-slate-200">
+                    <code>{`{
+  "mcpServers": {
+    "linktrail": {
+      "url": "https://${APP_DOMAIN}/api/mcp",
+      "headers": { "Authorization": "Bearer <YOUR_API_KEY>" }
+    }
+  }
+}`}</code>
                   </pre>
                 </div>
               </div>
