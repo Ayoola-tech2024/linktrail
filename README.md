@@ -145,8 +145,8 @@ linktrail/
 
 - [x] **Phase 1:** Repo Setup & Environment Configuration
 - [x] **Phase 2:** Database Schema & Indexes (`links`, `events`, RLS)
-- [ ] **Phase 3:** Smart Redirect Engine (`app/r/[slug]/route.ts`)
-- [ ] **Phase 4:** Bot Filtering & Real-Time Alerts (`lib/bot.ts`, `lib/notify.ts`)
+- [x] **Phase 3:** Smart Redirect Engine (`app/r/[slug]/route.ts`)
+- [x] **Phase 4:** Bot Filtering & Real-Time Alerts (`lib/bot.ts`, `lib/notify.ts`)
 - [ ] **Phase 5:** Event Ingestion API (`app/api/event/route.ts`)
 - [ ] **Phase 6:** Lightweight Embed Script (`public/t.js`) & Session Stitching
 - [ ] **Phase 7:** Auth & Security Hardening

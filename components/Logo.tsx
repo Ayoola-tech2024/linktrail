@@ -18,7 +18,7 @@ export function LinkTrailLogo({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 rounded-[22%] dark:ring-1 dark:ring-white/15"
       >
         <rect width="128" height="128" rx="28" fill="#0F172A" />
         <path
@@ -40,7 +40,7 @@ export function LinkTrailLogo({
         />
       </svg>
       {showWordmark && (
-        <span className="text-[1.0625rem] font-semibold tracking-tight text-slate-900">
+        <span className="text-[1.0625rem] font-semibold tracking-tight text-slate-900 dark:text-slate-50">
           LinkTrail
         </span>
       )}

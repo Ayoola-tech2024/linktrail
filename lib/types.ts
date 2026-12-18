@@ -99,9 +99,9 @@ export const EventIngestSchema = z.object({
 export type EventIngestInput = z.infer<typeof EventIngestSchema>;
 
 /**
- * Database row interface for `public.links`.
+ * Database row type for `public.links`.
  */
-export interface LinkRecord {
+export type LinkRecord = {
   id: string;
   slug: string;
   destination_url: string;
@@ -109,12 +109,12 @@ export interface LinkRecord {
   notify_on_click: boolean;
   created_at: string;
   user_id: string | null;
-}
+};
 
 /**
- * Database row interface for `public.events`.
+ * Database row type for `public.events`.
  */
-export interface EventRecord {
+export type EventRecord = {
   id: string;
   session_id: string;
   link_id: string | null;
@@ -127,12 +127,12 @@ export interface EventRecord {
   device: string | null;
   is_bot: boolean;
   created_at: string;
-}
+};
 
 /**
  * Supabase Database type definition for typed queries.
  */
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       links: {
@@ -198,9 +198,17 @@ export interface Database {
         ];
       };
     };
-    Views: Record<string, never>;
-    Functions: Record<string, never>;
-    Enums: Record<string, never>;
-    CompositeTypes: Record<string, never>;
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      [_ in never]: never;
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
-}
+};
