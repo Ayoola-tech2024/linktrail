@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DashboardTour } from "@/components/DashboardTour";
+import { buildAgentSetupPrompt } from "@/components/CopyAgentPromptButton";
 import { LinkTrailLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { SessionNarrative } from "@/lib/timeline";
@@ -131,9 +132,11 @@ export function AdminDashboard({
     } catch {}
   };
 
-  const embedSnippet = embedKey
-    ? `<script src="${appOrigin}/s.js?k=${embedKey}" defer></script>`
-    : `<script src="${appOrigin}/s.js" defer></script>`;
+  const scriptUrl = embedKey
+    ? `${appOrigin}/s.js?k=${embedKey}`
+    : `${appOrigin}/s.js`;
+  const embedSnippet = `<script src="${scriptUrl}" defer></script>`;
+  const aiSetupPrompt = buildAgentSetupPrompt(scriptUrl);
 
   const copyText = async (key: string, value: string) => {
     try {
@@ -394,13 +397,21 @@ export function AdminDashboard({
                 Paste into Shopify, WordPress, Webflow, Carrd, or Next.js to track scrolls and clicks.
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowEmbedCode((prev) => !prev)}
                 className="inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               >
                 {showEmbedCode ? "Hide code" : "Show code"}
+              </button>
+              <button
+                type="button"
+                id="copy-ai-prompt-btn"
+                onClick={() => copyText("prompt", aiSetupPrompt)}
+                className="inline-flex h-8 items-center rounded-lg border border-teal-600/30 bg-teal-50 px-3 text-xs font-medium text-teal-800 transition-colors hover:bg-teal-100 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
+              >
+                {copiedId === "prompt" ? "Prompt Copied!" : "Copy AI Prompt"}
               </button>
               <button
                 type="button"
@@ -413,9 +424,18 @@ export function AdminDashboard({
             </div>
           </div>
           {showEmbedCode && (
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 px-4 py-2.5 font-mono text-xs text-teal-300">
-              <code>{embedSnippet}</code>
-            </pre>
+            <div className="mt-3 space-y-2.5">
+              <pre className="overflow-x-auto rounded-lg bg-slate-950 px-4 py-2.5 font-mono text-xs text-teal-300">
+                <code>{embedSnippet}</code>
+              </pre>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Building with Cursor, Claude, ChatGPT, v0, or Lovable? Click{" "}
+                <strong className="font-medium text-slate-700 dark:text-slate-200">
+                  Copy AI Prompt
+                </strong>{" "}
+                and paste it straight into your agent—it includes your exact script URL and button-tagging instructions.
+              </p>
+            </div>
           )}
         </section>
 

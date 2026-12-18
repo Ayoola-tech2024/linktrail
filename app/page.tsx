@@ -1,3 +1,4 @@
+import { CopyAgentPromptButton } from "@/components/CopyAgentPromptButton";
 import { LinkTrailLogo } from "@/components/Logo";
 import { SessionPreview } from "@/components/SessionPreview";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -466,12 +467,17 @@ export default function Home() {
                   directly.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
+                  <CopyAgentPromptButton
+                    scriptUrl={`https://${APP_DOMAIN}/s.js`}
+                    label="Copy Prompt for AI Agent"
+                    className="inline-flex h-10 items-center rounded-lg bg-teal-600 px-4 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-teal-500 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+                  />
                   <a
                     href={GITHUB_URL}
                     id="quickstart-docs-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+                    className="inline-flex h-10 items-center rounded-lg border border-slate-900/12 bg-white px-4 text-sm font-medium text-slate-800 transition-all hover:-translate-y-0.5 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     Read Setup Guide
                   </a>
