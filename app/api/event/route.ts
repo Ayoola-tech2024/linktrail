@@ -98,7 +98,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { session_id, event_name, site, path, properties } = parsed.data;
+  const { session_id, event_name, owner_id, site, path, properties } =
+    parsed.data;
   const userAgent = request.headers.get("user-agent");
   const isBot = isBotUserAgent(userAgent);
   const device = parseDevice(userAgent);
@@ -120,21 +121,23 @@ export async function POST(request: NextRequest) {
   after(async () => {
     try {
       const initialRows = (await sql`
-        select link_id
+        select link_id, owner_user_id
         from public.events
         where session_id = ${session_id}
-          and link_id is not null
+          and (link_id is not null or owner_user_id is not null)
         order by created_at asc
         limit 1
-      `) as { link_id: string | null }[];
+      `) as { link_id: string | null; owner_user_id: string | null }[];
 
       const linkId = initialRows[0]?.link_id ?? null;
+      const ownerUserId = owner_id ?? initialRows[0]?.owner_user_id ?? null;
       const propertiesJson = JSON.stringify(properties ?? {});
 
       await sql`
         insert into public.events (
           session_id,
           link_id,
+          owner_user_id,
           event_name,
           site,
           path,
@@ -147,6 +150,7 @@ export async function POST(request: NextRequest) {
         values (
           ${session_id},
           ${linkId},
+          ${ownerUserId},
           ${event_name},
           ${resolvedSite},
           ${path ?? null},

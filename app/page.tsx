@@ -115,11 +115,11 @@ export default function Home() {
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <a
-              href="/admin"
-              id="nav-admin"
+              href="/login"
+              id="nav-login"
               className="inline-flex h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3.5 text-sm font-medium text-slate-800 transition-all hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              Admin
+              Sign In
             </a>
             <a
               href={GITHUB_URL}
@@ -131,7 +131,7 @@ export default function Home() {
               GitHub
             </a>
             <a
-              href="#quickstart"
+              href="/signup"
               id="nav-get-started"
               className="inline-flex h-9 items-center rounded-lg bg-slate-900 px-3.5 text-sm font-medium text-white transition-all hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
             >

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { isAdminAuthenticated } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { UpdateLinkSchema } from "@/lib/types";
 
@@ -10,7 +10,8 @@ export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  if (!(await isAdminAuthenticated())) {
+  const session = await getSession();
+  if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -39,7 +40,7 @@ export async function PATCH(
   try {
     const sql = getDb();
     const existing = await sql`
-      select id, slug, destination_url, source_tag, notify_on_click
+      select id, slug, destination_url, source_tag, notify_on_click, user_id
       from public.links
       where id = ${id}
       limit 1
@@ -50,6 +51,10 @@ export async function PATCH(
     }
 
     const current = existing[0];
+    if (session.role !== "admin" && current.user_id !== session.userId) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const nextSlug = slug ?? current.slug;
     const nextDestination = destination_url ?? current.destination_url;
     const nextSource = source_tag ?? current.source_tag;
@@ -90,7 +95,8 @@ export async function DELETE(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  if (!(await isAdminAuthenticated())) {
+  const session = await getSession();
+  if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -101,16 +107,22 @@ export async function DELETE(
 
   try {
     const sql = getDb();
-    const deleted = await sql`
-      delete from public.links
+    const existing = await sql`
+      select id, user_id
+      from public.links
       where id = ${id}
-      returning id
+      limit 1
     `;
 
-    if (deleted.length === 0) {
+    if (existing.length === 0) {
       return NextResponse.json({ error: "Link not found" }, { status: 404 });
     }
 
+    if (session.role !== "admin" && existing[0].user_id !== session.userId) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    await sql`delete from public.links where id = ${id}`;
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Failed to delete link:", err);

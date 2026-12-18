@@ -23,6 +23,20 @@
 
   var ENDPOINT = resolveEndpoint();
 
+  function resolveOwnerKey() {
+    if (!scriptEl) return null;
+    var attr = scriptEl.getAttribute("data-key");
+    if (attr) return attr;
+    if (scriptEl.src) {
+      try {
+        return new URL(scriptEl.src, window.location.href).searchParams.get("k");
+      } catch {}
+    }
+    return null;
+  }
+
+  var OWNER_ID = resolveOwnerKey();
+
   function generateFallbackId() {
     if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
       return crypto.randomUUID();
@@ -57,7 +71,7 @@
         sid = generateFallbackId();
         sessionStorage.setItem(STORAGE_KEY, sid);
       }
-    } catch (e) {
+    } catch {
       sid = sid || generateFallbackId();
     }
     return sid;
@@ -71,6 +85,7 @@
     var payload = JSON.stringify({
       session_id: sessionId,
       event_name: String(eventName).slice(0, 64),
+      owner_id: OWNER_ID || null,
       site: window.location.host || null,
       path: window.location.pathname + window.location.search,
       properties: properties && typeof properties === "object" ? properties : {},

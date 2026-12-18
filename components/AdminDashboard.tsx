@@ -30,6 +30,8 @@ interface AdminDashboardProps {
   stats: AdminStats;
   sessions: SessionNarrative[];
   appOrigin: string;
+  workspaceLabel?: string;
+  embedKey?: string | null;
 }
 
 const PRESETS = [
@@ -46,6 +48,8 @@ export function AdminDashboard({
   stats,
   sessions,
   appOrigin,
+  workspaceLabel = "Admin",
+  embedKey = null,
 }: AdminDashboardProps) {
   const router = useRouter();
   const [links, setLinks] = useState<AdminLinkRow[]>(initialLinks);
@@ -59,7 +63,9 @@ export function AdminDashboard({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDestination, setEditDestination] = useState("");
 
-  const embedSnippet = `<script src="${appOrigin}/s.js" defer></script>`;
+  const embedSnippet = embedKey
+    ? `<script src="${appOrigin}/s.js?k=${embedKey}" defer></script>`
+    : `<script src="${appOrigin}/s.js" defer></script>`;
 
   const copyText = async (key: string, value: string) => {
     try {
@@ -178,7 +184,7 @@ export function AdminDashboard({
               <LinkTrailLogo size={28} />
             </Link>
             <span className="rounded bg-slate-900/6 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              Admin
+              {workspaceLabel}
             </span>
           </div>
 

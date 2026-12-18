@@ -91,6 +91,7 @@ export const EventIngestSchema = z.object({
     .trim()
     .min(1, "event_name is required")
     .max(64, "event_name too long"),
+  owner_id: z.string().uuid().optional().nullable(),
   site: z.string().trim().max(255).optional().nullable(),
   path: z.string().trim().max(1024).optional().nullable(),
   properties: EventPropertiesSchema,

@@ -29,18 +29,28 @@ export async function GET(
 
   let link: Pick<
     LinkRecord,
-    "id" | "slug" | "destination_url" | "source_tag" | "notify_on_click"
+    | "id"
+    | "slug"
+    | "destination_url"
+    | "source_tag"
+    | "notify_on_click"
+    | "user_id"
   > | null = null;
 
   try {
     const rows = (await sql`
-      select id, slug, destination_url, source_tag, notify_on_click
+      select id, slug, destination_url, source_tag, notify_on_click, user_id
       from public.links
       where slug = ${parsedSlug.data}
       limit 1
     `) as Pick<
       LinkRecord,
-      "id" | "slug" | "destination_url" | "source_tag" | "notify_on_click"
+      | "id"
+      | "slug"
+      | "destination_url"
+      | "source_tag"
+      | "notify_on_click"
+      | "user_id"
     >[];
 
     link = rows[0] ?? null;
@@ -90,6 +100,7 @@ export async function GET(
         insert into public.events (
           session_id,
           link_id,
+          owner_user_id,
           event_name,
           site,
           path,
@@ -102,6 +113,7 @@ export async function GET(
         values (
           ${sessionId},
           ${link.id},
+          ${link.user_id},
           ${"link_click"},
           ${site},
           ${`/r/${link.slug}`},
