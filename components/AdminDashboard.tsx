@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { DashboardTour } from "@/components/DashboardTour";
 import { LinkTrailLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { SessionNarrative } from "@/lib/timeline";
@@ -62,6 +63,27 @@ export function AdminDashboard({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDestination, setEditDestination] = useState("");
+  const [tourOpen, setTourOpen] = useState(false);
+
+  const tourStorageKey = `linktrail-tour-done-${embedKey || "admin"}`;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        if (!localStorage.getItem(tourStorageKey)) {
+          setTourOpen(true);
+        }
+      } catch {}
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [tourStorageKey]);
+
+  const closeTour = () => {
+    setTourOpen(false);
+    try {
+      localStorage.setItem(tourStorageKey, "1");
+    } catch {}
+  };
 
   const embedSnippet = embedKey
     ? `<script src="${appOrigin}/s.js?k=${embedKey}" defer></script>`
@@ -193,13 +215,21 @@ export function AdminDashboard({
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              id="admin-tour-btn"
+              onClick={() => setTourOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-teal-600/30 bg-teal-50 px-3 text-xs font-medium text-teal-800 transition-colors hover:bg-teal-100 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
+            >
+              Tour
+            </button>
             <ThemeToggle />
             <button
               type="button"
               id="admin-refresh-btn"
               onClick={() => router.refresh()}
-              className="inline-flex h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="hidden h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Refresh
             </button>
@@ -217,7 +247,7 @@ export function AdminDashboard({
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         {/* Overview KPI Strip */}
-        <section aria-label="Overview metrics">
+        <section aria-label="Overview metrics" data-tour="tour-kpi">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/80">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -305,7 +335,10 @@ export function AdminDashboard({
         </section>
 
         {/* 1-Click Embed Snippet */}
-        <section className="rounded-xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/80">
+        <section
+          data-tour="tour-embed"
+          className="rounded-xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/80"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -332,7 +365,10 @@ export function AdminDashboard({
         {/* Create Smart Link + Links Manager */}
         <section className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80">
+            <div
+              data-tour="tour-create-link"
+              className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80"
+            >
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Create Smart Link
               </h2>
@@ -440,7 +476,10 @@ export function AdminDashboard({
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80">
+            <div
+              data-tour="tour-links-list"
+              className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80"
+            >
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Smart Links
@@ -555,7 +594,10 @@ export function AdminDashboard({
         </section>
 
         {/* Plain-English Sessions Timeline */}
-        <section className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80">
+        <section
+          data-tour="tour-timelines"
+          className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
@@ -621,6 +663,8 @@ export function AdminDashboard({
           )}
         </section>
       </main>
+
+      <DashboardTour open={tourOpen} onClose={closeTour} />
     </div>
   );
 }
