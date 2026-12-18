@@ -70,11 +70,14 @@ export function getDatabaseUrl(): string {
 
 /**
  * Parses ALLOWED_ORIGINS into a normalized list of origin strings.
+ * Defaults to ["*"] so multi-user embeds (Shopify, portfolios, stores) work
+ * out of the box. Set ALLOWED_ORIGINS explicitly to restrict origins.
  */
 export function getAllowedOrigins(): string[] {
-  const raw =
-    process.env.ALLOWED_ORIGINS ??
-    "http://localhost:3000,https://linktrail.damisile.name.ng";
+  const raw = process.env.ALLOWED_ORIGINS?.trim();
+  if (!raw) {
+    return ["*"];
+  }
   return raw
     .split(",")
     .map((origin) => origin.trim())
