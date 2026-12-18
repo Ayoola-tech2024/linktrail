@@ -124,11 +124,11 @@ export async function POST(request: NextRequest) {
         select link_id, owner_user_id
         from public.events
         where session_id = ${session_id}
-          and (link_id is not null or owner_user_id is not null)
         order by created_at asc
         limit 1
       `) as { link_id: string | null; owner_user_id: string | null }[];
 
+      const isFirstSessionEvent = initialRows.length === 0;
       const linkId = initialRows[0]?.link_id ?? null;
       const ownerUserId = owner_id ?? initialRows[0]?.owner_user_id ?? null;
       const propertiesJson = JSON.stringify(properties ?? {});
@@ -162,8 +162,10 @@ export async function POST(request: NextRequest) {
         )
       `;
 
+      const isNewDirectVisitor = isFirstSessionEvent && event_name === "pageview";
+
       await dispatchAlert({
-        eventName: event_name,
+        eventName: isNewDirectVisitor ? "new_visitor" : event_name,
         site: resolvedSite,
         path: path ?? null,
         country,
@@ -171,6 +173,7 @@ export async function POST(request: NextRequest) {
         device,
         sessionId: session_id,
         isBot,
+        notifyOnClick: isNewDirectVisitor,
         properties,
       });
     } catch (err) {
