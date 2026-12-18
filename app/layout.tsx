@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     siteName: "LinkTrail",
     type: "website",
   },
+  verification: {
+    google: "Iuh6HsXwskTeKqW3dD6VRjeTmsb9Wxc2k3q_4kolimQ",
+  },
 };
 
 const themeInitScript = `
