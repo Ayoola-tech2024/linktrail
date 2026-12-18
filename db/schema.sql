@@ -95,3 +95,20 @@ alter table public.links
 
 create index if not exists idx_links_workspace_id
   on public.links(workspace_id);
+
+-- ============================================================================
+-- Table 3: public.api_keys
+-- Stores SHA-256 hashed personal API keys for the LinkTrail MCP server.
+-- ============================================================================
+create table if not exists public.api_keys (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null,
+  name text not null,
+  key_hash text not null unique,
+  key_prefix text not null,
+  last_used_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_api_keys_user_id
+  on public.api_keys(user_id);

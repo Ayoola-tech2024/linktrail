@@ -30,3 +30,13 @@
 - **Do I need to know how to code?** No. Non-technical users can create Smart Links in the dashboard using one-click presets and paste a single `<script>` tag into Shopify, Webflow, Carrd, or WordPress.
 - **How is LinkTrail authenticated?** Powered by Neon Managed Better Auth supporting Google OAuth and email/password workspaces.
 - **Can I self-host LinkTrail?** Yes. LinkTrail is open source (Next.js App Router, TypeScript, Tailwind CSS, Neon PostgreSQL) with a 1-click Vercel deploy option.
+
+## Remote MCP Server (`https://linktrail.damisile.name.ng/api/mcp`)
+- **Transport:** Streamable HTTP JSON-RPC 2.0 (`POST` for calls, `GET` for discovery).
+- **Auth:** Personal Bearer API key (`Authorization: Bearer lt_live_...`), created and revoked inside `/dashboard` under **Connect AI Agents (MCP Server)**. Raw keys are shown once and stored only as SHA-256 hashes.
+- **Available Tools:**
+  - `list_links` — List all Smart Links with human click counts.
+  - `create_link` — Create a new Smart Link (`slug`, `destination_url`, `source_tag`, `notify_on_click`).
+  - `delete_link` — Delete a Smart Link by `slug` or `id`.
+  - `get_stats` — Workspace KPIs (human visitors, human events, bots filtered, top sources, top pages).
+  - `get_recent_timelines` — Compact plain-English visitor session timelines.

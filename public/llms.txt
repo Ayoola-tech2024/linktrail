@@ -13,4 +13,5 @@
 - [Create Account](https://linktrail.damisile.name.ng/signup): Free workspace signup with Google OAuth or email/password.
 - [Sign In](https://linktrail.damisile.name.ng/login): Access existing LinkTrail workspaces.
 - [Full Technical Specification](https://linktrail.damisile.name.ng/llms-full.txt): Complete architecture, comparison matrix, and FAQ for AI assistants.
+- [Remote MCP Server](https://linktrail.damisile.name.ng/api/mcp): Streamable HTTP MCP endpoint for Cursor, Claude, and Windsurf (Bearer API key auth; tools: `list_links`, `create_link`, `delete_link`, `get_stats`, `get_recent_timelines`).
 - [GitHub Repository](https://github.com/Ayoola-tech2024/linktrail): Open-source Next.js + Neon PostgreSQL codebase and `@linktrail/sdk`.

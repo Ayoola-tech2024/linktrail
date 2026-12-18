@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { DashboardTour } from "@/components/DashboardTour";
 import { buildAgentSetupPrompt } from "@/components/CopyAgentPromptButton";
 import { LinkTrailLogo } from "@/components/Logo";
+import { McpPanel } from "@/components/McpPanel";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { SessionNarrative } from "@/lib/timeline";
 
@@ -438,6 +439,9 @@ export function AdminDashboard({
             </div>
           )}
         </section>
+
+        {/* Connect AI Agents (MCP Server) — available for personal workspaces */}
+        {embedKey && <McpPanel appOrigin={appOrigin} />}
 
         {/* Create Smart Link + Links Manager */}
         <section className="grid gap-8 lg:grid-cols-12">
