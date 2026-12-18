@@ -144,7 +144,7 @@ linktrail/
 ## 10-Phase Build Roadmap
 
 - [x] **Phase 1:** Repo Setup & Environment Configuration
-- [ ] **Phase 2:** Database Schema & Indexes (`links`, `events`, RLS)
+- [x] **Phase 2:** Database Schema & Indexes (`links`, `events`, RLS)
 - [ ] **Phase 3:** Smart Redirect Engine (`app/r/[slug]/route.ts`)
 - [ ] **Phase 4:** Bot Filtering & Real-Time Alerts (`lib/bot.ts`, `lib/notify.ts`)
 - [ ] **Phase 5:** Event Ingestion API (`app/api/event/route.ts`)

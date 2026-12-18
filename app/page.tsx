@@ -56,8 +56,8 @@ const CHANNELS = [
 
 const ROADMAP = [
   { phase: "01", title: "Repo Setup & Env Contracts", status: "Done" },
-  { phase: "02", title: "Database Schema & Indexes", status: "Next" },
-  { phase: "03", title: "Smart Redirect Engine", status: "Planned" },
+  { phase: "02", title: "Database Schema & Indexes", status: "Done" },
+  { phase: "03", title: "Smart Redirect Engine", status: "Next" },
   { phase: "04", title: "Bot Filtering & Alerts", status: "Planned" },
   { phase: "05", title: "Event Ingestion API", status: "Planned" },
   { phase: "06", title: "2 KB Embed Script (t.js)", status: "Planned" },
