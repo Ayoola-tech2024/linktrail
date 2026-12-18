@@ -24,7 +24,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     target: "tour-create-link",
     title: "Step 2: Create a Smart Link",
-    body: "Pick a preset like Online Store or LinkedIn Bio, paste the page you want people to visit in 'Destination URL', and click 'Create Smart Link'.",
+    body: "1) Pick a short link name, 2) paste the page you want people to open, and 3) add a label for where you'll share it (like instagram or whatsapp)—then hit Create.",
   },
   {
     target: "tour-links-list",

@@ -429,11 +429,11 @@ export function AdminDashboard({
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 Create Smart Link
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Pick a preset or enter your own slug and destination.
+              <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                Turn any long page address into a clean short link that tracks where visitors come from. Tap an example below to pre-fill the name and label:
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
                 {PRESETS.map((preset) => (
                   <button
                     key={preset.slug}
@@ -450,11 +450,14 @@ export function AdminDashboard({
                 <div>
                   <label
                     htmlFor="link-slug"
-                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
                   >
-                    Short Slug
+                    1. Your short link name
                   </label>
-                  <div className="mt-1 flex items-center rounded-lg border border-slate-900/15 bg-white px-3 dark:border-slate-700 dark:bg-slate-950">
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    The ending of the link you&apos;ll share. Use letters, numbers, or dashes (no spaces).
+                  </p>
+                  <div className="mt-1.5 flex items-center rounded-lg border border-slate-900/15 bg-white px-3 dark:border-slate-700 dark:bg-slate-950">
                     <span className="font-mono text-xs text-slate-400">/r/</span>
                     <input
                       id="link-slug"
@@ -466,15 +469,21 @@ export function AdminDashboard({
                       className="w-full bg-transparent py-2 pl-1 font-mono text-sm text-slate-900 outline-none dark:text-slate-100"
                     />
                   </div>
+                  <p className="mt-1 truncate font-mono text-[11px] text-teal-700 dark:text-teal-400">
+                    Preview: {appOrigin}/r/{slug.trim() || "shop-drop"}
+                  </p>
                 </div>
 
                 <div>
                   <label
                     htmlFor="link-destination"
-                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
                   >
-                    Destination URL
+                    2. Where should it send people?
                   </label>
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    Paste the full web address you want visitors to open (your store, product, portfolio, or resume).
+                  </p>
                   <input
                     id="link-destination"
                     type="url"
@@ -482,36 +491,46 @@ export function AdminDashboard({
                     value={destinationUrl}
                     onChange={(e) => setDestinationUrl(e.target.value)}
                     placeholder="https://yourstore.com/product"
-                    className="mt-1 w-full rounded-lg border border-slate-900/15 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="mt-1.5 w-full rounded-lg border border-slate-900/15 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="link-source"
-                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-semibold text-slate-800 dark:text-slate-200"
                   >
-                    Source Tag
+                    3. Where will you share this link?
                   </label>
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    A quick label so your timeline knows which app sent the visitor (e.g. instagram, whatsapp, linkedin, email).
+                  </p>
                   <input
                     id="link-source"
                     type="text"
                     required
                     value={sourceTag}
                     onChange={(e) => setSourceTag(e.target.value)}
-                    placeholder="store, affiliate, linkedin, email"
-                    className="mt-1 w-full rounded-lg border border-slate-900/15 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    placeholder="instagram"
+                    className="mt-1.5 w-full rounded-lg border border-slate-900/15 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </div>
 
-                <label className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                <label className="flex items-start gap-2.5 rounded-lg border border-slate-900/8 bg-slate-50/70 p-3 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
                   <input
                     type="checkbox"
                     checked={notifyOnClick}
                     onChange={(e) => setNotifyOnClick(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 accent-teal-600"
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-teal-600"
                   />
-                  Send Telegram / Discord alert on every click
+                  <span>
+                    <span className="block font-medium text-slate-800 dark:text-slate-200">
+                      Ping me when someone clicks
+                    </span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Sends a Telegram / Discord alert for real humans only (preview bots ignored).
+                    </span>
+                  </span>
                 </label>
 
                 {formError && (
