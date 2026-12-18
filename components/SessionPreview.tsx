@@ -113,6 +113,37 @@ const SCENARIOS: ChannelScenario[] = [
       },
     ],
   },
+  {
+    id: "store",
+    channel: "Store / Affiliate",
+    shortLink: "linktrail.damisile.name.ng/r/ig-drop",
+    location: "Lagos, NG",
+    device: "Mobile · Safari",
+    alertNote: "Telegram alert sent on checkout_start",
+    steps: [
+      {
+        time: "19:12:04",
+        label: "Clicked Instagram Bio / Affiliate Link (/r/ig-drop)",
+        detail: "307 redirect → ?__pl=7b2e...4f10",
+      },
+      {
+        time: "19:12:05",
+        label: "Landed on /products/linen-overshirt",
+        detail: "First-party /s.js · Zero input scraping",
+      },
+      {
+        time: "19:13:18",
+        label: "Scrolled 75% down product page",
+        detail: "Active dwell time: 1m 46s",
+      },
+      {
+        time: "19:13:52",
+        label: "Triggered checkout_start",
+        detail: "High-intent buyer · Notification dispatched",
+        highlight: true,
+      },
+    ],
+  },
 ];
 
 export function SessionPreview() {

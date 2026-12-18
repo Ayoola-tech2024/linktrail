@@ -14,11 +14,11 @@
       if (override) return override;
       if (scriptEl.src) {
         try {
-          return new URL(scriptEl.src, window.location.href).origin + "/api/event";
+          return new URL(scriptEl.src, window.location.href).origin + "/ingest";
         } catch {}
       }
     }
-    return window.location.origin + "/api/event";
+    return window.location.origin + "/ingest";
   }
 
   var ENDPOINT = resolveEndpoint();

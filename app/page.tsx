@@ -146,10 +146,10 @@ export default function Home() {
                 See the full story after every click.
               </h1>
               <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
-                Standard link shorteners stop counting at the redirect. LinkTrail
-                pairs branded smart links with a 2 KB embed script—stitching
-                every outbound click to scroll depth, dwell time, and key
-                actions in one plain-English timeline.
+                Built for online stores, affiliates, creators, and product
+                teams—not just developers. LinkTrail pairs branded smart links
+                with a 1.9 KB privacy-safe script, turning every click into a
+                plain-English visitor timeline with zero complex setup.
               </p>
 
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
@@ -158,7 +158,7 @@ export default function Home() {
                   id="hero-quickstart-cta"
                   className="inline-flex h-11 items-center justify-center rounded-lg bg-slate-900 px-5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
                 >
-                  Self-Host with Next.js
+                  Start in 60 Seconds
                 </a>
                 <a
                   href={GITHUB_URL}
@@ -344,34 +344,33 @@ export default function Home() {
                 <div className="overflow-hidden rounded-xl border border-slate-900/12 bg-slate-950 text-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
                     <span className="font-mono text-xs text-slate-400">
-                      1. Embed once in your site &lt;head&gt;
+                      1. Drop one line into Shopify, Webflow, Carrd, or Next.js
                     </span>
                     <span className="font-mono text-[11px] text-teal-400">
-                      HTML / Next.js
+                      Ad-Blocker Resilient
                     </span>
                   </div>
                   <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-slate-200">
-                    <code>{`<script src="https://${APP_DOMAIN}/t.js" defer></script>`}</code>
+                    <code>{`<script src="https://${APP_DOMAIN}/s.js" defer></script>`}</code>
                   </pre>
                 </div>
 
                 <div className="overflow-hidden rounded-xl border border-slate-900/12 bg-slate-950 text-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
                     <span className="font-mono text-xs text-slate-400">
-                      2. Track high-intent clicks declaratively or via JS
+                      2. Tag store, affiliate, or portfolio actions (zero keylogging)
                     </span>
                     <span className="font-mono text-[11px] text-teal-400">
                       DOM / JS API
                     </span>
                   </div>
                   <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-slate-200">
-                    <code>{`<!-- Declarative DOM attribute -->
+                    <code>{`<!-- Declarative DOM attribute (works with zero JS code) -->
+<button data-pl-event="add_to_cart">Add to Cart</button>
 <a href="/resume.pdf" data-pl-event="download_cv">Download CV</a>
 
-<!-- Programmatic tracking -->
-<script>
-  window.linktrail?.track("pricing_viewed", { plan: "pro" });
-</script>`}</code>
+<!-- Optional first-party proxy override -->
+<script src="/s.js" data-endpoint="/ingest" defer></script>`}</code>
                   </pre>
                 </div>
               </div>
