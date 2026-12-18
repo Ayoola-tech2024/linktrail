@@ -82,35 +82,41 @@ export function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-between px-4 py-8">
-      <div className="mx-auto flex w-full max-w-md items-center justify-between">
-        <Link href="/" aria-label="Back to LinkTrail home">
-          <LinkTrailLogo size={28} />
-        </Link>
-        <ThemeToggle />
-      </div>
+    <div className="flex min-h-screen flex-col bg-[#FAFAF9] dark:bg-[#090D16]">
+      <header className="border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#090D16]/90">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="Back to LinkTrail home">
+            <LinkTrailLogo size={28} />
+          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="text-xs font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+            >
+              Back to home
+            </Link>
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
 
-      <main className="mx-auto w-full max-w-md">
-        <div className="rounded-2xl border border-slate-900/10 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
-            {isSignup ? "Create Workspace" : "Welcome Back"}
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-            {isSignup ? "Start tracking with LinkTrail" : "Sign in to LinkTrail"}
+      <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
+        <div className="w-full max-w-[420px] rounded-2xl border border-slate-900/8 bg-white p-7 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] sm:p-8 dark:border-slate-800/90 dark:bg-slate-900/80 dark:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.5)]">
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
+            {isSignup ? "Create your LinkTrail account" : "Welcome back"}
           </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
             {isSignup
-              ? "Create your free workspace to generate smart links and see plain-English visitor timelines."
-              : "Sign in to manage your smart links and visitor timelines."}
+              ? "Start tracking smart links and visitor timelines in seconds."
+              : "Sign in to your LinkTrail workspace."}
           </p>
 
-          {/* Google OAuth */}
           <button
             type="button"
             id="auth-google-btn"
             onClick={handleGoogleSignIn}
             disabled={googleLoading || loading}
-            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-slate-900/15 bg-white px-4 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+            className="mt-6 inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-lg border border-slate-900/12 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -134,21 +140,21 @@ export function AuthForm({ mode }: AuthFormProps) {
           </button>
 
           <div className="my-5 flex items-center gap-3">
-            <span className="h-px flex-1 bg-slate-900/10 dark:bg-slate-800" />
+            <span className="h-px flex-1 bg-slate-900/8 dark:bg-slate-800" />
             <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-              or with email
+              or
             </span>
-            <span className="h-px flex-1 bg-slate-900/10 dark:bg-slate-800" />
+            <span className="h-px flex-1 bg-slate-900/8 dark:bg-slate-800" />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             {isSignup && (
               <div>
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-slate-300"
+                  className="block text-xs font-medium text-slate-600 dark:text-slate-300"
                 >
-                  Your Name or Store
+                  Name or Store
                 </label>
                 <input
                   id="auth-name"
@@ -157,7 +163,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Damisile Store"
-                  className="mt-1.5 w-full rounded-lg border border-slate-900/15 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 focus:bg-white dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-teal-400"
                 />
               </div>
             )}
@@ -165,7 +171,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-slate-300"
+                className="block text-xs font-medium text-slate-600 dark:text-slate-300"
               >
                 Email
               </label>
@@ -176,14 +182,14 @@ export function AuthForm({ mode }: AuthFormProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-lg border border-slate-900/15 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 focus:bg-white dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-teal-400"
               />
             </div>
 
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-slate-300"
+                className="block text-xs font-medium text-slate-600 dark:text-slate-300"
               >
                 Password
               </label>
@@ -195,7 +201,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={isSignup ? "At least 8 characters" : "Your password"}
-                className="mt-1.5 w-full rounded-lg border border-slate-900/15 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 focus:bg-white dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-teal-400"
               />
             </div>
 
@@ -212,11 +218,11 @@ export function AuthForm({ mode }: AuthFormProps) {
               type="submit"
               id="auth-submit"
               disabled={loading || googleLoading}
-              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:opacity-60 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+              className="mt-1 inline-flex h-10 w-full items-center justify-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:opacity-60 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
             >
               {loading
                 ? isSignup
-                  ? "Creating workspace..."
+                  ? "Creating account..."
                   : "Signing in..."
                 : isSignup
                   ? "Create Free Account"
@@ -224,7 +230,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
             {isSignup ? (
               <>
                 Already have an account?{" "}
@@ -249,10 +255,6 @@ export function AuthForm({ mode }: AuthFormProps) {
           </p>
         </div>
       </main>
-
-      <p className="text-center text-xs text-slate-400 dark:text-slate-500">
-        Powered by Neon Managed Better Auth.
-      </p>
     </div>
   );
 }
