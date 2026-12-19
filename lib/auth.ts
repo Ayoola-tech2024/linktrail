@@ -1,10 +1,12 @@
-import {
-  createHmac,
-  randomBytes,
-  scryptSync,
-  timingSafeEqual,
-} from "crypto";
+import { createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isValidUuid(value: string | null | undefined): boolean {
+  return typeof value === "string" && UUID_REGEX.test(value);
+}
 
 export const SESSION_COOKIE_NAME = "lt_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
@@ -39,30 +41,6 @@ function constantTimeEqual(a: string, b: string): boolean {
     return false;
   }
   return timingSafeEqual(bufA, bufB);
-}
-
-/**
- * Hashes a user password with scrypt + random 16-byte salt.
- */
-export function hashPassword(password: string): string {
-  const salt = randomBytes(16).toString("hex");
-  const derived = scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${derived}`;
-}
-
-/**
- * Verifies a plaintext password against a stored `salt:hash` scrypt string.
- */
-export function verifyPasswordHash(
-  password: string,
-  storedHash: string
-): boolean {
-  const [salt, expectedHex] = storedHash.split(":");
-  if (!salt || !expectedHex) {
-    return false;
-  }
-  const derivedHex = scryptSync(password, salt, 64).toString("hex");
-  return constantTimeEqual(derivedHex, expectedHex);
 }
 
 /**
@@ -159,7 +137,7 @@ export function parseSessionToken(
       userId: decoded.userId || "superadmin",
       email: decoded.email || "admin@linktrail.damisile.name.ng",
       name: decoded.name || "Admin",
-      role: decoded.role === "user" ? "user" : "admin",
+      role: decoded.role === "admin" ? "admin" : "user",
       exp: decoded.exp,
     };
   } catch {
@@ -197,10 +175,25 @@ export async function getSession(): Promise<AuthSession | null> {
 }
 
 /**
- * Checks whether the current Next.js request has a valid session cookie.
+ * Returns the authenticated session only if the user has the `admin` role.
+ */
+export async function requireAdmin(): Promise<AuthSession | null> {
+  const session = await getSession();
+  return session?.role === "admin" ? session : null;
+}
+
+/**
+ * Returns the authenticated user or admin session, or null.
+ */
+export async function requireUser(): Promise<AuthSession | null> {
+  return getSession();
+}
+
+/**
+ * Checks whether the current Next.js request has an authenticated admin session.
  */
 export async function isAdminAuthenticated(): Promise<boolean> {
-  return (await getSession()) !== null;
+  return (await requireAdmin()) !== null;
 }
 
 export const SESSION_COOKIE_OPTIONS = {

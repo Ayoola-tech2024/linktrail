@@ -112,3 +112,123 @@ create table if not exists public.api_keys (
 
 create index if not exists idx_api_keys_user_id
   on public.api_keys(user_id);
+
+-- ============================================================================
+-- M1 Upgrade: Attribution, Edge Geo/ASN, Bot Classification & Human Score
+-- Safe, nullable, zero-downtime column additions to public.events
+-- ============================================================================
+alter table public.events
+  add column if not exists referrer text,
+  add column if not exists referrer_host text,
+  add column if not exists utm_source text,
+  add column if not exists utm_medium text,
+  add column if not exists utm_campaign text,
+  add column if not exists utm_term text,
+  add column if not exists utm_content text,
+  add column if not exists ref_param text,
+  add column if not exists region text,
+  add column if not exists asn text,
+  add column if not exists user_agent text,
+  add column if not exists bot_name text,
+  add column if not exists bot_category text,
+  add column if not exists human_score smallint;
+
+create index if not exists idx_events_referrer_host
+  on public.events(referrer_host);
+
+create index if not exists idx_events_utm_source
+  on public.events(utm_source);
+
+-- ============================================================================
+-- Table 4: public.crawler_events
+-- Silent AEO/GEO & bot telemetry table (never triggers user alerts).
+-- ============================================================================
+create table if not exists public.crawler_events (
+  id uuid primary key default gen_random_uuid(),
+  owner_user_id uuid,
+  link_id uuid references public.links(id) on delete set null,
+  site text,
+  path text,
+  bot_name text not null,
+  bot_category text not null,
+  detection_reason text,
+  user_agent text,
+  asn text,
+  country text,
+  region text,
+  city text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_crawler_events_owner_created
+  on public.crawler_events(owner_user_id, created_at desc);
+
+create index if not exists idx_crawler_events_category_created
+  on public.crawler_events(bot_category, created_at desc);
+
+create index if not exists idx_crawler_events_name_created
+  on public.crawler_events(bot_name, created_at desc);
+
+create index if not exists idx_crawler_events_path
+  on public.crawler_events(path);
+
+-- ============================================================================
+-- Table 5: public.sessions
+-- Atomic session rollup, human verification state, and alert deduplication.
+-- ============================================================================
+create table if not exists public.sessions (
+  session_id text primary key,
+  owner_user_id uuid,
+  link_id uuid references public.links(id) on delete set null,
+  site text,
+  entry_path text,
+  first_referrer text,
+  first_referrer_host text,
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  ref_param text,
+  country text,
+  region text,
+  city text,
+  device text,
+  asn text,
+  is_bot boolean not null default false,
+  is_human_verified boolean not null default false,
+  human_score smallint not null default 0,
+  alert_sent_at timestamptz,
+  pageview_count int not null default 0,
+  max_scroll smallint not null default 0,
+  total_dwell_ms int not null default 0,
+  first_seen_at timestamptz not null default now(),
+  last_seen_at timestamptz not null default now()
+);
+
+create index if not exists idx_sessions_owner_last_seen
+  on public.sessions(owner_user_id, last_seen_at desc);
+
+create index if not exists idx_sessions_verified_last_seen
+  on public.sessions(is_human_verified, last_seen_at desc);
+
+create index if not exists idx_sessions_utm_source
+  on public.sessions(utm_source);
+
+-- ============================================================================
+-- Table 6: public.workspace_settings
+-- Per-owner notification routing, alert thresholds, quiet hours, and plan.
+-- ============================================================================
+create table if not exists public.workspace_settings (
+  owner_user_id uuid primary key,
+  telegram_chat_id text,
+  discord_webhook_url text,
+  alert_mode text not null default 'verified',
+  min_human_score smallint not null default 30,
+  ignore_datacenter_alerts boolean not null default true,
+  quiet_hours_start smallint,
+  quiet_hours_end smallint,
+  timezone text not null default 'UTC',
+  digest_enabled boolean not null default false,
+  plan text not null default 'free',
+  updated_at timestamptz not null default now()
+);
+

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { CreateLinkSchema } from "@/lib/types";
 
 export async function GET() {
@@ -56,6 +57,15 @@ export async function POST(request: NextRequest) {
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`links-create:${ip}:${session.userId}`, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many link creations. Please wait a minute and try again." },
+      { status: 429 }
+    );
   }
 
   let body: unknown;

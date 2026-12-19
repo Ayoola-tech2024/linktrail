@@ -2,14 +2,15 @@
   <img src="public/logo.svg" alt="LinkTrail Logo" width="72" height="72" />
   <h1>LinkTrail</h1>
   <p>
-    <strong>Unified link routing, session stitching, and client-side behavioral analytics.</strong><br />
-    A lightweight Dub.co + PostHog hybrid built for creators, job seekers, freelancers, and engineering teams.
+    <strong>Real human visitors. Zero bot noise. Full AI crawler visibility.</strong><br />
+    Smart link routing, human-verified behavioral analytics, and silent AEO/GEO crawler intelligence.
   </p>
   <p>
-    <img src="https://img.shields.io/badge/Next.js-16-0F172A?style=flat-square" alt="Next.js 16" />
+    <img src="https://img.shields.io/badge/Next.js-16.5.3-0F172A?style=flat-square" alt="Next.js 16.5.3" />
     <img src="https://img.shields.io/badge/TypeScript-5-0F172A?style=flat-square" alt="TypeScript 5" />
-    <img src="https://img.shields.io/badge/Supabase-PostgreSQL-0D9488?style=flat-square" alt="Supabase PostgreSQL" />
+    <img src="https://img.shields.io/badge/Neon-PostgreSQL-0D9488?style=flat-square" alt="Neon PostgreSQL" />
     <img src="https://img.shields.io/badge/Embed-~2_KB-14B8A6?style=flat-square" alt="~2 KB Embed Script" />
+    <img src="https://img.shields.io/badge/MCP-Remote_Server-0F172A?style=flat-square" alt="Remote MCP Server" />
   </p>
 </div>
 
@@ -17,59 +18,55 @@
 
 ## Why LinkTrail?
 
-Standard link shorteners (like Bitly) stop counting at the click, leaving you blind to whether a visitor actually read your page or left immediately. Full analytics suites (like PostHog or GA4) are heavy to configure and hard to tie directly back to a specific outbound link without manual UTM parameters and complex dashboards.
+Standard link shorteners stop counting at the click. Heavy analytics suites are complex to wire up and still buzz your phone when AI crawlers like `Meta-ExternalAgent`, `GPTBot`, or `ClaudeBot` sweep your site from datacenter campuses.
 
-**LinkTrail bridges the gap** with one smart link + one ~2 KB script, turning every click into a plain-English visitor timeline:
+**LinkTrail separates real human buyers, founders, and readers from automated crawlers:**
 
-```text
-14:02  Clicked LinkedIn Link (/li) from London, UK
-14:03  Landed on /portfolio (session stitched, URL cleaned)
-14:04  Scrolled 75% down page · Active dwell 2m 14s
-14:05  Triggered download_cv → Telegram alert sent
-```
+- **Human-Signal Verification (`human_verified`)**: Fires notifications only after real engagement (`scroll`, `pointermove`, `touchstart`, `keydown`, or ≥3s visible tab dwell) — with atomic per-session deduplication.
+- **Multi-Layer Bot & AI Crawler Classifier**: Detects `Meta-ExternalAgent`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Bytespider`, generic `/bot|crawl|spider/`, headless browsers, empty User-Agents, and datacenter ASNs (`x-vercel-ip-as-number`).
+- **Silent AEO/GEO Intelligence (`crawler_events`)**: Logs every AI crawler sweep in a dedicated `public.crawler_events` table without buzzing your phone, so you can see which pages AI assistants are reading.
+- **Rich Per-Workspace Alerts**: Sends HTML Telegram and Discord embed alerts with **Referrer**, **UTM params**, **Human Score (0–100)**, **city/country**, and **scroll/dwell engagement** — scoped per workspace with optional quiet hours.
+- **Remote MCP Server (`/api/mcp`)**: Connect Cursor, Claude Desktop, or Windsurf using SHA-256 hashed personal API keys to manage links and query human and AI crawler analytics.
 
 ---
 
 ## How It Works
 
 ```text
-External Surface (GitHub / LinkedIn / Email / CV)
+External Surface (LinkedIn / X / GitHub / Email / Store Bio)
         │
         ▼  GET /r/[slug]
 Smart Redirect Engine
-  • Captures edge geo (country/city) & User-Agent
-  • Filters preview bots (Twitterbot, LinkedInBot, Slackbot, WhatsApp, etc.)
-  • Generates ephemeral session_id & logs `link_click`
+  • Captures edge geo (city/region/country), ASN, User-Agent, referrer & UTM params
+  • Classifies preview bots & AI crawlers → silently logs to public.crawler_events
+  • Issues ephemeral session_id & logs human link_click
         │
         ▼  HTTP 307 → destination_url?__pl=<session_id>
-Target Site (with <script src="/t.js" defer>)
-  • Stores session_id in sessionStorage & strips ?__pl from URL
-  • Tracks SPA pageviews, scroll depth (25/50/75/100%), dwell time, & `data-pl-event` clicks
+Target Site (<script src="https://linktrail.damisile.name.ng/s.js" defer></script>)
+  • Stores session_id & first-touch attribution in sessionStorage
+  • Cleans ?__pl from the address bar via history.replaceState
+  • Emits human_verified once on scroll/pointer/touch/key OR ≥3s visible dwell
+  • Tracks SPA pageviews, scroll depth (25/50/75/100%), dwell time & data-pl-event clicks
         │
-        ▼  navigator.sendBeacon → POST /api/event (204 No Content)
-Supabase PostgreSQL + Real-Time Alerts (Telegram / Discord) + /admin Timeline
+        ▼  navigator.sendBeacon → POST /api/event (/ingest, /api/pulse)
+Neon Serverless PostgreSQL + Per-Workspace Alerts (Telegram / Discord)
+  • Human sessions & events → public.sessions + public.events
+  • Bots & AI crawlers      → public.crawler_events (muted, AEO tab)
+  • Dashboard (/dashboard)  → Tabbed Overview, Smart Links, Visitors, AI Crawlers, Setup & Alerts
 ```
-
----
-
-## Platform Reality Check
-
-| Surface / Channel | Platform Constraint | LinkTrail Strategy |
-| :--- | :--- | :--- |
-| **Websites You Control** | Full JavaScript execution | ~2–3 KB `t.js` embed captures pageviews, scroll depth, dwell time, and clicks. |
-| **Emails & Signatures** | Scripts blocked; 1x1 pixels cached by Apple MPP & Gmail | Replace unreliable open pixels with deterministic Smart Links. |
-| **GitHub Profiles** | Markdown sanitized; images proxied via `camo.githubusercontent.com` | Place branded Smart Links in profile `README.md`, bio, and project tables. |
-| **LinkedIn Profiles** | Closed sandbox; zero third-party embeds | Use Smart Links in Featured links, bio CTAs, posts, and DMs. |
 
 ---
 
 ## Tech Stack
 
-- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, TypeScript, Tailwind CSS)
-- **Database:** [Neon](https://neon.tech/) (Serverless PostgreSQL)
-- **Validation:** [Zod](https://zod.dev/)
-- **Notifications:** Telegram Bot API & Discord Webhooks
-- **Deployment:** Vercel Edge / Serverless
+- **Framework:** [Next.js 16.5.3](https://nextjs.org/) (App Router, Turbopack, `cacheComponents`, `partialPrefetching`)
+- **UI & Styling:** React 19, [Tailwind CSS v4](https://tailwindcss.com/)
+- **Database:** [Neon](https://neon.tech/) Serverless PostgreSQL (`@neondatabase/serverless`)
+- **Authentication:** Neon Managed Better Auth (`@neon/auth`, Google OAuth + email/password) + HMAC-signed `/admin` fallback
+- **Validation:** [Zod](https://zod.dev/) v4
+- **Notifications:** Telegram Bot API & Discord Webhooks (per-workspace routing)
+- **AI / Agent Integration:** Remote Streamable HTTP MCP Server (`/api/mcp`)
+- **Testing:** Node.js built-in test runner (`npm test`)
 
 ---
 
@@ -91,24 +88,40 @@ cp .env.example .env.local
 
 | Variable | Required | Description |
 | :--- | :---: | :--- |
-| `DATABASE_URL` | Yes | Your Neon PostgreSQL connection string (`?sslmode=require`) |
-| `ADMIN_PASSWORD` | Yes | Password protecting the `/admin` dashboard and link mutations |
-| `ALLOWED_ORIGINS` | Yes | Comma-separated origins permitted to post to `/ingest` & `/api/event` |
-| `TELEGRAM_BOT_TOKEN` | No | Telegram bot token for instant high-intent alerts |
-| `TELEGRAM_CHAT_ID` | No | Target Telegram chat/channel ID |
-| `DISCORD_WEBHOOK_URL` | No | Optional Discord webhook URL for notifications |
+| `DATABASE_URL` | Yes | Neon PostgreSQL connection string (`?sslmode=require`) |
+| `NEON_AUTH_BASE_URL` | Yes | Neon Managed Better Auth base URL |
+| `NEON_AUTH_JWKS_URL` | Yes | Neon Managed Better Auth JWKS endpoint URL |
+| `NEON_AUTH_COOKIE_SECRET` | Yes | Secret used to sign auth cookies (`openssl rand -base64 32`) |
+| `ADMIN_PASSWORD` | Yes | Password protecting the super-admin `/admin` console |
+| `ALLOWED_ORIGINS` | No | Comma-separated origins allowed to post to `/ingest` & `/api/event` |
+| `TELEGRAM_BOT_TOKEN` | No | Default Telegram bot token for instant alerts |
+| `TELEGRAM_CHAT_ID` | No | Default Telegram chat/channel ID (workspace overrides supported in UI) |
+| `DISCORD_WEBHOOK_URL` | No | Default Discord webhook URL (workspace overrides supported in UI) |
 
-### 3. Run Locally
+> Never commit `.env.local` or paste real secrets into issues or docs.
+
+### 3. Apply Database Schema Migrations
+
+Run the idempotent migration runner against your Neon database:
+
+```bash
+node scripts/migrate-db.mjs
+```
+
+This creates/updates `users`, `workspaces`, `workspace_settings`, `links`, `sessions`, `events`, `crawler_events`, and `api_keys` safely without dropping existing data.
+
+### 4. Run Locally
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the LinkTrail landing page.
+Open [http://localhost:3000](http://localhost:3000) to view the landing page, or sign up at `/signup` to access `/dashboard`.
 
-### 4. Verify Code Quality
+### 5. Verify Code Quality & Tests
 
 ```bash
+npm test
 npm run typecheck
 npm run lint
 npm run build
@@ -116,44 +129,42 @@ npm run build
 
 ---
 
-## Project Structure
+## Remote MCP Server (`/api/mcp`)
 
-```text
-linktrail/
-├── app/
-│   ├── icon.svg          # Brand favicon
-│   ├── globals.css       # Design tokens & global styles
-│   ├── layout.tsx        # Root layout & typography
-│   └── page.tsx          # Public landing page
-├── components/
-│   ├── Logo.tsx          # LinkTrail SVG mark & wordmark
-│   └── SessionPreview.tsx# Interactive stitched-timeline preview
-├── lib/
-│   ├── env.ts            # Zod-validated server env contract
-│   ├── supabase.ts       # Server-only Supabase Service Role client
-│   └── types.ts          # Global TypeScript interfaces & Zod schemas
-├── public/
-│   └── logo.svg          # Vector logomark
-├── .env.example          # Environment variable contract
-└── package.json
+Generate a personal API key inside `/dashboard` → **Setup & API**, then add LinkTrail to Cursor, Claude Desktop, or Windsurf:
+
+```json
+{
+  "mcpServers": {
+    "linktrail": {
+      "url": "https://linktrail.damisile.name.ng/api/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_API_KEY>"
+      }
+    }
+  }
+}
 ```
-
----
-
-## 1-Click Deploy
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAyoola-tech2024%2Flinktrail&env=DATABASE_URL,ADMIN_PASSWORD&project-name=linktrail&repository-name=linktrail)
 
 ---
 
 ## Framework Embed Snippets
 
-### Static HTML / Shopify / Webflow / Carrd
+### Static HTML / Shopify / WordPress / Carrd
+
 ```html
-<script src="https://linktrail.damisile.name.ng/s.js" defer></script>
+<script src="https://linktrail.damisile.name.ng/s.js?k=<YOUR_WORKSPACE_KEY>" defer></script>
+```
+
+### Declarative Action Tracking (Zero JS)
+
+```html
+<button data-pl-event="add_to_cart">Add to Cart</button>
+<a href="/resume.pdf" data-pl-event="download_cv">Download CV</a>
 ```
 
 ### Next.js (App Router + First-Party Proxy)
+
 ```ts
 // next.config.ts
 import { withLinkTrailRewrites } from "@linktrail/sdk/next";
@@ -164,6 +175,7 @@ export default {
   },
 };
 ```
+
 ```tsx
 // app/layout.tsx
 <head>
@@ -172,10 +184,7 @@ export default {
 ```
 
 ### React / Vite / Vue / Svelte
-```html
-<!-- index.html / app.html -->
-<script src="https://linktrail.damisile.name.ng/s.js" defer></script>
-```
+
 ```ts
 import { track } from "@linktrail/sdk";
 track("checkout_start", { plan: "pro" });
@@ -183,15 +192,46 @@ track("checkout_start", { plan: "pro" });
 
 ---
 
-## 10-Phase Build Roadmap
+## Project Structure
 
-- [x] **Phase 1:** Repo Setup & Environment Configuration
-- [x] **Phase 2:** Database Schema & Indexes (`links`, `events`, Neon PostgreSQL)
-- [x] **Phase 3:** Smart Redirect Engine (`app/r/[slug]/route.ts`)
-- [x] **Phase 4:** Bot Filtering & Real-Time Alerts (`lib/bot.ts`, `lib/notify.ts`)
-- [x] **Phase 5:** Event Ingestion API (`app/api/event/route.ts` + `/ingest`)
-- [x] **Phase 6:** Lightweight Embed Script (`public/t.js` + `/s.js`) & Session Stitching
-- [x] **Phase 7:** Auth & Security Hardening
-- [x] **Phase 8:** Minimalist Dashboard (`/admin`)
-- [x] **Phase 9:** Custom Domain & Live Integration (`linktrail.damisile.name.ng`)
-- [x] **Phase 10:** Public Launch, Multi-User Schema & `@linktrail/sdk` Packaging
+```text
+linktrail/
+├── app/
+│   ├── api/              # event, links, keys, mcp, health, crawlers, settings, events/export, auth, admin
+│   ├── r/[slug]/         # Smart Redirect Engine (HTTP 307 + ?__pl=<session_id>)
+│   ├── dashboard/        # Multi-tenant tabbed SaaS dashboard
+│   ├── admin/            # Super-admin console (role === "admin" enforced)
+│   ├── login/ & signup/  # Neon Managed Better Auth pages
+│   ├── privacy/ & terms/ # Legal pages
+│   └── page.tsx          # Commercial SaaS landing page & USD/NGN pricing
+├── components/
+│   ├── dashboard/        # Modular tabs (Overview, Smart Links, Visitors, AI Crawlers, Setup, Alerts)
+│   ├── SessionPreview.tsx# Interactive timeline + AI Crawler (Muted) preview
+│   ├── McpPanel.tsx      # Personal API key management & MCP setup snippet
+│   └── Logo.tsx          # LinkTrail SVG mark & wordmark
+├── db/
+│   └── schema.sql        # Idempotent PostgreSQL schema
+├── lib/
+│   ├── bot.ts            # Multi-layer bot, AI crawler & datacenter ASN classifier
+│   ├── attribution.ts    # Referrer, UTM, AI referral & Human Score (0–100) engine
+│   ├── notify.ts         # Per-workspace Telegram & Discord alert dispatcher
+│   ├── timeline.ts       # Plain-English session timeline builder
+│   ├── auth.ts           # Neon Auth + HMAC super-admin session helpers
+│   ├── api-keys.ts       # SHA-256 hashed API key authentication
+│   ├── db.ts             # Neon serverless SQL client
+│   └── env.ts            # Zod-validated server env & origin helpers
+├── public/
+│   └── t.js              # ~2 KB embed script (served via /s.js rewrite)
+├── scripts/
+│   └── migrate-db.mjs    # Idempotent Neon migration runner
+├── tests/                # Automated unit test suite (npm test)
+├── packages/sdk/         # @linktrail/sdk helper package
+├── .env.example          # Environment variable contract
+└── package.json
+```
+
+---
+
+## 1-Click Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAyoola-tech2024%2Flinktrail&env=DATABASE_URL,NEON_AUTH_BASE_URL,NEON_AUTH_JWKS_URL,NEON_AUTH_COOKIE_SECRET,ADMIN_PASSWORD&project-name=linktrail&repository-name=linktrail)

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CopyAgentPromptButton } from "@/components/CopyAgentPromptButton";
 import { LinkTrailLogo } from "@/components/Logo";
 import { SessionPreview } from "@/components/SessionPreview";
@@ -9,120 +10,186 @@ const APP_DOMAIN = "linktrail.damisile.name.ng";
 const PIPELINE_STEPS = [
   {
     step: "01",
-    title: "Smart Redirect",
+    title: "Smart Redirect & Attribution",
     endpoint: "GET /r/[slug]",
     description:
-      "Distribute branded vanity links across GitHub, LinkedIn, resumes, and emails. LinkTrail resolves edge geolocation, filters preview crawlers, and returns an instant HTTP 307 redirect with ?__pl=<session_id>.",
+      "Share clean branded links across X, LinkedIn, GitHub, WhatsApp, and email. LinkTrail captures referrer, UTM params, city/country, and separates preview bots & AI crawlers before returning an instant HTTP 307 redirect.",
   },
   {
     step: "02",
-    title: "Tiny Embed Script",
+    title: "Human-Signal Verification",
     endpoint: "public/t.js (~2 KB)",
     description:
-      "Drop one dependency-free script onto your site. It stores the session ID, cleans the URL bar via history.replaceState, and tracks SPA navigation, scroll depth (25–100%), active dwell time, and data-pl-event clicks.",
+      "Drop one dependency-free script onto your site. It keeps a single sessionStorage UUID, cleans the URL bar, and emits human_verified only on real scroll, pointer, touch, key, or 3+ seconds of visible tab dwell.",
   },
   {
     step: "03",
-    title: "Plain-English Timeline & Alerts",
+    title: "Clean Alerts & AEO Logs",
     endpoint: "POST /api/event",
     description:
-      "Pre-click source metadata and post-click behavior stitch into a single chronological narrative—and fire instant Telegram or Discord alerts when high-intent actions occur.",
+      "Verified humans trigger rich Telegram or Discord alerts with referrer, UTM, and Human Score. AI crawlers like Meta-ExternalAgent and GPTBot are logged silently to AEO Intelligence—zero phone buzzes.",
+  },
+];
+
+const USE_CASES = [
+  {
+    badge: "Creators & Affiliates",
+    title: "Know which bio link actually converts",
+    description:
+      "Stop trusting inflated bot click counters. See which Instagram, X, YouTube, or newsletter link sends real readers who scroll, stay, and click your offer.",
+  },
+  {
+    badge: "Founders & Portfolios",
+    title: "Spot real founders, mute AI sweeps",
+    description:
+      "Get pinged when a real human recruiter or investor reads your case studies or downloads your CV—while Meta, OpenAI, and Claude crawlers log quietly in the background.",
+  },
+  {
+    badge: "Online Stores",
+    title: "Track drops without heavy scripts",
+    description:
+      "Paste one <2 KB tag into Shopify, WooCommerce, or Carrd. Tag Add to Cart or Checkout buttons with data-pl-event—no cookies, no slowdown, no complex dashboards.",
+  },
+  {
+    badge: "Developers & AI Builders",
+    title: "Manage analytics from Cursor & Claude",
+    description:
+      "Use the built-in Remote MCP Server (/api/mcp) with personal API keys to create smart links, pull referrer stats, and inspect AI crawler sweeps right inside your IDE.",
+  },
+];
+
+const PRICING_TIERS = [
+  {
+    id: "free",
+    name: "Free",
+    tagline: "Everything you need to kill bot noise on day one.",
+    priceUsd: "$0",
+    priceNgn: "₦0",
+    cadence: "forever",
+    ctaLabel: "Start Free",
+    ctaHref: "/signup",
+    highlighted: false,
+    features: [
+      "5 smart links",
+      "1,000 human events / month",
+      "AI crawler detection & silent AEO log",
+      "7-day history & session timelines",
+      "Telegram & Discord alerts",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    tagline: "For growing creators, stores, founders, and AI teams.",
+    priceUsd: "$5",
+    priceNgn: "₦5,000",
+    cadence: "/ month",
+    ctaLabel: "Upgrade to Pro",
+    ctaHref: "/signup?plan=pro",
+    highlighted: true,
+    features: [
+      "Unlimited smart links",
+      "50,000 human events / month",
+      "Full AEO / AI crawler analytics & sweep detection",
+      "Quiet hours & custom alert rules",
+      "CSV / JSON data export",
+      "Personal MCP API keys (/api/mcp)",
+      "1-year event retention",
+      "Priority support",
+    ],
   },
 ];
 
 const CHANNELS = [
   {
-    surface: "Websites You Control",
+    surface: "Websites & Stores",
     constraint: "Full JavaScript execution allowed",
     strategy:
-      "2 KB embed captures pageviews, edge geo, scroll milestones, dwell time, and outbound clicks.",
+      "Under-2 KB /s.js captures referrer, UTMs, scroll milestones, dwell time, human_verified signals, and silent AI crawlers.",
   },
   {
     surface: "Emails & Signatures",
-    constraint: "Scripts blocked; 1x1 pixels cached by Apple MPP & Gmail",
+    constraint: "Scripts blocked; 1×1 pixels cached by Apple MPP & Gmail",
     strategy:
-      "Discard fragile open pixels and use deterministic Smart Links as the primary intent signal.",
+      "Skip fragile open pixels and use deterministic Smart Links as your verified click-to-read signal.",
   },
   {
-    surface: "GitHub Profiles",
-    constraint: "Markdown sanitized; assets proxied through camo",
+    surface: "GitHub & X / LinkedIn",
+    constraint: "Closed sandboxes; zero third-party embeds",
     strategy:
-      "Embed branded Smart Links in profile READMEs, project tables, and bio sections.",
+      "Share Smart Links in READMEs, bios, Featured cards, and posts—then stitch the visitor's session the moment they land.",
   },
   {
-    surface: "LinkedIn Profiles",
-    constraint: "Closed sandbox; zero third-party embeds",
+    surface: "AI Search & Crawlers",
+    constraint: "Stateless datacenter sweeps pollute normal analytics",
     strategy:
-      "Place Smart Links in Featured cards, bio CTAs, posts, and direct outreach messages.",
+      "Detect Meta-ExternalAgent, GPTBot, ClaudeBot, PerplexityBot & Bytespider and route them quietly to crawler_events.",
   },
-];
-
-const ROADMAP = [
-  { phase: "01", title: "Repo Setup & Env Contracts", status: "Done" },
-  { phase: "02", title: "Database Schema & Indexes", status: "Done" },
-  { phase: "03", title: "Smart Redirect Engine", status: "Done" },
-  { phase: "04", title: "Bot Filtering & Alerts", status: "Done" },
-  { phase: "05", title: "Event Ingestion API", status: "Done" },
-  { phase: "06", title: "2 KB Embed Script (t.js)", status: "Done" },
-  { phase: "07", title: "Auth & Security Hardening", status: "Done" },
-  { phase: "08", title: "Minimalist /admin Dashboard", status: "Done" },
-  { phase: "09", title: "Custom Domain & Live Integration", status: "Done" },
-  { phase: "10", title: "Open-Source & SaaS Packaging", status: "Done" },
 ];
 
 const COMPARISON_ROWS = [
   {
     feature: "Setup time",
-    shorteners: "1 minute (link only)",
-    heavy: "Hours (SDKs + UTM tags)",
-    linktrail: "1 minute (link + 1 script tag)",
+    shorteners: "1 min (link only)",
+    heavy: "Hours (SDKs + config)",
+    linktrail: "1 min (link + 1 script tag)",
   },
   {
-    feature: "After-the-click visibility",
-    shorteners: "Stops at the redirect",
-    heavy: "Disconnected from links",
-    linktrail: "Stitched in one session",
+    feature: "Referrer & UTM attribution",
+    shorteners: "Basic or paid add-on",
+    heavy: "Complex setup & reports",
+    linktrail: "First-touch referrer, UTM & AI referrals",
   },
   {
-    feature: "Reporting format",
-    shorteners: "Click counter",
-    heavy: "Complex charts & acronyms",
-    linktrail: "Plain-English timeline",
+    feature: "Bot & AI crawler noise",
+    shorteners: "Inflates click counts",
+    heavy: "Filters poorly or drops data",
+    linktrail: "Mutes alerts + logs AEO crawler table",
   },
   {
-    feature: "Ad-blocker & EDR safety",
-    shorteners: "Link only",
-    heavy: "Often blocked or flagged",
-    linktrail: "Neutral /s.js + zero keylogging",
+    feature: "AI Crawler / AEO Intelligence",
+    shorteners: "Not available",
+    heavy: "Not available",
+    linktrail: "Built-in (Meta, OpenAI, Claude, Perplexity)",
   },
   {
-    feature: "Instant click & action alerts",
-    shorteners: "Rare / paid tiers",
-    heavy: "Complex webhooks",
-    linktrail: "Built-in Telegram & Discord",
+    feature: "Real-time human alerts",
+    shorteners: "Rare / expensive tiers",
+    heavy: "Complex webhook pipelines",
+    linktrail: "Telegram & Discord (verified humans only)",
+  },
+  {
+    feature: "Ad-blocker & privacy safety",
+    shorteners: "Link redirect only",
+    heavy: "Often blocked; cookie banners",
+    linktrail: "Cookieless /s.js + zero keylogging",
   },
 ];
 
 const FAQS = [
   {
     q: "What is LinkTrail?",
-    a: "LinkTrail is a smart link router and lightweight (<2 KB) behavioral tracker combined into one tool. It connects outbound clicks from your bio, store, or email to on-page scroll depth, dwell time, and button clicks in a plain-English timeline.",
+    a: "LinkTrail is a smart link router, privacy-safe behavioral tracker, and AI crawler (AEO/GEO) intelligence platform. It shows you real human visitors with referrer/UTM attribution and plain-English timelines—while silently logging AI crawlers without buzzing your phone.",
   },
   {
-    q: "How is LinkTrail different from Bitly or Google Analytics?",
-    a: "Bitly stops counting the moment someone clicks your link, while Google Analytics and PostHog require heavy setup and don't easily tie back to individual outreach links. LinkTrail stitches both layers together automatically in under a minute.",
+    q: "Why don't AI crawlers like Meta-ExternalAgent or GPTBot trigger my alerts?",
+    a: "LinkTrail combines multi-layer User-Agent matching (Meta-ExternalAgent, GPTBot, ClaudeBot, PerplexityBot, Bytespider, generic bots/headless tools), datacenter ASN checks, and human-signal verification. Alerts only fire when a real visitor scrolls, moves their pointer, taps, presses a key, or dwells visibly for 3+ seconds.",
   },
   {
-    q: "Will ad blockers or antivirus tools flag LinkTrail?",
-    a: "No. LinkTrail uses neutral first-party routes (/s.js and /ingest), never captures keystrokes or form inputs, uses zero third-party cookies, and supports a 1-line first-party reverse proxy via @linktrail/sdk.",
+    q: "What happens to AI crawler visits instead of getting deleted?",
+    a: "They are logged silently into a dedicated crawler_events table and surfaced in the AI Crawlers / AEO tab. You can track which blog posts, docs, or product pages are being swept for AI search and training indexes—without polluting your human visitor feed.",
+  },
+  {
+    q: "Does LinkTrail capture referrer and UTM parameters?",
+    a: "Yes. Every session captures document.referrer, referrer hostname, utm_source, utm_medium, utm_campaign, utm_term, utm_content, ?ref=, and AI referral sources. First-touch attribution is persisted across page transitions and displayed directly inside your Telegram/Discord alerts and dashboard.",
   },
   {
     q: "Can I use LinkTrail on Shopify, WordPress, or Carrd without coding?",
-    a: "Yes. Create your Smart Links in the dashboard using one-click presets, then paste a single <script> tag into your site's header—no npm, build step, or developer setup required.",
+    a: "Yes. Create smart links in the dashboard using one-click presets, then paste one <script> tag into your site header—no npm, build step, or developer setup required.",
   },
   {
-    q: "Does LinkTrail work on LinkedIn, GitHub, and email signatures?",
-    a: "Yes. Because LinkedIn, GitHub, and email clients block scripts and proxy 1x1 tracking pixels, LinkTrail uses deterministic Smart Links on those surfaces and stitches the visitor's session the moment they land on your site.",
+    q: "Can I pay in NGN (₦) or USD ($)?",
+    a: "Yes. Start on the Free plan ($0 / ₦0 forever). When you need unlimited links, 50,000 monthly human events, quiet hours, CSV/JSON export, MCP API keys, and 1-year retention, Pro is $5/month or ₦5,000/month.",
   },
 ];
 
@@ -135,7 +202,7 @@ const JSON_LD = {
       url: "https://linktrail.damisile.name.ng",
       name: "LinkTrail",
       description:
-        "Smart link routing and privacy-safe behavioral analytics with plain-English visitor timelines.",
+        "Real human visitors. Zero bot noise. Full AI crawler visibility. Smart link routing, referrer/UTM attribution, and silent AEO intelligence.",
     },
     {
       "@type": "SoftwareApplication",
@@ -145,44 +212,36 @@ const JSON_LD = {
       operatingSystem: "Web",
       url: "https://linktrail.damisile.name.ng",
       description:
-        "A lightweight smart link shortener and <2 KB website tracker that stitches outbound clicks to scroll depth, dwell time, and real-time Telegram/Discord alerts.",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
+        "A smart link router and under-2 KB website tracker that verifies real human visitors, captures referrer/UTM attribution, sends clean Telegram/Discord alerts, and silently logs AI crawlers for AEO/GEO visibility.",
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Free",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        {
+          "@type": "Offer",
+          name: "Pro",
+          price: "5",
+          priceCurrency: "USD",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: "5",
+            priceCurrency: "USD",
+            unitText: "MONTH",
+          },
+        },
+      ],
       featureList: [
         "Branded HTTP 307 Smart Links",
         "Under 2 KB zero-dependency embed script (/s.js)",
+        "Human-signal verification (human_verified)",
+        "Referrer, UTM & AI referral attribution",
+        "Multi-layer AI crawler detection & silent AEO log",
+        "Per-workspace Telegram and Discord alerts",
         "Plain-English visitor session timelines",
-        "Automatic preview-bot filtering",
-        "Real-time Telegram and Discord alerts",
-        "Ad-blocker resilient first-party proxy support",
         "Built-in Remote MCP Server (/api/mcp) for AI agents",
-      ],
-    },
-    {
-      "@type": "HowTo",
-      name: "How to track link clicks and page behavior with LinkTrail",
-      step: [
-        {
-          "@type": "HowToStep",
-          position: 1,
-          name: "Create a Smart Link",
-          text: "Create a branded short link in your LinkTrail dashboard and share it on LinkedIn, GitHub, Instagram, or email.",
-        },
-        {
-          "@type": "HowToStep",
-          position: 2,
-          name: "Paste the <2 KB embed script",
-          text: "Add <script src='https://linktrail.damisile.name.ng/s.js' defer></script> to your website or online store.",
-        },
-        {
-          "@type": "HowToStep",
-          position: 3,
-          name: "Read plain-English visitor timelines",
-          text: "View stitched sessions showing source, location, scroll depth, active dwell time, and key button clicks.",
-        },
       ],
     },
     {
@@ -224,11 +283,18 @@ export default function Home() {
               How it works
             </a>
             <a
-              href="#channels"
-              id="nav-channels"
+              href="#use-cases"
+              id="nav-use-cases"
               className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
             >
-              Channels
+              Use Cases
+            </a>
+            <a
+              href="#pricing"
+              id="nav-pricing"
+              className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
+            >
+              Pricing
             </a>
             <a
               href="#quickstart"
@@ -238,39 +304,101 @@ export default function Home() {
               Quickstart
             </a>
             <a
-              href="#roadmap"
-              id="nav-roadmap"
+              href="#faq"
+              id="nav-faq"
               className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
             >
-              Roadmap
+              FAQ
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
-            <a
+            <Link
               href="/login"
               id="nav-login"
-              className="inline-flex h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3.5 text-sm font-medium text-slate-800 transition-all hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
-              Sign In
-            </a>
-            <a
-              href={GITHUB_URL}
-              id="nav-github"
-              target="_blank"
-              rel="noopener noreferrer"
               className="hidden h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3.5 text-sm font-medium text-slate-800 transition-all hover:bg-slate-50 sm:inline-flex dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              GitHub
-            </a>
-            <a
+              Sign In
+            </Link>
+            <Link
               href="/signup"
               id="nav-get-started"
               className="inline-flex h-9 items-center rounded-lg bg-slate-900 px-3.5 text-sm font-medium text-white transition-all hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
             >
               Get Started
-            </a>
+            </Link>
+
+            {/* Mobile dropdown menu (zero extra client JS) */}
+            <details className="relative md:hidden">
+              <summary
+                aria-label="Toggle navigation menu"
+                className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-slate-900/12 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="4" y1="6" x2="20" y2="6" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+              </summary>
+              <div className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-900/10 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+                <a
+                  href="#how-it-works"
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  How it works
+                </a>
+                <a
+                  href="#use-cases"
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Use Cases
+                </a>
+                <a
+                  href="#pricing"
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Pricing
+                </a>
+                <a
+                  href="#quickstart"
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Quickstart
+                </a>
+                <a
+                  href="#faq"
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  FAQ
+                </a>
+                <div className="my-1 border-t border-slate-900/8 dark:border-slate-800" />
+                <Link
+                  href="/login"
+                  className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800"
+                >
+                  Sign In
+                </Link>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </details>
           </div>
         </div>
       </header>
@@ -281,33 +409,33 @@ export default function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <p className="animate-fade-up font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                Smart links + simple analytics
+                Smart links · Human attribution · AEO intelligence
               </p>
-              <h1 className="animate-fade-up-delay-1 mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.1] dark:text-slate-50">
-                Know what happens after someone clicks your link.
+              <h1 className="animate-fade-up-delay-1 mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.08] dark:text-slate-50">
+                Real human visitors. Zero bot noise. Full AI crawler visibility.
               </h1>
               <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
-                Most link shorteners stop at the click. LinkTrail shows you who
-                came from your bio, store, or email—how far they scrolled, how
-                long they stayed, and sends you a ping when they take action.
+                Built for creators, store owners, affiliates, founders, and
+                developers. See exactly where real buyers and readers came from
+                (referrer + UTM), get Telegram alerts only after human
+                engagement, and silently track AI crawlers indexing your site.
               </p>
 
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
-                <a
+                <Link
                   href="/signup"
                   id="hero-quickstart-cta"
                   data-pl-event="cta_quickstart"
                   className="inline-flex h-11 items-center justify-center rounded-lg bg-slate-900 px-5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
                 >
-                  Create Free Account
-                </a>
+                  Start Free — No Card Required
+                </Link>
                 <a
-                  href="#quickstart"
-                  id="hero-github-cta"
-                  data-pl-event="cta_setup"
+                  href="#pricing"
+                  id="hero-pricing-cta"
                   className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-900/12 bg-white px-5 text-sm font-medium text-slate-800 transition-all hover:-translate-y-0.5 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  See How It Works
+                  View Pricing
                 </a>
               </div>
 
@@ -322,18 +450,18 @@ export default function Home() {
                 </div>
                 <div>
                   <dt className="text-xs text-slate-500 dark:text-slate-400">
-                    Setup time
+                    Alert signal
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    ~1 min
+                    Humans only
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-slate-500 dark:text-slate-400">
-                    Bot filtering
+                    AI crawlers
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    Automatic
+                    Logged silently
                   </dd>
                 </div>
               </dl>
@@ -345,10 +473,91 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Live Telegram Alert Proof Card */}
+        <section
+          id="alert-proof"
+          className="border-t border-slate-900/8 bg-white py-16 transition-colors sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                Live Alert Proof
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+                Your phone only buzzes when it&apos;s a real person.
+              </h2>
+              <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+                Stop waking up to datacenter crawler floods masquerading as
+                buyers. LinkTrail verifies human engagement first and routes AI
+                indexers quietly to your AEO log.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {/* Real Human Alert */}
+              <div className="rounded-2xl border border-teal-600/30 bg-[#FAFAF9] p-6 shadow-xs dark:border-teal-500/30 dark:bg-slate-900/90">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-900/8 pb-3 dark:border-slate-800">
+                  <span className="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">
+                    @linkTrail_bot · Telegram
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800 ring-1 ring-teal-600/20 dark:bg-teal-950/70 dark:text-teal-300 dark:ring-teal-500/30">
+                    Real Human Alert (Sent ✅)
+                  </span>
+                </div>
+                <div className="mt-4 space-y-2.5 font-mono text-xs leading-6 text-slate-800 sm:text-[13px] dark:text-slate-200">
+                  <p className="font-semibold text-slate-900 dark:text-slate-50">
+                    Verified Human Visitor · Score 88/100
+                  </p>
+                  <p>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Source:{" "}
+                    </span>
+                    x.com (utm_source=launch)
+                  </p>
+                  <p>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Location:{" "}
+                    </span>
+                    London, UK · Desktop
+                  </p>
+                  <p>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Engagement:{" "}
+                    </span>
+                    1m 42s · 75% scroll
+                  </p>
+                </div>
+              </div>
+
+              {/* AI Crawler Sweep */}
+              <div className="rounded-2xl border border-amber-500/30 bg-[#FAFAF9] p-6 shadow-xs dark:border-amber-500/30 dark:bg-slate-900/90">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-900/8 pb-3 dark:border-slate-800">
+                  <span className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400">
+                    crawler_events · AEO Intelligence
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-600/20 dark:bg-amber-950/70 dark:text-amber-300 dark:ring-amber-500/30">
+                    AI Crawler Sweep (Muted 🔇)
+                  </span>
+                </div>
+                <div className="mt-4 space-y-2.5 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                  <p className="font-mono text-xs font-semibold text-slate-900 sm:text-[13px] dark:text-slate-50">
+                    Meta-ExternalAgent · 9 blog pages swept from DeKalb, US
+                  </p>
+                  <p className="text-xs leading-6 text-slate-600 sm:text-[13px] dark:text-slate-400">
+                    Logged silently to AEO Intelligence — zero phone buzzes.
+                    Review sweeps from Meta, OpenAI, Anthropic, and Perplexity
+                    anytime inside your dashboard.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* How It Works */}
         <section
           id="how-it-works"
-          className="border-t border-slate-900/8 bg-white py-16 transition-colors sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40"
+          className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
@@ -368,7 +577,7 @@ export default function Home() {
               {PIPELINE_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="flex flex-col justify-between rounded-xl border border-slate-900/10 bg-[#FAFAF9] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-slate-700"
+                  className="flex flex-col justify-between rounded-xl border border-slate-900/10 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-slate-700"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -392,10 +601,136 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Platform Reality Check */}
+        {/* Use Cases */}
+        <section
+          id="use-cases"
+          className="border-t border-slate-900/8 bg-white py-16 transition-colors sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                Use Cases
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+                Simple enough for non-developers. Powerful for builders.
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {USE_CASES.map((item) => (
+                <div
+                  key={item.badge}
+                  className="rounded-xl border border-slate-900/10 bg-[#FAFAF9] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-slate-700"
+                >
+                  <span className="inline-block rounded-md bg-teal-50 px-2 py-0.5 font-mono text-[11px] font-medium text-teal-800 dark:bg-teal-950/70 dark:text-teal-300">
+                    {item.badge}
+                  </span>
+                  <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section
+          id="pricing"
+          className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
+        >
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
+                Pricing (USD / NGN)
+              </p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
+                Honest pricing built to scale with you.
+              </h2>
+              <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+                Start free with zero credit card required. Upgrade anytime in
+                USD or NGN.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              {PRICING_TIERS.map((tier) => (
+                <div
+                  key={tier.id}
+                  className={`flex flex-col justify-between rounded-2xl border p-7 transition-all ${
+                    tier.highlighted
+                      ? "border-teal-600/50 bg-white shadow-lg ring-1 ring-teal-500/20 dark:border-teal-500/50 dark:bg-slate-900"
+                      : "border-slate-900/10 bg-white/80 dark:border-slate-800 dark:bg-slate-900/60"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+                        {tier.name}
+                      </h3>
+                      {tier.highlighted && (
+                        <span className="rounded-full bg-teal-600 px-2.5 py-0.5 text-[11px] font-semibold text-white dark:bg-teal-500 dark:text-slate-950">
+                          Most Popular
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                      {tier.tagline}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <span className="text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+                        {tier.priceUsd}
+                      </span>
+                      <span className="text-lg font-medium text-slate-400">
+                        /
+                      </span>
+                      <span className="text-2xl font-semibold tracking-tight text-teal-700 dark:text-teal-400">
+                        {tier.priceNgn}
+                      </span>
+                      <span className="text-sm text-slate-500 dark:text-slate-400">
+                        {tier.cadence}
+                      </span>
+                    </div>
+
+                    <ul className="mt-6 space-y-3 border-t border-slate-900/8 pt-6 text-sm text-slate-700 dark:border-slate-800 dark:text-slate-300">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 text-teal-600 dark:text-teal-400"
+                          >
+                            ✓
+                          </span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={tier.ctaHref}
+                    className={`mt-8 inline-flex h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-semibold transition-all ${
+                      tier.highlighted
+                        ? "bg-slate-900 text-white hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+                        : "border border-slate-900/12 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    {tier.ctaLabel}
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Where It Works */}
         <section
           id="channels"
-          className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
+          className="border-t border-slate-900/8 bg-white py-16 transition-colors sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
@@ -405,13 +740,9 @@ export default function Home() {
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
                 Made for the places you actually share links.
               </h2>
-              <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                Social apps and email clients block normal tracking scripts.
-                LinkTrail handles each one without breaking your links.
-              </p>
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-xl border border-slate-900/10 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="mt-10 overflow-hidden rounded-xl border border-slate-900/10 bg-[#FAFAF9] dark:border-slate-800 dark:bg-slate-900/70">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
@@ -448,7 +779,7 @@ export default function Home() {
         {/* Quickstart / Drop-in Integration */}
         <section
           id="quickstart"
-          className="border-t border-slate-900/8 bg-white py-16 transition-colors sm:py-20 dark:border-slate-800/80 dark:bg-slate-900/40"
+          className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
@@ -544,71 +875,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 10-Phase Build Roadmap */}
-        <section
-          id="roadmap"
-          className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                  10-Phase Build Plan
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-                  Built in the open, phase by phase.
-                </h2>
-              </div>
-              <a
-                href={GITHUB_URL}
-                id="roadmap-github-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-teal-700 transition-colors hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
-              >
-                Follow progress on GitHub →
-              </a>
-            </div>
-
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {ROADMAP.map((item) => {
-                const isDone = item.status === "Done";
-                const isNext = item.status === "Next";
-                return (
-                  <div
-                    key={item.phase}
-                    className={`rounded-xl border p-4 transition-all duration-200 hover:-translate-y-0.5 ${
-                      isDone
-                        ? "border-teal-600/30 bg-white dark:border-teal-500/30 dark:bg-slate-900/90"
-                        : "border-slate-900/10 bg-white/70 dark:border-slate-800 dark:bg-slate-900/50"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-slate-400 dark:text-slate-500">
-                        Phase {item.phase}
-                      </span>
-                      <span
-                        className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-medium ${
-                          isDone
-                            ? "bg-teal-50 text-teal-700 dark:bg-teal-950/80 dark:text-teal-300"
-                            : isNext
-                              ? "bg-slate-900 text-white dark:bg-teal-500 dark:text-slate-950"
-                              : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
-                        }`}
-                      >
-                        {item.status}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-sm font-medium text-slate-900 dark:text-slate-100">
-                      {item.title}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
         {/* Comparison (SXO / AEO) */}
         <section
           id="compare"
@@ -699,26 +965,48 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-slate-900/8 bg-white transition-colors dark:border-slate-800/80 dark:bg-slate-950">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-1.5">
             <LinkTrailLogo size={24} />
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              {APP_DOMAIN} · Unified link routing &amp; behavioral analytics.
+              {APP_DOMAIN} · Human visitor attribution &amp; AI crawler
+              intelligence.
             </span>
           </div>
-          <div className="flex items-center gap-6 text-xs text-slate-500 dark:text-slate-400">
-            <a
-              href="#how-it-works"
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400"
+          >
+            <Link
+              href="/#pricing"
               className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
             >
-              Architecture
-            </a>
-            <a
-              href="#quickstart"
+              Pricing
+            </Link>
+            <Link
+              href="/login"
               className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
             >
-              Quickstart
-            </a>
+              Sign In
+            </Link>
+            <Link
+              href="/signup"
+              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
+            >
+              Sign Up
+            </Link>
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
+            >
+              Privacy
+            </Link>
+            <Link
+              href="/terms"
+              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
+            >
+              Terms
+            </Link>
             <a
               href={GITHUB_URL}
               target="_blank"
@@ -727,7 +1015,7 @@ export default function Home() {
             >
               GitHub
             </a>
-          </div>
+          </nav>
         </div>
       </footer>
     </div>

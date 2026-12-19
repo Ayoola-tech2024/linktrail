@@ -1,3 +1,5 @@
+import { detectAiReferral } from "@/lib/attribution";
+
 export interface RawEventRow {
   id: string;
   session_id: string;
@@ -7,12 +9,20 @@ export interface RawEventRow {
   path: string | null;
   properties: Record<string, unknown> | null;
   country: string | null;
+  region?: string | null;
   city: string | null;
   device: string | null;
   is_bot: boolean;
   created_at: string;
   link_slug?: string | null;
   link_source?: string | null;
+  referrer?: string | null;
+  referrer_host?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  ref_param?: string | null;
+  human_score?: number | null;
 }
 
 export interface TimelineItem {
@@ -35,8 +45,25 @@ export interface SessionNarrative {
   hasLinkClick: boolean;
   maxScroll: number;
   totalDwellLabel?: string;
+  referrer?: string | null;
+  referrerHost?: string | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  refParam?: string | null;
+  humanScore?: number | null;
+  isHumanVerified?: boolean;
+  aiReferralEngine?: string | null;
   items: TimelineItem[];
 }
+
+const NON_CONVERSION_EVENTS = new Set([
+  "pageview",
+  "link_click",
+  "dwell",
+  "human_verified",
+  "heartbeat",
+]);
 
 function formatTime(iso: string): string {
   try {
@@ -70,6 +97,96 @@ function parseScrollPct(eventName: string): number | null {
   return Number.isFinite(num) ? num : null;
 }
 
+function getPropString(
+  props: Record<string, unknown> | null | undefined,
+  key: string
+): string | null {
+  const val = props?.[key];
+  if (typeof val !== "string") return null;
+  const trimmed = val.trim();
+  return trimmed || null;
+}
+
+function deriveReferrerHost(rawReferrer: string | null): string | null {
+  if (!rawReferrer) return null;
+  try {
+    const parsed = new URL(rawReferrer);
+    return parsed.hostname.toLowerCase().replace(/^www\./, "") || null;
+  } catch {
+    return null;
+  }
+}
+
+function deriveSessionSource(sorted: RawEventRow[]): {
+  source: string;
+  referrer: string | null;
+  referrerHost: string | null;
+  utmSource: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
+  refParam: string | null;
+  aiReferralEngine: string | null;
+} {
+  let linkSource: string | null = null;
+  let referrer: string | null = null;
+  let referrerHost: string | null = null;
+  let utmSource: string | null = null;
+  let utmMedium: string | null = null;
+  let utmCampaign: string | null = null;
+  let refParam: string | null = null;
+
+  for (const e of sorted) {
+    if (!linkSource) {
+      linkSource = e.link_source || getPropString(e.properties, "source_tag");
+    }
+    if (!utmSource) {
+      utmSource = e.utm_source || getPropString(e.properties, "utm_source");
+    }
+    if (!utmMedium) {
+      utmMedium = e.utm_medium || getPropString(e.properties, "utm_medium");
+    }
+    if (!utmCampaign) {
+      utmCampaign = e.utm_campaign || getPropString(e.properties, "utm_campaign");
+    }
+    if (!refParam) {
+      refParam =
+        e.ref_param ||
+        getPropString(e.properties, "ref_param") ||
+        getPropString(e.properties, "ref");
+    }
+    if (!referrer) {
+      referrer =
+        e.referrer ||
+        getPropString(e.properties, "referrer") ||
+        getPropString(e.properties, "referer");
+    }
+    if (!referrerHost) {
+      referrerHost = e.referrer_host || deriveReferrerHost(referrer);
+    }
+  }
+
+  const aiReferralEngine = detectAiReferral(referrerHost);
+
+  const source =
+    linkSource ||
+    utmSource ||
+    refParam ||
+    aiReferralEngine ||
+    referrerHost ||
+    "Direct";
+
+  return {
+    source,
+    referrer,
+    referrerHost,
+    utmSource,
+    utmMedium,
+    utmCampaign,
+    refParam,
+    aiReferralEngine,
+  };
+}
+
 function describeEvent(ev: RawEventRow, isFirstPageview: boolean): TimelineItem {
   const props = ev.properties ?? {};
   const time = formatTime(ev.created_at);
@@ -95,6 +212,24 @@ function describeEvent(ev: RawEventRow, isFirstPageview: boolean): TimelineItem 
       time,
       sentence: isFirstPageview ? `Landed on ${path}` : `Viewed ${path}`,
       detail: ev.site || undefined,
+      isConversion: false,
+    };
+  }
+
+  if (ev.event_name === "human_verified") {
+    const trigger =
+      typeof props.signal_trigger === "string" && props.signal_trigger.trim()
+        ? props.signal_trigger.trim()
+        : "engagement";
+    const dwellMs =
+      typeof props.dwell_ms === "number" && props.dwell_ms > 0
+        ? props.dwell_ms
+        : 0;
+    return {
+      id: ev.id,
+      time,
+      sentence: "Verified human visitor",
+      detail: dwellMs > 0 ? `${trigger} · ${formatDwell(dwellMs)}` : trigger,
       isConversion: false,
     };
   }
@@ -131,7 +266,7 @@ function describeEvent(ev: RawEventRow, isFirstPageview: boolean): TimelineItem 
     time,
     sentence: `Triggered ${ev.event_name}`,
     detail: label ? `"${label}" on ${ev.path || "/"}` : ev.path || undefined,
-    isConversion: true,
+    isConversion: !NON_CONVERSION_EVENTS.has(ev.event_name),
   };
 }
 
@@ -168,6 +303,8 @@ export function buildSessionTimelines(
     let totalDwellMs = 0;
     let hasConversion = false;
     let hasLinkClick = false;
+    let isHumanVerified = false;
+    let maxHumanScore: number | null = null;
 
     const compacted: {
       ev: RawEventRow;
@@ -178,6 +315,17 @@ export function buildSessionTimelines(
 
     for (const ev of sorted) {
       if (ev.event_name === "link_click") hasLinkClick = true;
+      if (ev.event_name === "human_verified") isHumanVerified = true;
+      if (typeof ev.human_score === "number" && Number.isFinite(ev.human_score)) {
+        maxHumanScore =
+          maxHumanScore === null
+            ? ev.human_score
+            : Math.max(maxHumanScore, ev.human_score);
+      }
+
+      if (ev.event_name === "heartbeat") {
+        continue;
+      }
 
       const scrollPct = parseScrollPct(ev.event_name);
       if (scrollPct !== null) {
@@ -220,7 +368,7 @@ export function buildSessionTimelines(
 
       const isFirstPv = ev.event_name === "pageview" && !seenPageview;
       if (ev.event_name === "pageview") seenPageview = true;
-      if (ev.event_name !== "pageview" && ev.event_name !== "link_click") {
+      if (!NON_CONVERSION_EVENTS.has(ev.event_name)) {
         hasConversion = true;
       }
 
@@ -231,14 +379,7 @@ export function buildSessionTimelines(
       describeEvent(entry.ev, entry.isFirstPv)
     );
 
-    const sourceEvent = sorted.find(
-      (e) => e.link_source || e.properties?.source_tag
-    );
-    const source =
-      sourceEvent?.link_source ||
-      (typeof sourceEvent?.properties?.source_tag === "string"
-        ? sourceEvent.properties.source_tag
-        : "Direct");
+    const attribution = deriveSessionSource(sorted);
 
     narratives.push({
       sessionId,
@@ -246,12 +387,21 @@ export function buildSessionTimelines(
       lastTime: formatTime(last.created_at),
       location: formatLocation(first.city, first.country),
       device: first.device || "Desktop",
-      source,
+      source: attribution.source,
       rawEventCount: sorted.length,
       hasConversion,
       hasLinkClick,
       maxScroll,
       totalDwellLabel: totalDwellMs >= 1000 ? formatDwell(totalDwellMs) : undefined,
+      referrer: attribution.referrer,
+      referrerHost: attribution.referrerHost,
+      utmSource: attribution.utmSource,
+      utmMedium: attribution.utmMedium,
+      utmCampaign: attribution.utmCampaign,
+      refParam: attribution.refParam,
+      humanScore: maxHumanScore,
+      isHumanVerified,
+      aiReferralEngine: attribution.aiReferralEngine,
       items,
     });
   }

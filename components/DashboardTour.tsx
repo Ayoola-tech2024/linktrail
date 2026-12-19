@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { DashboardTab } from "@/components/dashboard/types";
 
 interface TourStep {
   target: string;
+  tab?: DashboardTab;
   title: string;
   body: string;
   tip?: string;
@@ -11,30 +13,35 @@ interface TourStep {
 
 const TOUR_STEPS: TourStep[] = [
   {
-    target: "tour-kpi",
-    title: "Your live numbers at a glance",
-    body: "Once people start clicking your links or visiting your site, you'll see real human visitors here—preview bots from WhatsApp, LinkedIn, and Twitter are filtered out automatically.",
+    target: "tour-tabs",
+    tab: "overview",
+    title: "Your LinkTrail workspace tabs",
+    body: "Switch cleanly between Overview, Smart Links, Verified Visitors, AI Crawlers / AEO, Setup & API, and Alerts & Settings.",
   },
   {
-    target: "tour-embed",
-    title: "Step 1: Paste this 1 line on your site",
-    body: "Click 'Copy Script Tag' and paste it into your website header (Shopify, WordPress, Webflow, Carrd, or Next.js). It lets LinkTrail see scrolls, time on page, and button clicks.",
-    tip: "Skip this if you only want to track link clicks for now.",
+    target: "tour-ai-kpi",
+    tab: "overview",
+    title: "AI Crawlers separated from humans",
+    body: "Meta, OpenAI, Anthropic, Perplexity, and other bots are captured silently so they never inflate your human visitor numbers or buzz your phone. Click this card anytime to inspect AEO indexing.",
   },
   {
     target: "tour-create-link",
-    title: "Step 2: Create a Smart Link",
-    body: "1) Pick a short link name, 2) paste the page you want people to open, and 3) add a label for where you'll share it (like instagram or whatsapp)—then hit Create.",
-  },
-  {
-    target: "tour-links-list",
-    title: "Step 3: Copy and share your link",
-    body: "Your new short links show up here. Hit 'Copy' and drop the link into your IG bio, WhatsApp status, email signature, or ads. Toggle 'Alerts On' to get pinged on clicks.",
+    tab: "links",
+    title: "Create attributed Smart Links",
+    body: "Pick a preset, customize your slug with live validation, optionally append UTM parameters, and copy clean short links for any channel.",
   },
   {
     target: "tour-timelines",
-    title: "Step 4: Read the full story here",
-    body: "Instead of confusing charts, every real visit appears here in plain English—where they came from, how far they scrolled, how long they stayed, and what they clicked.",
+    tab: "visitors",
+    title: "Live Signal Feed in plain English",
+    body: "Every verified human visit shows a Human Score, referrer/UTM tags, scroll depth, and read time — exportable to CSV or JSON.",
+  },
+  {
+    target: "tour-embed",
+    tab: "setup",
+    title: "1-Click Embed & MCP Server",
+    body: "Grab platform-ready snippets for HTML, Shopify, WordPress, or Next.js, or generate an API key to connect Cursor, Claude Desktop, or Windsurf.",
+    tip: "Skip this if you only want to track Smart Link clicks for now.",
   },
 ];
 
@@ -48,9 +55,14 @@ interface TargetRect {
 interface DashboardTourProps {
   open: boolean;
   onClose: () => void;
+  onNavigateTab?: (tab: DashboardTab) => void;
 }
 
-export function DashboardTour({ open, onClose }: DashboardTourProps) {
+export function DashboardTour({
+  open,
+  onClose,
+  onNavigateTab,
+}: DashboardTourProps) {
   const [stepIndex, setStepIndex] = useState(0);
   const [rect, setRect] = useState<TargetRect | null>(null);
   const [viewport, setViewport] = useState({ width: 1024, height: 768 });
@@ -87,27 +99,32 @@ export function DashboardTour({ open, onClose }: DashboardTourProps) {
     if (!open) return;
 
     const step = TOUR_STEPS[stepIndex];
-    const el = step
-      ? document.querySelector(`[data-tour="${step.target}"]`)
-      : null;
-
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (step?.tab && onNavigateTab) {
+      onNavigateTab(step.tab);
     }
 
-    const timer1 = window.setTimeout(measureTarget, 80);
+    const scrollTimer = window.setTimeout(() => {
+      const el = step
+        ? document.querySelector(`[data-tour="${step.target}"]`)
+        : null;
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      measureTarget();
+    }, 80);
+
     const timer2 = window.setTimeout(measureTarget, 380);
 
     window.addEventListener("resize", measureTarget);
     window.addEventListener("scroll", measureTarget, { passive: true });
 
     return () => {
-      window.clearTimeout(timer1);
+      window.clearTimeout(scrollTimer);
       window.clearTimeout(timer2);
       window.removeEventListener("resize", measureTarget);
       window.removeEventListener("scroll", measureTarget);
     };
-  }, [open, stepIndex, measureTarget]);
+  }, [open, stepIndex, measureTarget, onNavigateTab]);
 
   useEffect(() => {
     if (!open) return;

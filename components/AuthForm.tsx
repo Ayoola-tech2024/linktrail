@@ -18,6 +18,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -193,16 +194,26 @@ export function AuthForm({ mode }: AuthFormProps) {
               >
                 Password
               </label>
-              <input
-                id="auth-password"
-                type="password"
-                required
-                minLength={isSignup ? 8 : 1}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={isSignup ? "At least 8 characters" : "Your password"}
-                className="mt-1 w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 focus:bg-white dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-teal-400"
-              />
+              <div className="relative mt-1">
+                <input
+                  id="auth-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  minLength={isSignup ? 8 : 1}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={isSignup ? "At least 8 characters" : "Your password"}
+                  className="w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] py-2 pl-3.5 pr-14 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 focus:bg-white dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-teal-400"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 right-2.5 inline-flex items-center text-[11px] font-medium text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
             </div>
 
             {error && (
@@ -252,6 +263,24 @@ export function AuthForm({ mode }: AuthFormProps) {
                 </Link>
               </>
             )}
+          </p>
+
+          <p className="mt-4 text-center text-[11px] text-slate-400 dark:text-slate-500">
+            By continuing, you agree to LinkTrail&apos;s{" "}
+            <Link
+              href="/terms"
+              className="underline transition-colors hover:text-slate-600 dark:hover:text-slate-300"
+            >
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/privacy"
+              className="underline transition-colors hover:text-slate-600 dark:hover:text-slate-300"
+            >
+              Privacy Policy
+            </Link>
+            .
           </p>
         </div>
       </main>

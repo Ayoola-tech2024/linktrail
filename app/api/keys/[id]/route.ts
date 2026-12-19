@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getSession } from "@/lib/auth";
+import { getSession, isValidUuid } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 
 const UuidSchema = z.string().uuid();
@@ -12,6 +12,12 @@ export async function DELETE(
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isValidUuid(session.userId)) {
+    return NextResponse.json(
+      { error: "API keys require a standard UUID workspace account." },
+      { status: 400 }
+    );
   }
 
   const { id } = await context.params;

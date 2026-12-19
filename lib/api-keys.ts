@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "crypto";
-import { NextRequest } from "next/server";
+import { after, NextRequest } from "next/server";
 import { getDb } from "@/lib/db";
 
 const API_KEY_PREFIX = "lt_live_";
@@ -61,12 +61,18 @@ export async function authenticateApiKey(
       return null;
     }
 
-    // Update last_used_at without blocking the tool call
-    sql`
-      update public.api_keys
-      set last_used_at = now()
-      where id = ${match.id}
-    `.catch(() => {});
+    const updateLastUsed = () =>
+      sql`
+        update public.api_keys
+        set last_used_at = now()
+        where id = ${match.id}
+      `.catch(() => {});
+
+    try {
+      after(updateLastUsed);
+    } catch {
+      void updateLastUsed();
+    }
 
     return { keyId: match.id, userId: match.user_id };
   } catch (err) {

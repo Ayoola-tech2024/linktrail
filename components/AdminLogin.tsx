@@ -84,7 +84,7 @@ export function AdminLogin() {
                 autoFocus
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter ADMIN_PASSWORD"
+                placeholder="Enter admin password"
                 className="mt-1 w-full rounded-lg border border-slate-900/12 bg-[#FAFAF9] px-3.5 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-teal-600 focus:bg-white dark:border-slate-700/80 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-teal-400"
               />
             </div>
