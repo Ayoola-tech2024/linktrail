@@ -3,12 +3,27 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = "https://linktrail.damisile.name.ng";
 
+  const allowPaths = [
+    "/",
+    "/vs/posthog",
+    "/vs/bitly",
+    "/mcp",
+    "/ai-crawler-tracking",
+    "/privacy",
+    "/terms",
+    "/login",
+    "/signup",
+    "/llms.txt",
+    "/llms-full.txt",
+  ];
+  const disallowPaths = ["/admin", "/dashboard", "/api/", "/r/"];
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/login", "/signup", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/admin", "/dashboard", "/api/", "/r/"],
+        allow: allowPaths,
+        disallow: disallowPaths,
       },
       {
         userAgent: [
@@ -20,8 +35,8 @@ export default function robots(): MetadataRoute.Robots {
           "ClaudeBot",
           "Applebot-Extended",
         ],
-        allow: ["/", "/login", "/signup", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/admin", "/dashboard", "/api/", "/r/"],
+        allow: allowPaths,
+        disallow: disallowPaths,
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

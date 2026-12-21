@@ -260,7 +260,7 @@ export function McpPanel({ appOrigin, defaultExpanded = false }: McpPanelProps) 
             <div className="rounded-lg border border-teal-600/30 bg-teal-50/70 p-3 dark:border-teal-500/30 dark:bg-teal-950/40">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-semibold text-teal-900 dark:text-teal-200">
-                  Copy your new key now — it won&apos;t be shown again.
+                  Copy your new key now. It won&apos;t be shown again.
                 </p>
                 <button
                   type="button"

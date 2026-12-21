@@ -4,9 +4,12 @@ import { LinkTrailLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | LinkTrail",
+  title: "Privacy Policy",
   description:
     "How LinkTrail handles visitor analytics, cookieless session IDs, AI crawler logging, and data privacy.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {

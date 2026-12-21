@@ -57,7 +57,7 @@ ${basicTag}`,
 ${basicTag}`,
     },
     nextjs: {
-      title: "Next.js (App Router — app/layout.tsx)",
+      title: "Next.js (App Router, app/layout.tsx)",
       hint: "Add next/script to your root layout so LinkTrail tracks client-side route transitions cleanly.",
       code: `import Script from "next/script";
 
@@ -69,7 +69,7 @@ ${basicTag}`,
     },
     prompt: {
       title: "AI Coding Agent Prompt (Cursor / Claude / v0 / Lovable)",
-      hint: "Copy and paste this straight into your AI coding assistant — it includes your exact script URL and button-tagging instructions.",
+      hint: "Copy and paste this straight into your AI coding assistant. It includes your exact script URL and button-tagging instructions.",
       code: aiSetupPrompt,
     },
   };

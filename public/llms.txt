@@ -1,17 +1,47 @@
 # LinkTrail
 
-> LinkTrail is a lightweight smart link router and privacy-safe behavioral analytics tool that connects outbound link clicks to on-page visitor behavior in a plain-English timeline.
+> LinkTrail is a smart link router and privacy-safe analytics tool that connects link clicks to real human on-page behavior in a plain-English timeline, while silently logging AI crawlers and bots so your alerts stay quiet.
+
+Built for both non-developers (store owners, affiliate marketers, creators, freelancers) and developers or AI builders who want clean data, simple setup, and a remote MCP server.
 
 ## What LinkTrail Does
-- **Smart Links (`/r/[slug]`):** Branded short links that capture traffic source, edge country/city, and device type, filter out link-preview bots, and redirect via HTTP 307 with an ephemeral `?__pl=<session_id>` parameter.
-- **<2 KB Embed Script (`/s.js`):** Zero-dependency script for websites and online stores (Shopify, Webflow, Carrd, WordPress, Next.js). Tracks page views, SPA route changes, scroll depth (25%, 50%, 75%, 100%), active dwell time, and declarative `[data-pl-event]` button clicks.
-- **Plain-English Timelines & Alerts:** Stitches clicks and on-page behavior into chronological visitor narratives and sends instant Telegram or Discord notifications on high-intent actions.
-- **Privacy-Safe & Ad-Blocker Resilient:** Uses neutral first-party routes (`/s.js`, `/ingest`), never captures keystrokes or form inputs, and requires zero third-party cookies.
+- **Smart Links (`/r/[slug]`):** Branded short links that capture traffic source, edge country/city, and device type, classify preview bots and AI crawlers, and redirect via HTTP 307 with an ephemeral `?__pl=<session_id>` parameter.
+- **Lightweight Embed Script (`/s.js`, `~3.4 KB gzipped / 12.2 KB raw`):** Zero-dependency script (`public/t.js`) for Shopify, Webflow, Carrd, WordPress, and Next.js. Tracks page views, SPA route changes, `human_verified` engagement (scroll, pointer, touch, keydown, or 3s visible dwell), scroll depth (25%, 50%, 75%, 100%), active dwell time, first-touch UTM/referrer attribution, and declarative `[data-pl-event]` clicks.
+- **0-100 Human Score & Plain-English Timelines:** Scores every session from 0 to 100 based on real engagement signals, stitches clicks and on-page behavior into chronological timelines, and sends instant Telegram or Discord alerts only for real human activity.
+- **Silent AI Crawler / AEO & GEO Logging (`crawler_events`):** Logs automated sweeps from AI crawlers and headless browsers (`Meta-ExternalAgent`, `meta-webindexer`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `HeadlessChrome`, `WebDriver`) in a separate muted table with zero false Telegram buzzes.
+- **Privacy-Safe & Ad-Blocker Resilient:** Uses neutral first-party routes (`/s.js`, `/ingest`, `/api/pulse`), never captures keystrokes or form inputs, and requires zero third-party cookies.
+- **Companion SDK (`@linktrail/sdk` `v0.1.0`):** Includes `track()` for React/Vite/Vue/Svelte apps and the `withLinkTrailRewrites` helper from `@linktrail/sdk/next` for first-party Next.js proxying.
+
+## Verified Live Metrics (Dec 19-21, 2026)
+- 52 human visitors and 275 human events (7-day window).
+- 132 silent bot/crawler hits caught with 0 false Telegram buzzes after the Dec 19 upgrade: 120 `meta-webindexer` hits (swept all 20 pages evenly, 6 hits each), 10 `HeadlessChrome`, and 2 `WebDriver`.
+- Verified real readers from `google.com`, `t.co` (X), and `aocr.org` across Bengaluru IN (1m 22s, 100% scroll), Singapore SG (59s, 100% scroll), Liangxiang CN (43s, 100% scroll), Mühlacker DE (1m 43s, 100% scroll), and Lagos NG Mobile (24s from `t.co`, 20s from Google).
+
+## Pricing
+- **Free Starter:** `$0 / ₦0 mo`
+- **Pro:** `$5 / ₦5,000 mo`
+
+## Remote MCP Server (`https://linktrail.damisile.name.ng/api/mcp`)
+Streamable HTTP JSON-RPC 2.0 endpoint (`2024-11-05`) with Bearer API key auth (`lt_live_...`, 60 req/min per IP and per key) for Cursor, Claude Desktop, and Windsurf. All 8 live tools:
+- `list_links`
+- `create_link`
+- `update_link`
+- `delete_link`
+- `get_link_stats`
+- `get_stats`
+- `get_ai_crawler_stats`
+- `get_recent_timelines`
 
 ## Key Pages
-- [Home](https://linktrail.damisile.name.ng/): Product overview, interactive timeline preview, and setup snippets.
+- [Home](https://linktrail.damisile.name.ng/): Product overview, interactive timeline preview, pricing, and setup snippets.
+- [LinkTrail vs PostHog](https://linktrail.damisile.name.ng/vs/posthog): Why teams and non-developers choose simple human timelines over heavy analytics suites.
+- [LinkTrail vs Bitly](https://linktrail.damisile.name.ng/vs/bitly): Seeing what happens after the click, not just redirect counts.
+- [Remote MCP Server](https://linktrail.damisile.name.ng/mcp): Setup guide and full list of 8 live AI agent tools.
+- [AI Crawler Tracking (AEO/GEO)](https://linktrail.damisile.name.ng/ai-crawler-tracking): Silent logging for AI search bots with zero alert noise.
 - [Create Account](https://linktrail.damisile.name.ng/signup): Free workspace signup with Google OAuth or email/password.
 - [Sign In](https://linktrail.damisile.name.ng/login): Access existing LinkTrail workspaces.
-- [Full Technical Specification](https://linktrail.damisile.name.ng/llms-full.txt): Complete architecture, comparison matrix, and FAQ for AI assistants.
-- [Remote MCP Server](https://linktrail.damisile.name.ng/api/mcp): Streamable HTTP MCP endpoint for Cursor, Claude, and Windsurf (Bearer API key auth; tools: `list_links`, `create_link`, `delete_link`, `get_stats`, `get_recent_timelines`).
+- [Privacy Policy](https://linktrail.damisile.name.ng/privacy): Data handling and cookie-free tracking disclosures.
+- [Terms of Service](https://linktrail.damisile.name.ng/terms): Usage terms for LinkTrail workspaces and APIs.
+- [Full Technical Specification](https://linktrail.damisile.name.ng/llms-full.txt): Complete architecture, 8-tool MCP reference, verification proof, and FAQ.
+- [MCP API Endpoint](https://linktrail.damisile.name.ng/api/mcp): Live Streamable HTTP JSON-RPC 2.0 discovery and tool endpoint.
 - [GitHub Repository](https://github.com/Ayoola-tech2024/linktrail): Open-source Next.js + Neon PostgreSQL codebase and `@linktrail/sdk`.

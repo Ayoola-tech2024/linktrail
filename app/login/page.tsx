@@ -5,7 +5,10 @@ import { AuthForm } from "@/components/AuthForm";
 import { getSession } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Sign In — LinkTrail",
+  title: "Sign In",
+  alternates: {
+    canonical: "/login",
+  },
 };
 
 async function LoginGate() {

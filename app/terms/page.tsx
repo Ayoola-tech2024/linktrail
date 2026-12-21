@@ -4,9 +4,12 @@ import { LinkTrailLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | LinkTrail",
+  title: "Terms of Service",
   description:
     "Terms and conditions for using LinkTrail smart links, analytics, AI crawler intelligence, and MCP API keys.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {

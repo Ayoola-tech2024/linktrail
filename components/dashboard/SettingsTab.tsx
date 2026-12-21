@@ -594,7 +594,7 @@ export function SettingsTab({
           {plan === "free" && (
             <div className="mt-5 rounded-lg border border-teal-600/25 bg-teal-50/70 p-3.5 dark:border-teal-500/30 dark:bg-teal-950/35">
               <p className="text-xs font-semibold text-teal-900 dark:text-teal-200">
-                LinkTrail Pro — $5/mo or ₦5,000/mo
+                LinkTrail Pro: $5/mo or ₦5,000/mo
               </p>
               <ul className="mt-2 space-y-1 text-[11px] text-teal-800/90 dark:text-teal-200/80">
                 <li>• Unlimited Smart Links &amp; custom domains</li>
@@ -603,7 +603,7 @@ export function SettingsTab({
                 <li>• Priority support &amp; CSV/JSON exports</li>
               </ul>
               <p className="mt-3 text-[11px] text-slate-600 dark:text-slate-300">
-                Early access billing via Paystack (NGN) &amp; card (USD) is rolling out soon — reply to your welcome email or reach out to upgrade your workspace.
+                Early access billing via Paystack (NGN) &amp; card (USD) is rolling out soon. Reply to your welcome email or reach out to upgrade your workspace.
               </p>
             </div>
           )}

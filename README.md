@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/Next.js-16.5.3-0F172A?style=flat-square" alt="Next.js 16.5.3" />
     <img src="https://img.shields.io/badge/TypeScript-5-0F172A?style=flat-square" alt="TypeScript 5" />
     <img src="https://img.shields.io/badge/Neon-PostgreSQL-0D9488?style=flat-square" alt="Neon PostgreSQL" />
-    <img src="https://img.shields.io/badge/Embed-~2_KB-14B8A6?style=flat-square" alt="~2 KB Embed Script" />
+    <img src="https://img.shields.io/badge/Embed-~3.4_KB_gzipped-14B8A6?style=flat-square" alt="~3.4 KB gzipped Embed Script" />
     <img src="https://img.shields.io/badge/MCP-Remote_Server-0F172A?style=flat-square" alt="Remote MCP Server" />
   </p>
 </div>
@@ -22,10 +22,10 @@ Standard link shorteners stop counting at the click. Heavy analytics suites are 
 
 **LinkTrail separates real human buyers, founders, and readers from automated crawlers:**
 
-- **Human-Signal Verification (`human_verified`)**: Fires notifications only after real engagement (`scroll`, `pointermove`, `touchstart`, `keydown`, or ≥3s visible tab dwell) — with atomic per-session deduplication.
+- **Human-Signal Verification (`human_verified`)**: Fires notifications only after real engagement (`scroll`, `pointermove`, `touchstart`, `keydown`, or ≥3s visible tab dwell), with atomic per-session deduplication.
 - **Multi-Layer Bot & AI Crawler Classifier**: Detects `Meta-ExternalAgent`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Bytespider`, generic `/bot|crawl|spider/`, headless browsers, empty User-Agents, and datacenter ASNs (`x-vercel-ip-as-number`).
 - **Silent AEO/GEO Intelligence (`crawler_events`)**: Logs every AI crawler sweep in a dedicated `public.crawler_events` table without buzzing your phone, so you can see which pages AI assistants are reading.
-- **Rich Per-Workspace Alerts**: Sends HTML Telegram and Discord embed alerts with **Referrer**, **UTM params**, **Human Score (0–100)**, **city/country**, and **scroll/dwell engagement** — scoped per workspace with optional quiet hours.
+- **Rich Per-Workspace Alerts**: Sends HTML Telegram and Discord embed alerts with **Referrer**, **UTM params**, **Human Score (0–100)**, **city/country**, and **scroll/dwell engagement**, scoped per workspace with optional quiet hours.
 - **Remote MCP Server (`/api/mcp`)**: Connect Cursor, Claude Desktop, or Windsurf using SHA-256 hashed personal API keys to manage links and query human and AI crawler analytics.
 
 ---
@@ -221,7 +221,7 @@ linktrail/
 │   ├── db.ts             # Neon serverless SQL client
 │   └── env.ts            # Zod-validated server env & origin helpers
 ├── public/
-│   └── t.js              # ~2 KB embed script (served via /s.js rewrite)
+│   └── t.js              # ~3.4 KB gzipped (12.2 KB raw) embed script (served via /s.js rewrite)
 ├── scripts/
 │   └── migrate-db.mjs    # Idempotent Neon migration runner
 ├── tests/                # Automated unit test suite (npm test)

@@ -1,42 +1,139 @@
-# LinkTrail — Complete Product & Technical Reference
+# LinkTrail: Complete Product & Technical Reference
 
-> LinkTrail bridges the gap between link shorteners (which stop counting at the click) and heavy product analytics suites (which are complex to configure and hard to tie back to outbound links).
+> LinkTrail bridges the gap between link shorteners (which stop counting at the click) and heavy analytics suites (which take hours to wire up and still buzz your phone for bot sweeps). It tracks real human journeys in plain English while logging AI crawlers silently.
+
+LinkTrail serves two audiences equally well:
+- **Non-developers** (online store owners, affiliate marketers, creators, freelancers, job seekers) who want to paste one script or create a Smart Link and read plain-English visitor timelines without configuring complex dashboards.
+- **Developers and AI builders** who want a lightweight first-party script, clean Neon PostgreSQL storage, a TypeScript SDK with Next.js rewrites, and a remote MCP server with 8 live tools.
 
 ## Core Architecture
-1. **Smart Redirect Engine (`GET /r/[slug]`)**
-   - Resolves vanity slugs from Neon PostgreSQL.
-   - Detects and flags preview crawlers (`Twitterbot`, `LinkedInBot`, `Slackbot`, `WhatsApp`, `Discordbot`, `facebookexternalhit`, `TelegramBot`, `Googlebot`, etc.) with `is_bot = true`.
-   - Generates a high-entropy UUID `session_id`, appends `?__pl=<session_id>` while preserving existing query parameters, and returns an immediate HTTP 307 redirect.
-   - Persists the initial `link_click` event and dispatches Telegram/Discord notifications asynchronously via Next.js `after()`.
 
-2. **Lightweight Embed Script (`/s.js` / `/t.js`, ~1.9 KB gzipped)**
-   - Reads `?__pl=<session_id>`, stores it in `sessionStorage`, and strips `__pl` from the browser URL bar via `window.history.replaceState`.
-   - Tracks initial and SPA page views (`history.pushState` + `popstate`), scroll milestones (`scroll_25`, `scroll_50`, `scroll_75`, `scroll_100`), active dwell time (`visibilitychange` + `pagehide`), and declarative clicks (`data-pl-event="action_name"`).
-   - Dispatches events via `navigator.sendBeacon` (fallback `fetch` with `keepalive: true`) to `/ingest` (or `/api/event`).
-   - Supports workspace attribution via `?k=<user_id>` or `data-key="<user_id>"`.
+### 1. Smart Redirect Engine (`GET /r/[slug]`)
+- Resolves vanity slugs from Neon PostgreSQL.
+- Captures edge location (city, region, country), ASN (`x-vercel-ip-as-number`), User-Agent, referrer, and UTM parameters.
+- Classifies preview crawlers and AI bots (`meta-webindexer`, `Meta-ExternalAgent`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Twitterbot`, `LinkedInBot`, `Slackbot`, `WhatsApp`, `Discordbot`, `facebookexternalhit`, `TelegramBot`, `Googlebot`, `HeadlessChrome`, `WebDriver`, etc.) and silently logs them to `public.crawler_events` with zero alert buzzes.
+- Generates a high-entropy UUID `session_id`, appends `?__pl=<session_id>` while preserving existing query parameters, and returns an immediate HTTP 307 redirect.
+- Persists the initial `link_click` event and dispatches Telegram or Discord notifications asynchronously via Next.js `after()`.
 
-3. **Security & Anti-Flagging Design**
-   - Neutral route aliases (`/s.js`, `/ingest`, `/api/pulse`) avoid ad-blocker filter lists.
-   - Optional 1-line first-party Next.js proxy helper (`withLinkTrailRewrites` in `@linktrail/sdk/next`).
-   - Zero keylogging, zero input-field scraping, zero third-party cookies, and strict 32 KB payload caps with IP rate limiting.
+### 2. Lightweight Embed Script (`/s.js` served from `public/t.js`, `~3.4 KB gzipped / 12.2 KB raw`)
+- Exact measured asset sizes: `12,210` bytes raw (`428` lines), `3,377` bytes gzipped (default), `3,365` bytes gzipped (`-9`).
+- Rewritten via `next.config.ts` from `/s.js` to `/t.js`, with ingestion aliases `/ingest` and `/api/pulse` routed to `/api/event`.
+- **Session & Storage Keys:**
+  - `__pl_sid`: stores the active visitor `session_id` in `sessionStorage` and strips `?__pl=` from the address bar via `window.history.replaceState`.
+  - `__pl_attr`: captures first-touch attribution (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `ref`, and `document.referrer`) in `sessionStorage`.
+  - `__pl_hv`: tracks whether the session has already emitted `human_verified` so verification fires once per session.
+- **Human Verification (`human_verified`):** emits once after real user engagement (`scroll`, `pointermove`, `touchstart`, `keydown`) or at least `3,000 ms` (`3s`) of visible tab dwell (`visible_dwell`).
+- **Behavioral Events:** tracks initial and SPA page views (`history.pushState` + `popstate`), scroll depth milestones (`scroll_25`, `scroll_50`, `scroll_75`, `scroll_100`), active dwell time (`visibilitychange` + `pagehide`), and declarative element clicks (`data-pl-event="action_name"`).
+- **Transport:** sends events using `navigator.sendBeacon` (with `fetch` + `keepalive: true` fallback) to `/ingest` (or `/api/event`), configurable via `data-endpoint`, `data-key`, or `?k=<workspace_key>`.
+
+### 3. 0-100 Human Score & Silent Bot / AI Crawler Classification
+- Every visitor session receives a **0-100 Human Score** computed from real behavioral signals (dwell duration, scroll depth, `human_verified` trigger, interactive clicks, and request headers) rather than fragile cookies or client-side CAPTCHAs.
+- Multi-layer classification detects known AI crawlers, search indexers, social link-preview fetchers, headless browsers (`HeadlessChrome`, `WebDriver`), empty User-Agents, and datacenter ASNs.
+- **Silent AEO/GEO Logging (`public.crawler_events`):** bot and AI crawler hits are isolated in `public.crawler_events` so workspace owners can measure which pages AI assistants and search crawlers read, while keeping Telegram and Discord notifications reserved strictly for real human visits.
+
+### 4. Security & Anti-Flagging Design
+- Neutral first-party route aliases (`/s.js`, `/ingest`, `/api/pulse`) avoid ad-blocker filter lists.
+- Zero keylogging, zero form-input scraping, zero third-party cookies, and strict 32 KB payload caps with IP rate limiting.
+- Raw API keys are displayed once at creation and stored only as SHA-256 hashes.
+
+## Verified Live Proof (Dec 19-21, 2026)
+Real metrics queried from the live LinkTrail MCP server after the Dec 19 bot-isolation upgrade:
+- **Human traffic (7d):** 52 human visitors and 275 human events.
+- **Silent crawler/bot filtering:** 132 automated hits caught and logged silently with **0 false Telegram buzzes**:
+  - 120 `meta-webindexer` hits (swept all 20 pages evenly, 6 hits per page).
+  - 10 `HeadlessChrome` hits.
+  - 2 `WebDriver` hits.
+- **Verified real reader engagement:** visits from `google.com`, `t.co` (X), and `aocr.org`, including Bengaluru IN (1m 22s, 100% scroll), Singapore SG (59s, 100% scroll), Liangxiang CN (43s, 100% scroll), Mühlacker DE (1m 43s, 100% scroll), and Lagos NG Mobile (24s from `t.co`, 20s from Google).
+
+## Pricing
+- **Free Starter:** `$0 / ₦0 mo`
+- **Pro:** `$5 / ₦5,000 mo`
+
+## Companion SDK (`@linktrail/sdk` `v0.1.0`)
+Located in `packages/sdk`:
+- **Core helper (`@linktrail/sdk`):** `track(eventName, properties)` for React, Vite, Vue, and Svelte apps.
+- **Next.js proxy helper (`@linktrail/sdk/next`):** `withLinkTrailRewrites("https://linktrail.damisile.name.ng")` adds first-party rewrites so `/s.js` and `/ingest` load directly from your own domain.
 
 ## Comparison: LinkTrail vs. Traditional Tools
-- **vs. Bitly / Dub.co:** Link shorteners stop observability at the redirect. LinkTrail continues tracking on-page scroll depth, dwell time, and conversions under the same session.
-- **vs. Google Analytics (GA4) / PostHog:** Full suites require heavy SDKs, complex dashboards, and manual UTM tagging. LinkTrail uses a <2 KB script and presents each visit as a plain-English timeline.
-- **vs. Email Open Pixels:** Apple Mail Privacy Protection (MPP) and Gmail image proxies pre-fetch 1x1 pixels and fabricate opens. LinkTrail uses deterministic Smart Links instead of fragile pixels.
+- **vs. Bitly / Dub.co:** Link shorteners stop tracking at the redirect. LinkTrail continues tracking on-page scroll depth, dwell time, human verification, and conversions inside the same visitor timeline.
+- **vs. Google Analytics (GA4) / PostHog:** Full suites require heavy SDKs, event taxonomy planning, and complex dashboards. LinkTrail uses a `~3.4 KB gzipped` (`12.2 KB raw`) script and presents each visit as a plain-English timeline.
+- **vs. Email Open Pixels:** Apple Mail Privacy Protection (MPP) and Gmail image proxies pre-fetch 1x1 pixels and fabricate opens. LinkTrail uses deterministic Smart Links and engagement signals instead of fragile pixels.
+
+## Remote MCP Server (`https://linktrail.damisile.name.ng/api/mcp`)
+- **Server Info:** `name: "linktrail-mcp"`, `version: "1.1.0"`, protocol version `2024-11-05`.
+- **Transport:** Streamable HTTP JSON-RPC 2.0 (`POST` supports `initialize`, `ping`, `tools/list`, `tools/call`, and `notifications/*`; `GET` returns discovery JSON; `OPTIONS` returns CORS 204).
+- **Auth:** Personal Bearer API key (`Authorization: Bearer lt_live_...`), created and revoked inside `/dashboard`. Keys are shown once and stored only as SHA-256 hashes.
+- **Rate Limits:** 60 requests/minute per IP and 60 requests/minute per API key.
+
+### All 8 Live MCP Tools
+1. **`list_links`**
+   - Description: List all Smart Links in the authenticated LinkTrail workspace with human click counts.
+   - Parameters: none (`additionalProperties: false`).
+
+2. **`create_link`**
+   - Description: Create a new branded Smart Link (`/r/<slug>`) that tracks clicks, edge location, and stitches visitor sessions.
+   - Parameters:
+     - `slug` (string, required): Short link ending (letters, numbers, hyphens, underscores). Example: `'shop-drop'`.
+     - `destination_url` (string, required): Full destination URL starting with `http://` or `https://`.
+     - `source_tag` (string, required): Label for where the link is shared (e.g. `'instagram'`, `'whatsapp'`, `'linkedin'`, `'email'`).
+     - `notify_on_click` (boolean, optional, default `false`): Whether to send Telegram/Discord alerts when a real human clicks this link.
+
+3. **`update_link`**
+   - Description: Update an existing Smart Link's slug, destination URL, source tag, or alert setting.
+   - Parameters (handler requires either `id` or `current_slug`):
+     - `id` (string, optional): UUID of the link to update.
+     - `current_slug` (string, optional): Current slug of the link to update (if `id` is not provided).
+     - `slug` (string, optional): New slug for the link.
+     - `destination_url` (string, optional): New destination URL starting with `http://` or `https://`.
+     - `source_tag` (string, optional): New attribution source tag.
+     - `notify_on_click` (boolean, optional): Whether to send alerts when a human clicks this link.
+
+4. **`delete_link`**
+   - Description: Delete a Smart Link by its slug or UUID.
+   - Parameters (handler requires either `slug` or `id`):
+     - `slug` (string, optional): Slug of the link to delete (e.g. `'shop-drop'`).
+     - `id` (string, optional): UUID of the link to delete.
+
+5. **`get_link_stats`**
+   - Description: Get detailed click, conversion, and top referrer breakdown for a single Smart Link.
+   - Parameters (handler requires either `slug` or `id`):
+     - `id` (string, optional): UUID of the Smart Link.
+     - `slug` (string, optional): Slug of the Smart Link.
+     - `range` (string, enum `["24h", "7d", "30d", "all"]`, optional, default `"30d"`): Optional time range filter.
+
+6. **`get_stats`**
+   - Description: Get summary analytics for the workspace: human visitors, human events, bots filtered, top sources, and top pages.
+   - Parameters:
+     - `range` (string, enum `["24h", "7d", "30d", "all"]`, optional, default `"7d"`): Optional time range filter.
+
+7. **`get_ai_crawler_stats`**
+   - Description: Get AI crawler & AEO/GEO analytics (Meta-ExternalAgent, GPTBot, ClaudeBot, PerplexityBot, search engines, social previews) logged silently without triggering alerts.
+   - Parameters:
+     - `range` (string, enum `["24h", "7d", "30d", "all"]`, optional, default `"7d"`): Optional time range filter.
+
+8. **`get_recent_timelines`**
+   - Description: Get recent compact, plain-English visitor session timelines stitched across Smart Link clicks and on-page behavior.
+   - Parameters:
+     - `limit` (number, optional, default `10`): Maximum number of sessions to return (1-25).
+     - `source` (string, optional): Optional source filter (e.g. `'instagram'`, `'linkedin'`, `'chatgpt'`).
+     - `range` (string, enum `["24h", "7d", "30d", "all"]`, optional, default `"7d"`): Optional time range filter.
 
 ## Frequently Asked Questions
-- **Who is LinkTrail built for?** Online store owners (Shopify, WooCommerce), affiliate marketers, creators, freelancers, job seekers, and engineering teams.
-- **Do I need to know how to code?** No. Non-technical users can create Smart Links in the dashboard using one-click presets and paste a single `<script>` tag into Shopify, Webflow, Carrd, or WordPress.
+- **Who is LinkTrail built for?** Online store owners (Shopify, WooCommerce), affiliate marketers, creators, freelancers, job seekers, and software teams who want real human signal without bot noise.
+- **Do I need to know how to code?** No. You can create Smart Links in the dashboard using one-click presets and paste a single `<script>` tag into Shopify, Webflow, Carrd, or WordPress.
 - **How is LinkTrail authenticated?** Powered by Neon Managed Better Auth supporting Google OAuth and email/password workspaces.
 - **Can I self-host LinkTrail?** Yes. LinkTrail is open source (Next.js App Router, TypeScript, Tailwind CSS, Neon PostgreSQL) with a 1-click Vercel deploy option.
 
-## Remote MCP Server (`https://linktrail.damisile.name.ng/api/mcp`)
-- **Transport:** Streamable HTTP JSON-RPC 2.0 (`POST` for calls, `GET` for discovery).
-- **Auth:** Personal Bearer API key (`Authorization: Bearer lt_live_...`), created and revoked inside `/dashboard` under **Connect AI Agents (MCP Server)**. Raw keys are shown once and stored only as SHA-256 hashes.
-- **Available Tools:**
-  - `list_links` — List all Smart Links with human click counts.
-  - `create_link` — Create a new Smart Link (`slug`, `destination_url`, `source_tag`, `notify_on_click`).
-  - `delete_link` — Delete a Smart Link by `slug` or `id`.
-  - `get_stats` — Workspace KPIs (human visitors, human events, bots filtered, top sources, top pages).
-  - `get_recent_timelines` — Compact plain-English visitor session timelines.
+## Page Directory
+- [Home](https://linktrail.damisile.name.ng/): Product overview, interactive timeline preview, pricing, and setup snippets.
+- [LinkTrail vs PostHog](https://linktrail.damisile.name.ng/vs/posthog): Comparison against heavy product analytics suites.
+- [LinkTrail vs Bitly](https://linktrail.damisile.name.ng/vs/bitly): Comparison against redirect-only link shorteners.
+- [Remote MCP Server](https://linktrail.damisile.name.ng/mcp): Guide to connecting Cursor, Claude Desktop, and Windsurf to the 8 live MCP tools.
+- [AI Crawler Tracking (AEO/GEO)](https://linktrail.damisile.name.ng/ai-crawler-tracking): How LinkTrail separates AI crawler sweeps from real human visits.
+- [Create Account](https://linktrail.damisile.name.ng/signup): Free workspace signup.
+- [Sign In](https://linktrail.damisile.name.ng/login): Existing workspace login.
+- [Privacy Policy](https://linktrail.damisile.name.ng/privacy): Privacy and cookie-free data practices.
+- [Terms of Service](https://linktrail.damisile.name.ng/terms): Terms governing LinkTrail usage.
+- [Concise LLM Index](https://linktrail.damisile.name.ng/llms.txt): Scannable summary for AI assistants.
+- [MCP API Endpoint](https://linktrail.damisile.name.ng/api/mcp): Live Streamable HTTP JSON-RPC 2.0 endpoint.
+- [GitHub Repository](https://github.com/Ayoola-tech2024/linktrail): Source code and `@linktrail/sdk`.

@@ -143,7 +143,7 @@ export function AiCrawlersTab({ range, onRangeChange }: AiCrawlersTabProps) {
       {/* Plain-English Banner */}
       <div className="rounded-xl border border-amber-500/30 bg-amber-50/70 px-4 py-3 text-xs text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
         <p className="font-medium">
-          AI assistants &amp; crawlers are reading your site silently — zero phone buzzes triggered.
+          AI assistants &amp; crawlers are reading your site silently, with zero phone buzzes triggered.
         </p>
         <p className="mt-0.5 text-amber-900/80 dark:text-amber-200/80">
           Bot hits are stored separately so your human visitor feed and Telegram alerts stay 100% clean while you still measure Answer Engine Optimization (AEO / GEO) pickup.
@@ -362,10 +362,10 @@ export function AiCrawlersTab({ range, onRangeChange }: AiCrawlersTabProps) {
                             {hit.path || "/"}
                           </td>
                           <td className="py-2.5 pr-3 text-slate-500 dark:text-slate-400">
-                            {loc || "—"}
+                            {loc || "-"}
                           </td>
                           <td className="py-2.5 pr-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                            {hit.asn ? `AS${hit.asn}` : "—"}
+                            {hit.asn ? `AS${hit.asn}` : "-"}
                           </td>
                           <td className="whitespace-nowrap py-2.5 text-right font-mono text-[11px] text-slate-400">
                             {formatDateTimeShort(hit.created_at)}

@@ -88,6 +88,23 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const normalizedPath = (parsed.data.path ?? "")
+    .trim()
+    .split(/[?#]/, 1)[0]
+    .toLowerCase();
+  const isOwnInternalPath =
+    !parsed.data.owner_id &&
+    (normalizedPath === "/dashboard" ||
+      normalizedPath.startsWith("/dashboard/") ||
+      normalizedPath === "/admin" ||
+      normalizedPath.startsWith("/admin/"));
+  if (isOwnInternalPath) {
+    return new NextResponse(null, {
+      status: 204,
+      headers: corsHeaders,
+    });
+  }
+
   let sql;
   try {
     sql = getDb();

@@ -14,7 +14,7 @@ import { getAppOrigin } from "@/lib/env";
 import { buildSessionTimelines, type RawEventRow } from "@/lib/timeline";
 
 export const metadata: Metadata = {
-  title: "Dashboard — LinkTrail",
+  title: "Dashboard",
   robots: { index: false, follow: false },
 };
 

@@ -193,7 +193,7 @@ const SCENARIOS: ChannelScenario[] = [
       {
         time: "06:44:10",
         label: "Phone stayed completely silent",
-        detail: "Stored in AI Crawlers / AEO tab — zero alert noise",
+        detail: "Stored in AI Crawlers / AEO tab with zero alert noise",
         highlight: true,
       },
     ],

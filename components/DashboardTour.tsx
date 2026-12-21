@@ -34,7 +34,7 @@ const TOUR_STEPS: TourStep[] = [
     target: "tour-timelines",
     tab: "visitors",
     title: "Live Signal Feed in plain English",
-    body: "Every verified human visit shows a Human Score, referrer/UTM tags, scroll depth, and read time — exportable to CSV or JSON.",
+    body: "Every verified human visit shows a Human Score, referrer/UTM tags, scroll depth, and read time, exportable to CSV or JSON.",
   },
   {
     target: "tour-embed",

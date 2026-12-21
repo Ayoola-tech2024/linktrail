@@ -1,11 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyAgentPromptButton } from "@/components/CopyAgentPromptButton";
-import { LinkTrailLogo } from "@/components/Logo";
+import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome";
 import { SessionPreview } from "@/components/SessionPreview";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 const GITHUB_URL = "https://github.com/Ayoola-tech2024/linktrail";
 const APP_DOMAIN = "linktrail.damisile.name.ng";
+const APP_URL = `https://${APP_DOMAIN}`;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: APP_URL,
+  },
+};
 
 const PIPELINE_STEPS = [
   {
@@ -18,16 +25,16 @@ const PIPELINE_STEPS = [
   {
     step: "02",
     title: "Human-Signal Verification",
-    endpoint: "public/t.js (~2 KB)",
+    endpoint: "public/t.js (~3.4 KB gzipped)",
     description:
-      "Drop one dependency-free script onto your site. It keeps a single sessionStorage UUID, cleans the URL bar, and emits human_verified only on real scroll, pointer, touch, key, or 3+ seconds of visible tab dwell.",
+      "Drop one dependency-free script (~3.4 KB gzipped / 12.2 KB raw) onto your site. It keeps a single sessionStorage UUID, cleans the URL bar, and emits human_verified only on real scroll, pointer, touch, key, or 3+ seconds of visible tab dwell.",
   },
   {
     step: "03",
     title: "Clean Alerts & AEO Logs",
     endpoint: "POST /api/event",
     description:
-      "Verified humans trigger rich Telegram or Discord alerts with referrer, UTM, and Human Score. AI crawlers like Meta-ExternalAgent and GPTBot are logged silently to AEO Intelligence—zero phone buzzes.",
+      "Verified humans trigger rich Telegram or Discord alerts with referrer, UTM, and a 0-100 Human Score. AI crawlers like Meta-ExternalAgent and GPTBot are logged silently to AEO Intelligence with zero phone buzzes.",
   },
 ];
 
@@ -42,19 +49,19 @@ const USE_CASES = [
     badge: "Founders & Portfolios",
     title: "Spot real founders, mute AI sweeps",
     description:
-      "Get pinged when a real human recruiter or investor reads your case studies or downloads your CV—while Meta, OpenAI, and Claude crawlers log quietly in the background.",
+      "Get pinged when a real human recruiter or investor reads your case studies or downloads your CV, while Meta, OpenAI, and Claude crawlers log quietly in the background.",
   },
   {
     badge: "Online Stores",
     title: "Track drops without heavy scripts",
     description:
-      "Paste one <2 KB tag into Shopify, WooCommerce, or Carrd. Tag Add to Cart or Checkout buttons with data-pl-event—no cookies, no slowdown, no complex dashboards.",
+      "Paste one ~3.4 KB gzipped tag into Shopify, WooCommerce, or Carrd. Tag Add to Cart or Checkout buttons with data-pl-event, with no cookies, no slowdown, and no complex dashboards.",
   },
   {
     badge: "Developers & AI Builders",
     title: "Manage analytics from Cursor & Claude",
     description:
-      "Use the built-in Remote MCP Server (/api/mcp) with personal API keys to create smart links, pull referrer stats, and inspect AI crawler sweeps right inside your IDE.",
+      "Use the built-in Remote MCP Server (/api/mcp) with 8 live tools and personal API keys to create smart links, pull referrer stats, and inspect AI crawler sweeps right inside your IDE.",
   },
 ];
 
@@ -105,7 +112,7 @@ const CHANNELS = [
     surface: "Websites & Stores",
     constraint: "Full JavaScript execution allowed",
     strategy:
-      "Under-2 KB /s.js captures referrer, UTMs, scroll milestones, dwell time, human_verified signals, and silent AI crawlers.",
+      "~3.4 KB gzipped (12.2 KB raw) /s.js captures referrer, UTMs, scroll milestones, dwell time, human_verified signals, and silent AI crawlers.",
   },
   {
     surface: "Emails & Signatures",
@@ -117,7 +124,7 @@ const CHANNELS = [
     surface: "GitHub & X / LinkedIn",
     constraint: "Closed sandboxes; zero third-party embeds",
     strategy:
-      "Share Smart Links in READMEs, bios, Featured cards, and posts—then stitch the visitor's session the moment they land.",
+      "Share Smart Links in READMEs, bios, Featured cards, and posts, then stitch the visitor's session the moment they land.",
   },
   {
     surface: "AI Search & Crawlers",
@@ -169,7 +176,7 @@ const COMPARISON_ROWS = [
 const FAQS = [
   {
     q: "What is LinkTrail?",
-    a: "LinkTrail is a smart link router, privacy-safe behavioral tracker, and AI crawler (AEO/GEO) intelligence platform. It shows you real human visitors with referrer/UTM attribution and plain-English timelines—while silently logging AI crawlers without buzzing your phone.",
+    a: "LinkTrail is a smart link router, privacy-safe behavioral tracker, and AI crawler (AEO/GEO) intelligence platform. It shows you real human visitors with referrer/UTM attribution and plain-English timelines, while silently logging AI crawlers without buzzing your phone.",
   },
   {
     q: "Why don't AI crawlers like Meta-ExternalAgent or GPTBot trigger my alerts?",
@@ -177,7 +184,7 @@ const FAQS = [
   },
   {
     q: "What happens to AI crawler visits instead of getting deleted?",
-    a: "They are logged silently into a dedicated crawler_events table and surfaced in the AI Crawlers / AEO tab. You can track which blog posts, docs, or product pages are being swept for AI search and training indexes—without polluting your human visitor feed.",
+    a: "They are logged silently into a dedicated crawler_events table and surfaced in the AI Crawlers / AEO tab. You can track which blog posts, docs, or product pages are being swept for AI search and training indexes without polluting your human visitor feed.",
   },
   {
     q: "Does LinkTrail capture referrer and UTM parameters?",
@@ -185,7 +192,7 @@ const FAQS = [
   },
   {
     q: "Can I use LinkTrail on Shopify, WordPress, or Carrd without coding?",
-    a: "Yes. Create smart links in the dashboard using one-click presets, then paste one <script> tag into your site header—no npm, build step, or developer setup required.",
+    a: "Yes. Create smart links in the dashboard using one-click presets, then paste one <script> tag into your site header. No npm, build step, or developer setup required.",
   },
   {
     q: "Can I pay in NGN (₦) or USD ($)?",
@@ -197,34 +204,53 @@ const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebSite",
-      "@id": "https://linktrail.damisile.name.ng/#website",
-      url: "https://linktrail.damisile.name.ng",
+      "@type": "Organization",
+      "@id": `${APP_URL}/#organization`,
       name: "LinkTrail",
+      url: APP_URL,
+      logo: `${APP_URL}/logo.png`,
+      sameAs: [GITHUB_URL],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${APP_URL}/#website`,
+      url: APP_URL,
+      name: "LinkTrail",
+      publisher: { "@id": `${APP_URL}/#organization` },
       description:
         "Real human visitors. Zero bot noise. Full AI crawler visibility. Smart link routing, referrer/UTM attribution, and silent AEO intelligence.",
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://linktrail.damisile.name.ng/#software",
+      "@id": `${APP_URL}/#software`,
       name: "LinkTrail",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      url: "https://linktrail.damisile.name.ng",
+      url: APP_URL,
+      image: `${APP_URL}/og-image.png`,
+      screenshot: `${APP_URL}/og-image.png`,
+      publisher: { "@id": `${APP_URL}/#organization` },
+      author: { "@id": `${APP_URL}/#organization` },
       description:
-        "A smart link router and under-2 KB website tracker that verifies real human visitors, captures referrer/UTM attribution, sends clean Telegram/Discord alerts, and silently logs AI crawlers for AEO/GEO visibility.",
+        "A smart link router and ~3.4 KB gzipped (12.2 KB raw) website tracker that verifies real human visitors with a 0-100 Human Score, captures referrer/UTM attribution, sends clean Telegram/Discord alerts, and silently logs AI crawlers for AEO/GEO visibility.",
       offers: [
         {
           "@type": "Offer",
           name: "Free",
           price: "0",
           priceCurrency: "USD",
+          url: `${APP_URL}/signup`,
+          availability: "https://schema.org/InStock",
+          priceValidUntil: "2027-12-31",
         },
         {
           "@type": "Offer",
-          name: "Pro",
+          name: "Pro (USD)",
           price: "5",
           priceCurrency: "USD",
+          url: `${APP_URL}/signup?plan=pro`,
+          availability: "https://schema.org/InStock",
+          priceValidUntil: "2027-12-31",
           priceSpecification: {
             "@type": "UnitPriceSpecification",
             price: "5",
@@ -232,16 +258,31 @@ const JSON_LD = {
             unitText: "MONTH",
           },
         },
+        {
+          "@type": "Offer",
+          name: "Pro (NGN)",
+          price: "5000",
+          priceCurrency: "NGN",
+          url: `${APP_URL}/signup?plan=pro`,
+          availability: "https://schema.org/InStock",
+          priceValidUntil: "2027-12-31",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: "5000",
+            priceCurrency: "NGN",
+            unitText: "MONTH",
+          },
+        },
       ],
       featureList: [
         "Branded HTTP 307 Smart Links",
-        "Under 2 KB zero-dependency embed script (/s.js)",
-        "Human-signal verification (human_verified)",
+        "~3.4 KB gzipped (12.2 KB raw) zero-dependency embed script (/s.js)",
+        "0-100 Human Score & human-signal verification (human_verified)",
         "Referrer, UTM & AI referral attribution",
-        "Multi-layer AI crawler detection & silent AEO log",
+        "Silent AI crawler logging & AEO/GEO intelligence",
         "Per-workspace Telegram and Discord alerts",
         "Plain-English visitor session timelines",
-        "Built-in Remote MCP Server (/api/mcp) for AI agents",
+        "Remote MCP Server (/api/mcp) with 8 live tools for AI agents",
       ],
     },
     {
@@ -265,143 +306,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
-      <header className="sticky top-0 z-30 border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#090D16]/90">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="#" id="nav-logo" aria-label="LinkTrail home">
-            <LinkTrailLogo size={30} />
-          </a>
-
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex dark:text-slate-400"
-          >
-            <a
-              href="#how-it-works"
-              id="nav-how-it-works"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
-            >
-              How it works
-            </a>
-            <a
-              href="#use-cases"
-              id="nav-use-cases"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
-            >
-              Use Cases
-            </a>
-            <a
-              href="#pricing"
-              id="nav-pricing"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
-            >
-              Pricing
-            </a>
-            <a
-              href="#quickstart"
-              id="nav-quickstart"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
-            >
-              Quickstart
-            </a>
-            <a
-              href="#faq"
-              id="nav-faq"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-50"
-            >
-              FAQ
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Link
-              href="/login"
-              id="nav-login"
-              className="hidden h-9 items-center rounded-lg border border-slate-900/12 bg-white px-3.5 text-sm font-medium text-slate-800 transition-all hover:bg-slate-50 sm:inline-flex dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/signup"
-              id="nav-get-started"
-              className="inline-flex h-9 items-center rounded-lg bg-slate-900 px-3.5 text-sm font-medium text-white transition-all hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
-            >
-              Get Started
-            </Link>
-
-            {/* Mobile dropdown menu (zero extra client JS) */}
-            <details className="relative md:hidden">
-              <summary
-                aria-label="Toggle navigation menu"
-                className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-slate-900/12 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="4" y1="6" x2="20" y2="6" />
-                  <line x1="4" y1="12" x2="20" y2="12" />
-                  <line x1="4" y1="18" x2="20" y2="18" />
-                </svg>
-              </summary>
-              <div className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-900/10 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-slate-900">
-                <a
-                  href="#how-it-works"
-                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  How it works
-                </a>
-                <a
-                  href="#use-cases"
-                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  Use Cases
-                </a>
-                <a
-                  href="#pricing"
-                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  Pricing
-                </a>
-                <a
-                  href="#quickstart"
-                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  Quickstart
-                </a>
-                <a
-                  href="#faq"
-                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  FAQ
-                </a>
-                <div className="my-1 border-t border-slate-900/8 dark:border-slate-800" />
-                <Link
-                  href="/login"
-                  className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800"
-                >
-                  Sign In
-                </Link>
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800"
-                >
-                  GitHub ↗
-                </a>
-              </div>
-            </details>
-          </div>
-        </div>
-      </header>
+      <MarketingHeader activePath="/" />
 
       <main className="flex-1">
         {/* Hero */}
@@ -428,7 +333,7 @@ export default function Home() {
                   data-pl-event="cta_quickstart"
                   className="inline-flex h-11 items-center justify-center rounded-lg bg-slate-900 px-5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
                 >
-                  Start Free — No Card Required
+                  Start Free, No Card Required
                 </Link>
                 <a
                   href="#pricing"
@@ -445,7 +350,7 @@ export default function Home() {
                     Script size
                   </dt>
                   <dd className="mt-1 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    Under 2 KB
+                    ~3.4 KB gzipped
                   </dd>
                 </div>
                 <div>
@@ -544,7 +449,7 @@ export default function Home() {
                     Meta-ExternalAgent · 9 blog pages swept from DeKalb, US
                   </p>
                   <p className="text-xs leading-6 text-slate-600 sm:text-[13px] dark:text-slate-400">
-                    Logged silently to AEO Intelligence — zero phone buzzes.
+                    Logged silently to AEO Intelligence with zero phone buzzes.
                     Review sweeps from Meta, OpenAI, Anthropic, and Perplexity
                     anytime inside your dashboard.
                   </p>
@@ -555,6 +460,7 @@ export default function Home() {
         </section>
 
         {/* How It Works */}
+        <div id="features" className="scroll-mt-16" />
         <section
           id="how-it-works"
           className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
@@ -964,60 +870,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-900/8 bg-white transition-colors dark:border-slate-800/80 dark:bg-slate-950">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-1.5">
-            <LinkTrailLogo size={24} />
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {APP_DOMAIN} · Human visitor attribution &amp; AI crawler
-              intelligence.
-            </span>
-          </div>
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400"
-          >
-            <Link
-              href="/#pricing"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
-            >
-              Pricing
-            </Link>
-            <Link
-              href="/login"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/signup"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
-            >
-              Sign Up
-            </Link>
-            <Link
-              href="/privacy"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
-            >
-              Privacy
-            </Link>
-            <Link
-              href="/terms"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
-            >
-              Terms
-            </Link>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
-            >
-              GitHub
-            </a>
-          </nav>
-        </div>
-      </footer>
+      <MarketingFooter />
     </div>
   );
 }

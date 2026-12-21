@@ -94,7 +94,7 @@ export function VisitorsFeedTab({ sessions, range }: VisitorsFeedTabProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            Live Signal Feed — Verified Humans
+            Live Signal Feed: Verified Humans
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             Plain-English sessions with Human Score, referrer/UTM attribution, scroll depth, and dwell time.
@@ -230,7 +230,7 @@ export function VisitorsFeedTab({ sessions, range }: VisitorsFeedTabProps) {
                         AI Referral · {session.aiReferralEngine}
                       </span>
                     )}
-                    {session.isHumanVerified && (
+                    {session.isHumanVerified && (session.humanScore ?? 0) >= 40 && (
                       <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
                         Human Verified
                       </span>
