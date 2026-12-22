@@ -22,22 +22,21 @@ export function TrueTrafficLogo({
       >
         <rect width="128" height="128" rx="28" fill="#0F172A" />
         <path
-          d="M34 88L54 46C55.8 42.2 61.1 42 63.2 45.7L73.5 63.5C75.6 67.2 80.9 67 82.7 63.2L94 40"
+          d="M64 19L98 32V61C98 83.5 82.9 101.4 64 109C45.1 101.4 30 83.5 30 61V32L64 19Z"
+          fill="#14B8A6"
+          fillOpacity="0.14"
+          stroke="#2DD4BF"
+          strokeWidth="6.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M46 65L58.5 77.5L83.5 50"
           stroke="#FFFFFF"
-          strokeWidth="10"
+          strokeWidth="10.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="34" cy="88" r="9" fill="#94A3B8" />
-        <circle cx="94" cy="40" r="10" fill="#14B8A6" />
-        <circle
-          cx="94"
-          cy="40"
-          r="16"
-          stroke="#14B8A6"
-          strokeOpacity="0.35"
-          strokeWidth="4"
-        />
+        <circle cx="83.5" cy="50" r="6" fill="#2DD4BF" />
       </svg>
       {showWordmark && (
         <span className="text-[1.0625rem] font-semibold tracking-tight text-slate-900 dark:text-slate-50">
