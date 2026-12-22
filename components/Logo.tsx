@@ -25,23 +25,24 @@ export function TrueTrafficLogo({
         <rect x="26" y="74" width="16" height="28" rx="5" fill="#64748B" />
         <rect x="50" y="54" width="16" height="48" rx="5" fill="#94A3B8" />
         <rect x="74" y="34" width="16" height="68" rx="5" fill="#14B8A6" />
-        {/* Upward growth pulse */}
+        {/* Aligned upward growth line */}
         <path
-          d="M28 62L58 42L82 24"
+          d="M34 60L58 40L82 20"
           stroke="#2DD4BF"
-          strokeWidth="5"
+          strokeWidth="5.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="96" cy="24" r="7" fill="#2DD4BF" />
+        {/* Dot & glow centered directly above the last bar */}
         <circle
-          cx="96"
-          cy="24"
+          cx="82"
+          cy="20"
           r="12"
           stroke="#2DD4BF"
           strokeOpacity="0.35"
           strokeWidth="3.5"
         />
+        <circle cx="82" cy="20" r="6.5" fill="#2DD4BF" />
       </svg>
       {showWordmark && (
         <span className="text-[1.0625rem] font-semibold tracking-tight text-slate-900 dark:text-slate-50">
