@@ -1,8 +1,8 @@
-# LinkTrail: Complete Product & Technical Reference
+# TrueTraffic: Complete Product & Technical Reference
 
-> LinkTrail bridges the gap between link shorteners (which stop counting at the click) and heavy analytics suites (which take hours to wire up and still buzz your phone for bot sweeps). It tracks real human journeys in plain English while logging AI crawlers silently.
+> TrueTraffic bridges the gap between link shorteners (which stop counting at the click) and heavy analytics suites (which take hours to wire up and still buzz your phone for bot sweeps). It tracks real human journeys in plain English while logging AI crawlers silently.
 
-LinkTrail serves two audiences equally well:
+TrueTraffic serves two audiences equally well:
 - **Non-developers** (online store owners, affiliate marketers, creators, freelancers, job seekers) who want to paste one script or create a Smart Link and read plain-English visitor timelines without configuring complex dashboards.
 - **Developers and AI builders** who want a lightweight first-party script, clean Neon PostgreSQL storage, a TypeScript SDK with Next.js rewrites, and a remote MCP server with 8 live tools.
 
@@ -37,7 +37,7 @@ LinkTrail serves two audiences equally well:
 - Raw API keys are displayed once at creation and stored only as SHA-256 hashes.
 
 ## Verified Live Proof (Dec 19-21, 2026)
-Real metrics queried from the live LinkTrail MCP server after the Dec 19 bot-isolation upgrade:
+Real metrics queried from the live TrueTraffic MCP server after the Dec 19 bot-isolation upgrade:
 - **Human traffic (7d):** 52 human visitors and 275 human events.
 - **Silent crawler/bot filtering:** 132 automated hits caught and logged silently with **0 false Telegram buzzes**:
   - 120 `meta-webindexer` hits (swept all 20 pages evenly, 6 hits per page).
@@ -49,25 +49,25 @@ Real metrics queried from the live LinkTrail MCP server after the Dec 19 bot-iso
 - **Free Starter:** `$0 / ₦0 mo`
 - **Pro:** `$5 / ₦5,000 mo`
 
-## Companion SDK (`@linktrail/sdk` `v0.1.0`)
+## Companion SDK (`@truetraffic/sdk` `v0.1.0`)
 Located in `packages/sdk`:
-- **Core helper (`@linktrail/sdk`):** `track(eventName, properties)` for React, Vite, Vue, and Svelte apps.
-- **Next.js proxy helper (`@linktrail/sdk/next`):** `withLinkTrailRewrites("https://linktrail.damisile.name.ng")` adds first-party rewrites so `/s.js` and `/ingest` load directly from your own domain.
+- **Core helper (`@truetraffic/sdk`):** `track(eventName, properties)` for React, Vite, Vue, and Svelte apps.
+- **Next.js proxy helper (`@truetraffic/sdk/next`):** `withTrueTrafficRewrites("https://truetraffic.damisile.name.ng")` adds first-party rewrites so `/s.js` and `/ingest` load directly from your own domain.
 
-## Comparison: LinkTrail vs. Traditional Tools
-- **vs. Bitly / Dub.co:** Link shorteners stop tracking at the redirect. LinkTrail continues tracking on-page scroll depth, dwell time, human verification, and conversions inside the same visitor timeline.
-- **vs. Google Analytics (GA4) / PostHog:** Full suites require heavy SDKs, event taxonomy planning, and complex dashboards. LinkTrail uses a `~3.4 KB gzipped` (`12.2 KB raw`) script and presents each visit as a plain-English timeline.
-- **vs. Email Open Pixels:** Apple Mail Privacy Protection (MPP) and Gmail image proxies pre-fetch 1x1 pixels and fabricate opens. LinkTrail uses deterministic Smart Links and engagement signals instead of fragile pixels.
+## Comparison: TrueTraffic vs. Traditional Tools
+- **vs. Bitly / Dub.co:** Link shorteners stop tracking at the redirect. TrueTraffic continues tracking on-page scroll depth, dwell time, human verification, and conversions inside the same visitor timeline.
+- **vs. Google Analytics (GA4) / PostHog:** Full suites require heavy SDKs, event taxonomy planning, and complex dashboards. TrueTraffic uses a `~3.4 KB gzipped` (`12.2 KB raw`) script and presents each visit as a plain-English timeline.
+- **vs. Email Open Pixels:** Apple Mail Privacy Protection (MPP) and Gmail image proxies pre-fetch 1x1 pixels and fabricate opens. TrueTraffic uses deterministic Smart Links and engagement signals instead of fragile pixels.
 
-## Remote MCP Server (`https://linktrail.damisile.name.ng/api/mcp`)
-- **Server Info:** `name: "linktrail-mcp"`, `version: "1.1.0"`, protocol version `2024-11-05`.
+## Remote MCP Server (`https://truetraffic.damisile.name.ng/api/mcp`)
+- **Server Info:** `name: "truetraffic-mcp"`, `version: "1.1.0"`, protocol version `2024-11-05`.
 - **Transport:** Streamable HTTP JSON-RPC 2.0 (`POST` supports `initialize`, `ping`, `tools/list`, `tools/call`, and `notifications/*`; `GET` returns discovery JSON; `OPTIONS` returns CORS 204).
 - **Auth:** Personal Bearer API key (`Authorization: Bearer lt_live_...`), created and revoked inside `/dashboard`. Keys are shown once and stored only as SHA-256 hashes.
 - **Rate Limits:** 60 requests/minute per IP and 60 requests/minute per API key.
 
 ### All 8 Live MCP Tools
 1. **`list_links`**
-   - Description: List all Smart Links in the authenticated LinkTrail workspace with human click counts.
+   - Description: List all Smart Links in the authenticated TrueTraffic workspace with human click counts.
    - Parameters: none (`additionalProperties: false`).
 
 2. **`create_link`**
@@ -119,21 +119,21 @@ Located in `packages/sdk`:
      - `range` (string, enum `["24h", "7d", "30d", "all"]`, optional, default `"7d"`): Optional time range filter.
 
 ## Frequently Asked Questions
-- **Who is LinkTrail built for?** Online store owners (Shopify, WooCommerce), affiliate marketers, creators, freelancers, job seekers, and software teams who want real human signal without bot noise.
+- **Who is TrueTraffic built for?** Online store owners (Shopify, WooCommerce), affiliate marketers, creators, freelancers, job seekers, and software teams who want real human signal without bot noise.
 - **Do I need to know how to code?** No. You can create Smart Links in the dashboard using one-click presets and paste a single `<script>` tag into Shopify, Webflow, Carrd, or WordPress.
-- **How is LinkTrail authenticated?** Powered by Neon Managed Better Auth supporting Google OAuth and email/password workspaces.
-- **Can I self-host LinkTrail?** Yes. LinkTrail is open source (Next.js App Router, TypeScript, Tailwind CSS, Neon PostgreSQL) with a 1-click Vercel deploy option.
+- **How is TrueTraffic authenticated?** Powered by Neon Managed Better Auth supporting Google OAuth and email/password workspaces.
+- **Can I self-host TrueTraffic?** Yes. TrueTraffic is open source (Next.js App Router, TypeScript, Tailwind CSS, Neon PostgreSQL) with a 1-click Vercel deploy option.
 
 ## Page Directory
-- [Home](https://linktrail.damisile.name.ng/): Product overview, interactive timeline preview, pricing, and setup snippets.
-- [LinkTrail vs PostHog](https://linktrail.damisile.name.ng/vs/posthog): Comparison against heavy product analytics suites.
-- [LinkTrail vs Bitly](https://linktrail.damisile.name.ng/vs/bitly): Comparison against redirect-only link shorteners.
-- [Remote MCP Server](https://linktrail.damisile.name.ng/mcp): Guide to connecting Cursor, Claude Desktop, and Windsurf to the 8 live MCP tools.
-- [AI Crawler Tracking (AEO/GEO)](https://linktrail.damisile.name.ng/ai-crawler-tracking): How LinkTrail separates AI crawler sweeps from real human visits.
-- [Create Account](https://linktrail.damisile.name.ng/signup): Free workspace signup.
-- [Sign In](https://linktrail.damisile.name.ng/login): Existing workspace login.
-- [Privacy Policy](https://linktrail.damisile.name.ng/privacy): Privacy and cookie-free data practices.
-- [Terms of Service](https://linktrail.damisile.name.ng/terms): Terms governing LinkTrail usage.
-- [Concise LLM Index](https://linktrail.damisile.name.ng/llms.txt): Scannable summary for AI assistants.
-- [MCP API Endpoint](https://linktrail.damisile.name.ng/api/mcp): Live Streamable HTTP JSON-RPC 2.0 endpoint.
-- [GitHub Repository](https://github.com/Ayoola-tech2024/linktrail): Source code and `@linktrail/sdk`.
+- [Home](https://truetraffic.damisile.name.ng/): Product overview, interactive timeline preview, pricing, and setup snippets.
+- [TrueTraffic vs PostHog](https://truetraffic.damisile.name.ng/vs/posthog): Comparison against heavy product analytics suites.
+- [TrueTraffic vs Bitly](https://truetraffic.damisile.name.ng/vs/bitly): Comparison against redirect-only link shorteners.
+- [Remote MCP Server](https://truetraffic.damisile.name.ng/mcp): Guide to connecting Cursor, Claude Desktop, and Windsurf to the 8 live MCP tools.
+- [AI Crawler Tracking (AEO/GEO)](https://truetraffic.damisile.name.ng/ai-crawler-tracking): How TrueTraffic separates AI crawler sweeps from real human visits.
+- [Create Account](https://truetraffic.damisile.name.ng/signup): Free workspace signup.
+- [Sign In](https://truetraffic.damisile.name.ng/login): Existing workspace login.
+- [Privacy Policy](https://truetraffic.damisile.name.ng/privacy): Privacy and cookie-free data practices.
+- [Terms of Service](https://truetraffic.damisile.name.ng/terms): Terms governing TrueTraffic usage.
+- [Concise LLM Index](https://truetraffic.damisile.name.ng/llms.txt): Scannable summary for AI assistants.
+- [MCP API Endpoint](https://truetraffic.damisile.name.ng/api/mcp): Live Streamable HTTP JSON-RPC 2.0 endpoint.
+- [GitHub Repository](https://github.com/__GH_TRUETRAFFIC_REPO__): Source code and `@truetraffic/sdk`.

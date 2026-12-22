@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LinkTrailLogo } from "@/components/Logo";
+import { TrueTrafficLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms and conditions for using LinkTrail smart links, analytics, AI crawler intelligence, and MCP API keys.",
+    "Terms and conditions for using TrueTraffic smart links, analytics, AI crawler intelligence, and MCP API keys.",
   alternates: {
     canonical: "/terms",
   },
@@ -17,8 +17,8 @@ export default function TermsPage() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#090D16]/90">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="LinkTrail home">
-            <LinkTrailLogo size={28} />
+          <Link href="/" aria-label="TrueTraffic home">
+            <TrueTrafficLogo size={28} />
           </Link>
           <div className="flex items-center gap-3">
             <ThemeToggle />
@@ -49,7 +49,7 @@ export default function TermsPage() {
               1. Acceptance of Terms
             </h2>
             <p className="mt-2">
-              By accessing or using LinkTrail (&ldquo;the Service&rdquo;),
+              By accessing or using TrueTraffic (&ldquo;the Service&rdquo;),
               including our smart link redirect engine, tracking script (
               <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">
                 /s.js
@@ -79,7 +79,7 @@ export default function TermsPage() {
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
               3. Acceptable Use
             </h2>
-            <p className="mt-2">You agree not to use LinkTrail to:</p>
+            <p className="mt-2">You agree not to use TrueTraffic to:</p>
             <ul className="mt-2 list-disc space-y-1.5 pl-5">
               <li>
                 Create smart links redirecting to phishing pages, malware,
@@ -109,7 +109,7 @@ export default function TermsPage() {
               4. Plans, Quotas &amp; Billing
             </h2>
             <p className="mt-2">
-              LinkTrail offers a <strong>Free</strong> plan ($0 / ₦0) and a{" "}
+              TrueTraffic offers a <strong>Free</strong> plan ($0 / ₦0) and a{" "}
               <strong>Pro</strong> plan ($5/month or ₦5,000/month) with higher
               smart link limits, monthly human event quotas, extended retention,
               and advanced alerting features. Plan limits and pricing may evolve
@@ -124,7 +124,7 @@ export default function TermsPage() {
             <p className="mt-2">
               You retain ownership of all destination URLs, event records, and
               crawler intelligence stored in your workspace. By using the
-              Service, you grant LinkTrail a limited license to store, process,
+              Service, you grant TrueTraffic a limited license to store, process,
               and display this data solely to operate and improve your account.
               See our{" "}
               <Link
@@ -146,7 +146,7 @@ export default function TermsPage() {
               available&rdquo; basis. While we aim for high reliability, we do
               not guarantee uninterrupted access, 100% bot classification
               accuracy, or delivery of third-party Telegram/Discord webhook
-              notifications. To the maximum extent permitted by law, LinkTrail
+              notifications. To the maximum extent permitted by law, TrueTraffic
               is not liable for indirect or consequential damages arising from
               your use of the Service.
             </p>
@@ -158,15 +158,15 @@ export default function TermsPage() {
             </h2>
             <p className="mt-2">
               We may update these Terms from time to time. Continued use of
-              LinkTrail after updates take effect constitutes acceptance of the
+              TrueTraffic after updates take effect constitutes acceptance of the
               revised Terms. Questions may be directed to{" "}
               <a
-                href="https://github.com/Ayoola-tech2024/linktrail"
+                href="https://github.com/__GH_TRUETRAFFIC_REPO__"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
               >
-                github.com/Ayoola-tech2024/linktrail
+                github.com/__GH_TRUETRAFFIC_REPO__
               </a>
               .
             </p>
@@ -176,7 +176,7 @@ export default function TermsPage() {
 
       <footer className="border-t border-slate-900/8 bg-white transition-colors dark:border-slate-800/80 dark:bg-slate-950">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:px-6 lg:px-8 dark:text-slate-400">
-          <span>© 2026 LinkTrail</span>
+          <span>© 2026 TrueTraffic</span>
           <div className="flex items-center gap-5">
             <Link
               href="/privacy"

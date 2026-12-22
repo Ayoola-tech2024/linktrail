@@ -38,7 +38,7 @@ export function SetupEmbedTab({
   const snippets: Record<PlatformId, { title: string; hint: string; code: string }> = {
     html: {
       title: "HTML / Carrd / Webflow / Static Sites",
-      hint: "Paste right before </head> or </body>. LinkTrail automatically captures document.referrer, UTM params, scroll depth, dwell time, and verified human signals.",
+      hint: "Paste right before </head> or </body>. TrueTraffic automatically captures document.referrer, UTM params, scroll depth, dwell time, and verified human signals.",
       code: `${basicTag}
 
 <!-- Optional: tag key buttons or outbound links -->
@@ -47,18 +47,18 @@ export function SetupEmbedTab({
     shopify: {
       title: "Shopify Theme (theme.liquid)",
       hint: "In Shopify Admin → Online Store → Themes → Edit code → layout/theme.liquid, paste this snippet inside the <head> tag.",
-      code: `<!-- LinkTrail Human Attribution & AI Crawler Tracking -->
+      code: `<!-- TrueTraffic Human Attribution & AI Crawler Tracking -->
 ${basicTag}`,
     },
     wordpress: {
       title: "WordPress (Header Script)",
       hint: "Paste into your theme header (or a plugin like WPCode / Insert Headers and Footers) inside the sitewide <head> section.",
-      code: `<!-- LinkTrail Human Attribution & AI Crawler Tracking -->
+      code: `<!-- TrueTraffic Human Attribution & AI Crawler Tracking -->
 ${basicTag}`,
     },
     nextjs: {
       title: "Next.js (App Router, app/layout.tsx)",
-      hint: "Add next/script to your root layout so LinkTrail tracks client-side route transitions cleanly.",
+      hint: "Add next/script to your root layout so TrueTraffic tracks client-side route transitions cleanly.",
       code: `import Script from "next/script";
 
 // Inside your RootLayout return:

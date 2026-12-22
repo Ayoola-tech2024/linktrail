@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome";
 
-const APP_URL = "https://linktrail.damisile.name.ng";
+const APP_URL = "https://truetraffic.damisile.name.ng";
 const PAGE_URL = `${APP_URL}/vs/posthog`;
 
 export const metadata: Metadata = {
-  title: "LinkTrail vs PostHog: Which Tracker Fits Your Site?",
+  title: "TrueTraffic vs PostHog: Which Tracker Fits Your Site?",
   description:
-    "An honest comparison of LinkTrail and PostHog for both non-developers and engineers. Compare script weight, smart links, 0-100 Human Score, silent AI crawler logging, MCP tools, and pricing.",
+    "An honest comparison of TrueTraffic and PostHog for both non-developers and engineers. Compare script weight, smart links, 0-100 Human Score, silent AI crawler logging, MCP tools, and pricing.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: "LinkTrail vs PostHog: Which Tracker Fits Your Site?",
+    title: "TrueTraffic vs PostHog: Which Tracker Fits Your Site?",
     description:
-      "Honest side-by-side comparison of LinkTrail and PostHog: ~3.4 KB gzipped script, smart links, silent AI crawler tracking, 8 live MCP tools, and pricing from $0 / ₦0.",
+      "Honest side-by-side comparison of TrueTraffic and PostHog: ~3.4 KB gzipped script, smart links, silent AI crawler tracking, 8 live MCP tools, and pricing from $0 / ₦0.",
     url: PAGE_URL,
-    siteName: "LinkTrail",
+    siteName: "TrueTraffic",
     type: "website",
     locale: "en_US",
     images: [
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "LinkTrail vs PostHog comparison",
+        alt: "TrueTraffic vs PostHog comparison",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LinkTrail vs PostHog: Which Tracker Fits Your Site?",
+    title: "TrueTraffic vs PostHog: Which Tracker Fits Your Site?",
     description:
-      "When to pick PostHog's full product analytics suite vs LinkTrail's ~3.4 KB smart link attribution, 0-100 Human Score, and silent AI crawler logs.",
+      "When to pick PostHog's full product analytics suite vs TrueTraffic's ~3.4 KB smart link attribution, 0-100 Human Score, and silent AI crawler logs.",
     images: ["/og-image.png"],
   },
 };
@@ -79,7 +79,7 @@ const COMPARISON_ROWS = [
   },
   {
     feature: "Developer SDK",
-    linktrail: "@linktrail/sdk v0.1.0 with withLinkTrailRewrites from @linktrail/sdk/next",
+    linktrail: "@truetraffic/sdk v0.1.0 with withTrueTrafficRewrites from @truetraffic/sdk/next",
     posthog: "Mature SDKs across JS, React, Next.js, Python, Go, Node, and mobile",
   },
   {
@@ -96,24 +96,24 @@ const COMPARISON_ROWS = [
 
 const FAQS = [
   {
-    q: "Is LinkTrail a full replacement for PostHog?",
-    a: "No. PostHog is a full product analytics suite with session replays, feature flags, A/B experiments, SQL queries, and mobile SDKs. LinkTrail focuses strictly on smart link routing, lightweight ~3.4 KB gzipped attribution, verified human timelines, Telegram/Discord alerts, and silent AI crawler tracking.",
+    q: "Is TrueTraffic a full replacement for PostHog?",
+    a: "No. PostHog is a full product analytics suite with session replays, feature flags, A/B experiments, SQL queries, and mobile SDKs. TrueTraffic focuses strictly on smart link routing, lightweight ~3.4 KB gzipped attribution, verified human timelines, Telegram/Discord alerts, and silent AI crawler tracking.",
   },
   {
-    q: "Can I run LinkTrail and PostHog on the same site?",
-    a: "Yes. Many builders keep PostHog for deep product funnels and feature flags while using LinkTrail as their fast front-door link router, Telegram alert filter, and AEO crawler log. Because LinkTrail's script is ~3.4 KB gzipped (12.2 KB raw), it adds negligible weight.",
+    q: "Can I run TrueTraffic and PostHog on the same site?",
+    a: "Yes. Many builders keep PostHog for deep product funnels and feature flags while using TrueTraffic as their fast front-door link router, Telegram alert filter, and AEO crawler log. Because TrueTraffic's script is ~3.4 KB gzipped (12.2 KB raw), it adds negligible weight.",
   },
   {
-    q: "Why would a non-developer pick LinkTrail over PostHog?",
-    a: "Store owners, creators, affiliates, and freelancers rarely need HogQL queries or event taxonomy workshops. LinkTrail gives them one paste-in script, instant smart links, a plain-English visitor timeline, and phone alerts that only buzz for real people.",
+    q: "Why would a non-developer pick TrueTraffic over PostHog?",
+    a: "Store owners, creators, affiliates, and freelancers rarely need HogQL queries or event taxonomy workshops. TrueTraffic gives them one paste-in script, instant smart links, a plain-English visitor timeline, and phone alerts that only buzz for real people.",
   },
   {
-    q: "Why do developers still pick LinkTrail even if they already know PostHog?",
-    a: "Because LinkTrail ships a ~3.4 KB gzipped first-party-friendly script (/s.js with @linktrail/sdk/next withLinkTrailRewrites), catches AI crawlers like meta-webindexer in a dedicated crawler_events table instead of dropping them, and exposes 8 live MCP tools at /api/mcp for Cursor and Claude workflows.",
+    q: "Why do developers still pick TrueTraffic even if they already know PostHog?",
+    a: "Because TrueTraffic ships a ~3.4 KB gzipped first-party-friendly script (/s.js with @truetraffic/sdk/next withTrueTrafficRewrites), catches AI crawlers like meta-webindexer in a dedicated crawler_events table instead of dropping them, and exposes 8 live MCP tools at /api/mcp for Cursor and Claude workflows.",
   },
   {
-    q: "How much does LinkTrail cost compared to usage-based billing?",
-    a: "LinkTrail stays predictable: Free Starter is $0 / ₦0 per month (5 smart links, 1,000 human events, 7-day history, AI crawler logs, Telegram/Discord alerts). Pro is a flat $5 / ₦5,000 per month (unlimited links, 50,000 human events, MCP API keys, CSV/JSON export, quiet hours, 1-year retention).",
+    q: "How much does TrueTraffic cost compared to usage-based billing?",
+    a: "TrueTraffic stays predictable: Free Starter is $0 / ₦0 per month (5 smart links, 1,000 human events, 7-day history, AI crawler logs, Telegram/Discord alerts). Pro is a flat $5 / ₦5,000 per month (unlimited links, 50,000 human events, MCP API keys, CSV/JSON export, quiet hours, 1-year retention).",
   },
 ];
 
@@ -132,7 +132,7 @@ const JSON_LD = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "LinkTrail vs PostHog",
+          name: "TrueTraffic vs PostHog",
           item: PAGE_URL,
         },
       ],
@@ -169,7 +169,7 @@ export default function VsPostHogPage() {
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-slate-700 dark:text-slate-200">LinkTrail vs PostHog</span>
+            <span className="text-slate-700 dark:text-slate-200">TrueTraffic vs PostHog</span>
           </nav>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-teal-600/20 bg-teal-50 px-3 py-1 font-mono text-[11px] font-medium text-teal-800 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300">
@@ -178,15 +178,15 @@ export default function VsPostHogPage() {
           </div>
 
           <h1 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
-            LinkTrail vs PostHog: product suite or fast human attribution?
+            TrueTraffic vs PostHog: product suite or fast human attribution?
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
             PostHog is one of the best open-source product analytics platforms ever built.
-            LinkTrail does not try to copy it. If you need feature flags, session replays,
+            TrueTraffic does not try to copy it. If you need feature flags, session replays,
             and SQL funnels, pick PostHog. If you want branded smart links, a ~3.4 KB
             gzipped script, real-time Telegram alerts with zero bot spam, and silent AI
-            crawler tracking in plain English, LinkTrail fits better.
+            crawler tracking in plain English, TrueTraffic fits better.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -200,7 +200,7 @@ export default function VsPostHogPage() {
               href="/vs/bitly"
               className="inline-flex h-11 items-center rounded-xl border border-slate-900/12 bg-white px-5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              Compare LinkTrail vs Bitly
+              Compare TrueTraffic vs Bitly
             </Link>
           </div>
         </section>
@@ -210,7 +210,7 @@ export default function VsPostHogPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-teal-600/25 bg-white p-6 dark:border-teal-500/30 dark:bg-slate-900/70">
               <div className="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                When LinkTrail is the better fit
+                When TrueTraffic is the better fit
               </div>
               <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
                 <li>
@@ -273,7 +273,7 @@ export default function VsPostHogPage() {
             Side-by-side comparison
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-            How LinkTrail and PostHog compare across day-to-day workflows for marketers,
+            How TrueTraffic and PostHog compare across day-to-day workflows for marketers,
             solo founders, and developers.
           </p>
 
@@ -285,7 +285,7 @@ export default function VsPostHogPage() {
                     Capability
                   </th>
                   <th className="px-5 py-3.5 font-semibold text-teal-800 dark:text-teal-300">
-                    LinkTrail
+                    TrueTraffic
                   </th>
                   <th className="px-5 py-3.5 font-medium text-slate-700 dark:text-slate-300">
                     PostHog
@@ -323,7 +323,7 @@ export default function VsPostHogPage() {
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 You just want to know which bio link, newsletter issue, or X post sent a real
-                person who stayed, scrolled, and clicked your checkout button. LinkTrail turns
+                person who stayed, scrolled, and clicked your checkout button. TrueTraffic turns
                 every visit into a plain-English timeline you can read in five seconds on your
                 phone, at a flat $0 / ₦0 to start or $5 / ₦5,000 per month on Pro.
               </p>
@@ -340,8 +340,8 @@ export default function VsPostHogPage() {
                 Embed <code className="font-mono text-xs">public/t.js</code> served at{" "}
                 <code className="font-mono text-xs">/s.js</code> (~3.4 KB gzipped / 12.2 KB
                 raw), or proxy it cleanly through Next.js using{" "}
-                <code className="font-mono text-xs">withLinkTrailRewrites</code> from{" "}
-                <code className="font-mono text-xs">@linktrail/sdk/next</code> (v0.1.0).
+                <code className="font-mono text-xs">withTrueTrafficRewrites</code> from{" "}
+                <code className="font-mono text-xs">@truetraffic/sdk/next</code> (v0.1.0).
                 Then query traffic, manage links, and inspect AI crawler sweeps straight
                 from Cursor or Claude via the 8 live MCP tools at{" "}
                 <code className="font-mono text-xs">/api/mcp</code>.
@@ -360,7 +360,7 @@ export default function VsPostHogPage() {
               What real human vs crawler separation looks like in production
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
-              Live data pulled directly from LinkTrail&apos;s own MCP server over a 7-day
+              Live data pulled directly from TrueTraffic&apos;s own MCP server over a 7-day
               window after the Dec 19 human verification upgrade.
             </p>
 
@@ -420,11 +420,11 @@ export default function VsPostHogPage() {
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-teal-600/20 bg-teal-50/70 p-8 text-center dark:border-teal-500/30 dark:bg-teal-950/30">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Try LinkTrail in two minutes
+              Try TrueTraffic in two minutes
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-300">
               Start on the Free Starter plan ($0 / ₦0 mo). Keep PostHog for deep product
-              analytics if you need it, and let LinkTrail handle your smart links, clean
+              analytics if you need it, and let TrueTraffic handle your smart links, clean
               human alerts, and AI crawler log.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -449,7 +449,7 @@ export default function VsPostHogPage() {
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 dark:text-slate-400">
               <Link href="/vs/bitly" className="underline-offset-4 hover:underline">
-                LinkTrail vs Bitly
+                TrueTraffic vs Bitly
               </Link>
               <Link href="/" className="underline-offset-4 hover:underline">
                 Back to Home

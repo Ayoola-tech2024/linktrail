@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://linktrail.damisile.name.ng";
+  const baseUrl = "https://truetraffic.damisile.name.ng";
   const now = new Date();
 
   return [

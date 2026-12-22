@@ -1,11 +1,11 @@
-# `@linktrail/sdk`
+# `@truetraffic/sdk`
 
-Lightweight TypeScript client & first-party Next.js proxy helper for [LinkTrail](https://linktrail.damisile.name.ng).
+Lightweight TypeScript client & first-party Next.js proxy helper for [TrueTraffic](https://truetraffic.damisile.name.ng).
 
 ## Install
 
 ```bash
-npm install @linktrail/sdk
+npm install @truetraffic/sdk
 ```
 
 ## Usage
@@ -13,7 +13,7 @@ npm install @linktrail/sdk
 ### Track Events (SSR-Safe)
 
 ```ts
-import { track } from "@linktrail/sdk";
+import { track } from "@truetraffic/sdk";
 
 track("checkout_start", { plan: "pro", currency: "USD" });
 ```
@@ -23,11 +23,11 @@ track("checkout_start", { plan: "pro", currency: "USD" });
 In `next.config.ts`:
 
 ```ts
-import { withLinkTrailRewrites } from "@linktrail/sdk/next";
+import { withTrueTrafficRewrites } from "@truetraffic/sdk/next";
 
 export default {
   async rewrites() {
-    return [...withLinkTrailRewrites("https://linktrail.damisile.name.ng")];
+    return [...withTrueTrafficRewrites("https://truetraffic.damisile.name.ng")];
   },
 };
 ```

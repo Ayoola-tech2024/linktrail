@@ -10,7 +10,7 @@ interface CopyAgentPromptButtonProps {
 
 export function buildAgentSetupPrompt(scriptUrl: string): string {
   return [
-    "Add LinkTrail analytics to this project:",
+    "Add TrueTraffic analytics to this project:",
     "",
     `1. Load this script once in the global <head> (or root layout):`,
     `   <script src="${scriptUrl}" defer></script>`,
@@ -21,11 +21,11 @@ export function buildAgentSetupPrompt(scriptUrl: string): string {
     '   - Contact / Download / Signup button: data-pl-event="signup_click" (or a clear name)',
     "",
     "3. Keep it privacy-safe and ad-blocker resilient (optional for Next.js):",
-    "   Proxy `/s.js` and `/ingest` to `https://linktrail.damisile.name.ng` using `rewrites()` in `next.config.ts`, then load `<script src=\"/s.js\" defer />`.",
+    "   Proxy `/s.js` and `/ingest` to `https://truetraffic.damisile.name.ng` using `rewrites()` in `next.config.ts`, then load `<script src=\"/s.js\" defer />`.",
     "",
     "4. Do not add third-party cookies or record form inputs/keystrokes.",
     "",
-    "Reference: https://linktrail.damisile.name.ng/llms.txt",
+    "Reference: https://truetraffic.damisile.name.ng/llms.txt",
   ].join("\n");
 }
 

@@ -17,7 +17,7 @@ import {
 } from "@/components/dashboard/types";
 import { VisitorsFeedTab } from "@/components/dashboard/VisitorsFeedTab";
 import { DashboardTour } from "@/components/DashboardTour";
-import { LinkTrailLogo } from "@/components/Logo";
+import { TrueTrafficLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { SessionNarrative } from "@/lib/timeline";
 
@@ -170,8 +170,8 @@ export function AdminDashboard({
       <header className="sticky top-0 z-30 border-b border-slate-900/8 bg-[#FAFAF9]/92 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#090D16]/92">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Link href="/" aria-label="LinkTrail home" className="shrink-0">
-              <LinkTrailLogo size={28} />
+            <Link href="/" aria-label="TrueTraffic home" className="shrink-0">
+              <TrueTrafficLogo size={28} />
             </Link>
             <span
               title={workspaceLabel}

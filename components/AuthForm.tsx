@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LinkTrailLogo } from "@/components/Logo";
+import { TrueTrafficLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { authClient } from "@/lib/auth/client";
 
@@ -86,8 +86,8 @@ export function AuthForm({ mode }: AuthFormProps) {
     <div className="flex min-h-screen flex-col bg-[#FAFAF9] dark:bg-[#090D16]">
       <header className="border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#090D16]/90">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="Back to LinkTrail home">
-            <LinkTrailLogo size={28} />
+          <Link href="/" aria-label="Back to TrueTraffic home">
+            <TrueTrafficLogo size={28} />
           </Link>
           <div className="flex items-center gap-3">
             <Link
@@ -104,12 +104,12 @@ export function AuthForm({ mode }: AuthFormProps) {
       <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
         <div className="w-full max-w-[420px] rounded-2xl border border-slate-900/8 bg-white p-7 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] sm:p-8 dark:border-slate-800/90 dark:bg-slate-900/80 dark:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.5)]">
           <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-            {isSignup ? "Create your LinkTrail account" : "Welcome back"}
+            {isSignup ? "Create your TrueTraffic account" : "Welcome back"}
           </h1>
           <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
             {isSignup
               ? "Start tracking smart links and visitor timelines in seconds."
-              : "Sign in to your LinkTrail workspace."}
+              : "Sign in to your TrueTraffic workspace."}
           </p>
 
           <button
@@ -254,7 +254,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               </>
             ) : (
               <>
-                New to LinkTrail?{" "}
+                New to TrueTraffic?{" "}
                 <Link
                   href="/signup"
                   className="font-medium text-teal-700 hover:underline dark:text-teal-400"
@@ -266,7 +266,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           </p>
 
           <p className="mt-4 text-center text-[11px] text-slate-400 dark:text-slate-500">
-            By continuing, you agree to LinkTrail&apos;s{" "}
+            By continuing, you agree to TrueTraffic&apos;s{" "}
             <Link
               href="/terms"
               className="underline transition-colors hover:text-slate-600 dark:hover:text-slate-300"

@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome";
 
-const APP_URL = "https://linktrail.damisile.name.ng";
+const APP_URL = "https://truetraffic.damisile.name.ng";
 const PAGE_URL = `${APP_URL}/vs/bitly`;
 
 export const metadata: Metadata = {
-  title: "LinkTrail vs Bitly: Clicks Only or Full Human Timelines?",
+  title: "TrueTraffic vs Bitly: Clicks Only or Full Human Timelines?",
   description:
-    "An honest comparison of LinkTrail and Bitly for creators, stores, affiliates, and developers. Compare post-click tracking, bot filtering, AI crawler logs, MCP tools, and pricing.",
+    "An honest comparison of TrueTraffic and Bitly for creators, stores, affiliates, and developers. Compare post-click tracking, bot filtering, AI crawler logs, MCP tools, and pricing.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: "LinkTrail vs Bitly: Clicks Only or Full Human Timelines?",
+    title: "TrueTraffic vs Bitly: Clicks Only or Full Human Timelines?",
     description:
-      "Bitly counts the click. LinkTrail stitches the click to real scroll depth, dwell time, 0-100 Human Score, silent AI crawler logs, and 8 live MCP tools from $0 / ₦0.",
+      "Bitly counts the click. TrueTraffic stitches the click to real scroll depth, dwell time, 0-100 Human Score, silent AI crawler logs, and 8 live MCP tools from $0 / ₦0.",
     url: PAGE_URL,
-    siteName: "LinkTrail",
+    siteName: "TrueTraffic",
     type: "website",
     locale: "en_US",
     images: [
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "LinkTrail vs Bitly comparison",
+        alt: "TrueTraffic vs Bitly comparison",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LinkTrail vs Bitly: Clicks Only or Full Human Timelines?",
+    title: "TrueTraffic vs Bitly: Clicks Only or Full Human Timelines?",
     description:
-      "When to pick Bitly for enterprise short links and QR codes vs LinkTrail for post-click attribution, bot filtering, and AI crawler tracking.",
+      "When to pick Bitly for enterprise short links and QR codes vs TrueTraffic for post-click attribution, bot filtering, and AI crawler tracking.",
     images: ["/og-image.png"],
   },
 };
@@ -81,7 +81,7 @@ const COMPARISON_ROWS = [
   {
     feature: "Developer & AI workflow",
     linktrail:
-      "8 live MCP tools at /api/mcp plus @linktrail/sdk v0.1.0 (withLinkTrailRewrites for Next.js)",
+      "8 live MCP tools at /api/mcp plus @truetraffic/sdk v0.1.0 (withTrueTrafficRewrites for Next.js)",
     bitly: "Established REST API for programmatic link shortening and campaign management",
   },
   {
@@ -93,24 +93,24 @@ const COMPARISON_ROWS = [
 
 const FAQS = [
   {
-    q: "What is the main difference between LinkTrail and Bitly?",
-    a: "Bitly stops at the redirect: it counts how many times a link was clicked. LinkTrail gives you smart links plus an optional ~3.4 KB gzipped script (/s.js) so you can see whether a real human scrolled, stayed, and took action, while logging AI crawlers silently.",
+    q: "What is the main difference between TrueTraffic and Bitly?",
+    a: "Bitly stops at the redirect: it counts how many times a link was clicked. TrueTraffic gives you smart links plus an optional ~3.4 KB gzipped script (/s.js) so you can see whether a real human scrolled, stayed, and took action, while logging AI crawlers silently.",
   },
   {
     q: "When should I stick with Bitly?",
-    a: "If you print QR codes on packaging, manage enterprise custom-domain governance across dozens of marketers, or need Bitly's Link-in-Bio builder, Bitly is built for that. LinkTrail does not try to be a print-QR suite.",
+    a: "If you print QR codes on packaging, manage enterprise custom-domain governance across dozens of marketers, or need Bitly's Link-in-Bio builder, Bitly is built for that. TrueTraffic does not try to be a print-QR suite.",
   },
   {
     q: "Why do Bitly click counts often look higher than real sales?",
-    a: "Messaging apps, social link-preview fetchers, security scanners, and AI crawlers visit URLs automatically right after you post them. LinkTrail separates those out with a 0-100 Human Score and only sends alerts when a real person scrolls, taps, moves their pointer, or stays visibly for 3+ seconds.",
+    a: "Messaging apps, social link-preview fetchers, security scanners, and AI crawlers visit URLs automatically right after you post them. TrueTraffic separates those out with a 0-100 Human Score and only sends alerts when a real person scrolls, taps, moves their pointer, or stays visibly for 3+ seconds.",
   },
   {
-    q: "Can I use LinkTrail without knowing how to code?",
+    q: "Can I use TrueTraffic without knowing how to code?",
     a: "Yes. Creators, affiliates, and online store owners can create smart links right in the dashboard and paste one script tag into Shopify, WordPress, or Carrd. No npm or developer setup is required.",
   },
   {
-    q: "What do developers get with LinkTrail that Bitly does not offer?",
-    a: "A ~3.4 KB gzipped (12.2 KB raw) script with a Next.js rewrite helper (withLinkTrailRewrites from @linktrail/sdk/next v0.1.0), a dedicated crawler_events table for AEO/GEO tracking, and 8 live MCP tools at /api/mcp for Cursor and Claude.",
+    q: "What do developers get with TrueTraffic that Bitly does not offer?",
+    a: "A ~3.4 KB gzipped (12.2 KB raw) script with a Next.js rewrite helper (withTrueTrafficRewrites from @truetraffic/sdk/next v0.1.0), a dedicated crawler_events table for AEO/GEO tracking, and 8 live MCP tools at /api/mcp for Cursor and Claude.",
   },
 ];
 
@@ -129,7 +129,7 @@ const JSON_LD = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "LinkTrail vs Bitly",
+          name: "TrueTraffic vs Bitly",
           item: PAGE_URL,
         },
       ],
@@ -166,7 +166,7 @@ export default function VsBitlyPage() {
               Home
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-slate-700 dark:text-slate-200">LinkTrail vs Bitly</span>
+            <span className="text-slate-700 dark:text-slate-200">TrueTraffic vs Bitly</span>
           </nav>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-teal-600/20 bg-teal-50 px-3 py-1 font-mono text-[11px] font-medium text-teal-800 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300">
@@ -175,12 +175,12 @@ export default function VsBitlyPage() {
           </div>
 
           <h1 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
-            LinkTrail vs Bitly: raw click counters or real human timelines?
+            TrueTraffic vs Bitly: raw click counters or real human timelines?
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
             Bitly invented the mainstream link shortener and remains a solid choice for
-            QR codes, link-in-bio pages, and big brand teams. LinkTrail starts where Bitly
+            QR codes, link-in-bio pages, and big brand teams. TrueTraffic starts where Bitly
             stops: it connects the click to a ~3.4 KB gzipped on-site script, filters out
             bots with a 0-100 Human Score, pings you only for real readers, and logs AI
             crawlers silently.
@@ -197,7 +197,7 @@ export default function VsBitlyPage() {
               href="/vs/posthog"
               className="inline-flex h-11 items-center rounded-xl border border-slate-900/12 bg-white px-5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              Compare LinkTrail vs PostHog
+              Compare TrueTraffic vs PostHog
             </Link>
           </div>
         </section>
@@ -207,7 +207,7 @@ export default function VsBitlyPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-teal-600/25 bg-white p-6 dark:border-teal-500/30 dark:bg-slate-900/70">
               <div className="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                When LinkTrail is the better fit
+                When TrueTraffic is the better fit
               </div>
               <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
                 <li>
@@ -282,7 +282,7 @@ export default function VsBitlyPage() {
                     Capability
                   </th>
                   <th className="px-5 py-3.5 font-semibold text-teal-800 dark:text-teal-300">
-                    LinkTrail
+                    TrueTraffic
                   </th>
                   <th className="px-5 py-3.5 font-medium text-slate-700 dark:text-slate-300">
                     Bitly
@@ -320,7 +320,7 @@ export default function VsBitlyPage() {
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 A post can show 200 link clicks while only 40 real people ever read past the
-                headline. LinkTrail shows you who actually came from Google, X, or WhatsApp,
+                headline. TrueTraffic shows you who actually came from Google, X, or WhatsApp,
                 how long they stayed, and how far they scrolled. Paste one tag into Shopify,
                 WooCommerce, WordPress, or Carrd and get clean alerts in plain English.
               </p>
@@ -335,10 +335,10 @@ export default function VsBitlyPage() {
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 Create, update, inspect, and delete smart links right from Cursor or Claude
-                using LinkTrail&apos;s 8 live MCP tools at{" "}
+                using TrueTraffic&apos;s 8 live MCP tools at{" "}
                 <code className="font-mono text-xs">/api/mcp</code>. On your Next.js app,
-                add <code className="font-mono text-xs">withLinkTrailRewrites</code> from{" "}
-                <code className="font-mono text-xs">@linktrail/sdk/next</code> (v0.1.0) to
+                add <code className="font-mono text-xs">withTrueTrafficRewrites</code> from{" "}
+                <code className="font-mono text-xs">@truetraffic/sdk/next</code> (v0.1.0) to
                 serve the ~3.4 KB gzipped (12.2 KB raw) script first-party at{" "}
                 <code className="font-mono text-xs">/s.js</code>.
               </p>
@@ -356,7 +356,7 @@ export default function VsBitlyPage() {
               132 bot hits caught silently while real readers came through clean
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
-              A raw shortener would have inflated these numbers. LinkTrail logged the bot
+              A raw shortener would have inflated these numbers. TrueTraffic logged the bot
               sweep quietly and kept the human timeline accurate.
             </p>
 
@@ -420,7 +420,7 @@ export default function VsBitlyPage() {
               Move beyond click counters
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Start free on LinkTrail ($0 / ₦0 mo) and see which links bring real humans,
+              Start free on TrueTraffic ($0 / ₦0 mo) and see which links bring real humans,
               how far they scroll, and which AI crawlers sweep your pages quietly.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -445,7 +445,7 @@ export default function VsBitlyPage() {
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 dark:text-slate-400">
               <Link href="/vs/posthog" className="underline-offset-4 hover:underline">
-                LinkTrail vs PostHog
+                TrueTraffic vs PostHog
               </Link>
               <Link href="/" className="underline-offset-4 hover:underline">
                 Back to Home

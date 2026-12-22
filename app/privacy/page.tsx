@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LinkTrailLogo } from "@/components/Logo";
+import { TrueTrafficLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How LinkTrail handles visitor analytics, cookieless session IDs, AI crawler logging, and data privacy.",
+    "How TrueTraffic handles visitor analytics, cookieless session IDs, AI crawler logging, and data privacy.",
   alternates: {
     canonical: "/privacy",
   },
@@ -17,8 +17,8 @@ export default function PrivacyPage() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#090D16]/90">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="LinkTrail home">
-            <LinkTrailLogo size={28} />
+          <Link href="/" aria-label="TrueTraffic home">
+            <TrueTrafficLogo size={28} />
           </Link>
           <div className="flex items-center gap-3">
             <ThemeToggle />
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
               1. Our Privacy-First Principle
             </h2>
             <p className="mt-2">
-              LinkTrail is built to give creators, store owners, founders, and
+              TrueTraffic is built to give creators, store owners, founders, and
               developers accurate attribution without invasive surveillance. We
               collect only the minimal telemetry required to distinguish real
               human visits from automated crawlers and show plain-English
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-              2. What LinkTrail Collects
+              2. What TrueTraffic Collects
             </h2>
             <ul className="mt-2 list-disc space-y-1.5 pl-5">
               <li>
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Account information:</strong> When you create a
-                LinkTrail account, we process your email address, display name,
+                TrueTraffic account, we process your email address, display name,
                 authentication credentials (managed via Neon Managed Better
                 Auth), and optional Telegram/Discord alert destinations you
                 choose to configure.
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
               5. Subprocessors &amp; Infrastructure
             </h2>
             <p className="mt-2">
-              LinkTrail operates on Vercel (edge hosting &amp; serverless
+              TrueTraffic operates on Vercel (edge hosting &amp; serverless
               compute) and Neon (serverless PostgreSQL &amp; managed
               authentication). Optional real-time notifications are dispatched
               directly to the Telegram chat ID or Discord webhook URL you
@@ -189,12 +189,12 @@ export default function PrivacyPage() {
               If you have privacy questions, deletion requests, or security
               concerns, please reach out via our GitHub repository at{" "}
               <a
-                href="https://github.com/Ayoola-tech2024/linktrail"
+                href="https://github.com/__GH_TRUETRAFFIC_REPO__"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
               >
-                github.com/Ayoola-tech2024/linktrail
+                github.com/__GH_TRUETRAFFIC_REPO__
               </a>
               .
             </p>
@@ -204,7 +204,7 @@ export default function PrivacyPage() {
 
       <footer className="border-t border-slate-900/8 bg-white transition-colors dark:border-slate-800/80 dark:bg-slate-950">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:px-6 lg:px-8 dark:text-slate-400">
-          <span>© 2026 LinkTrail</span>
+          <span>© 2026 TrueTraffic</span>
           <div className="flex items-center gap-5">
             <Link
               href="/privacy"

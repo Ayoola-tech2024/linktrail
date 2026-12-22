@@ -8,7 +8,7 @@ import { buildSessionTimelines, type RawEventRow } from "@/lib/timeline";
 import { CreateLinkSchema, SlugSchema, UpdateLinkSchema } from "@/lib/types";
 
 const SERVER_INFO = {
-  name: "linktrail-mcp",
+  name: "truetraffic-mcp",
   version: "1.1.0",
 };
 const PROTOCOL_VERSION = "2024-11-05";
@@ -52,7 +52,7 @@ const MCP_TOOLS = [
   {
     name: "list_links",
     description:
-      "List all Smart Links in the authenticated LinkTrail workspace with human click counts.",
+      "List all Smart Links in the authenticated TrueTraffic workspace with human click counts.",
     inputSchema: {
       type: "object",
       properties: {},
@@ -282,7 +282,7 @@ export async function GET(request: NextRequest) {
       name: SERVER_INFO.name,
       version: SERVER_INFO.version,
       protocol: "Model Context Protocol (Streamable HTTP)",
-      auth: "Authorization: Bearer <YOUR_LINKTRAIL_API_KEY>",
+      auth: "Authorization: Bearer <YOUR_TRUETRAFFIC_API_KEY>",
       tools: MCP_TOOLS.map((t) => ({ name: t.name, description: t.description })),
       docs: `${appOrigin}/llms.txt`,
     },
@@ -307,7 +307,7 @@ export async function POST(request: NextRequest) {
     return jsonRpcError(
       null,
       -32001,
-      "Unauthorized. Provide a valid LinkTrail API key in 'Authorization: Bearer lt_live_...'.",
+      "Unauthorized. Provide a valid TrueTraffic API key in 'Authorization: Bearer lt_live_...'.",
       401
     );
   }

@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="public/logo.svg" alt="LinkTrail Logo" width="72" height="72" />
-  <h1>LinkTrail</h1>
+  <img src="public/logo.svg" alt="TrueTraffic Logo" width="72" height="72" />
+  <h1>TrueTraffic</h1>
   <p>
     <strong>Real human visitors. Zero bot noise. Full AI crawler visibility.</strong><br />
     Smart link routing, human-verified behavioral analytics, and silent AEO/GEO crawler intelligence.
@@ -16,11 +16,11 @@
 
 ---
 
-## Why LinkTrail?
+## Why TrueTraffic?
 
 Standard link shorteners stop counting at the click. Heavy analytics suites are complex to wire up and still buzz your phone when AI crawlers like `Meta-ExternalAgent`, `GPTBot`, or `ClaudeBot` sweep your site from datacenter campuses.
 
-**LinkTrail separates real human buyers, founders, and readers from automated crawlers:**
+**TrueTraffic separates real human buyers, founders, and readers from automated crawlers:**
 
 - **Human-Signal Verification (`human_verified`)**: Fires notifications only after real engagement (`scroll`, `pointermove`, `touchstart`, `keydown`, or ≥3s visible tab dwell), with atomic per-session deduplication.
 - **Multi-Layer Bot & AI Crawler Classifier**: Detects `Meta-ExternalAgent`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Bytespider`, generic `/bot|crawl|spider/`, headless browsers, empty User-Agents, and datacenter ASNs (`x-vercel-ip-as-number`).
@@ -42,7 +42,7 @@ Smart Redirect Engine
   • Issues ephemeral session_id & logs human link_click
         │
         ▼  HTTP 307 → destination_url?__pl=<session_id>
-Target Site (<script src="https://linktrail.damisile.name.ng/s.js" defer></script>)
+Target Site (<script src="https://truetraffic.damisile.name.ng/s.js" defer></script>)
   • Stores session_id & first-touch attribution in sessionStorage
   • Cleans ?__pl from the address bar via history.replaceState
   • Emits human_verified once on scroll/pointer/touch/key OR ≥3s visible dwell
@@ -75,7 +75,7 @@ Neon Serverless PostgreSQL + Per-Workspace Alerts (Telegram / Discord)
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/Ayoola-tech2024/linktrail.git
+git clone https://github.com/__GH_TRUETRAFFIC_REPO__.git
 cd linktrail
 npm install
 ```
@@ -131,13 +131,13 @@ npm run build
 
 ## Remote MCP Server (`/api/mcp`)
 
-Generate a personal API key inside `/dashboard` → **Setup & API**, then add LinkTrail to Cursor, Claude Desktop, or Windsurf:
+Generate a personal API key inside `/dashboard` → **Setup & API**, then add TrueTraffic to Cursor, Claude Desktop, or Windsurf:
 
 ```json
 {
   "mcpServers": {
-    "linktrail": {
-      "url": "https://linktrail.damisile.name.ng/api/mcp",
+    "truetraffic": {
+      "url": "https://truetraffic.damisile.name.ng/api/mcp",
       "headers": {
         "Authorization": "Bearer <YOUR_API_KEY>"
       }
@@ -153,7 +153,7 @@ Generate a personal API key inside `/dashboard` → **Setup & API**, then add Li
 ### Static HTML / Shopify / WordPress / Carrd
 
 ```html
-<script src="https://linktrail.damisile.name.ng/s.js?k=<YOUR_WORKSPACE_KEY>" defer></script>
+<script src="https://truetraffic.damisile.name.ng/s.js?k=<YOUR_WORKSPACE_KEY>" defer></script>
 ```
 
 ### Declarative Action Tracking (Zero JS)
@@ -167,11 +167,11 @@ Generate a personal API key inside `/dashboard` → **Setup & API**, then add Li
 
 ```ts
 // next.config.ts
-import { withLinkTrailRewrites } from "@linktrail/sdk/next";
+import { withTrueTrafficRewrites } from "@truetraffic/sdk/next";
 
 export default {
   async rewrites() {
-    return [...withLinkTrailRewrites("https://linktrail.damisile.name.ng")];
+    return [...withTrueTrafficRewrites("https://truetraffic.damisile.name.ng")];
   },
 };
 ```
@@ -186,7 +186,7 @@ export default {
 ### React / Vite / Vue / Svelte
 
 ```ts
-import { track } from "@linktrail/sdk";
+import { track } from "@truetraffic/sdk";
 track("checkout_start", { plan: "pro" });
 ```
 
@@ -208,7 +208,7 @@ linktrail/
 │   ├── dashboard/        # Modular tabs (Overview, Smart Links, Visitors, AI Crawlers, Setup, Alerts)
 │   ├── SessionPreview.tsx# Interactive timeline + AI Crawler (Muted) preview
 │   ├── McpPanel.tsx      # Personal API key management & MCP setup snippet
-│   └── Logo.tsx          # LinkTrail SVG mark & wordmark
+│   └── Logo.tsx          # TrueTraffic SVG mark & wordmark
 ├── db/
 │   └── schema.sql        # Idempotent PostgreSQL schema
 ├── lib/
@@ -225,7 +225,7 @@ linktrail/
 ├── scripts/
 │   └── migrate-db.mjs    # Idempotent Neon migration runner
 ├── tests/                # Automated unit test suite (npm test)
-├── packages/sdk/         # @linktrail/sdk helper package
+├── packages/sdk/         # @truetraffic/sdk helper package
 ├── .env.example          # Environment variable contract
 └── package.json
 ```

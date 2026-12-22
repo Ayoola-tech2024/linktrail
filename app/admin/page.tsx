@@ -322,7 +322,7 @@ async function AdminContent({
 function AdminLoadingFallback() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#FAFAF9] text-sm text-slate-500 dark:bg-[#090D16] dark:text-slate-400">
-      Loading LinkTrail Admin...
+      Loading TrueTraffic Admin...
     </div>
   );
 }

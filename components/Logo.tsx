@@ -4,7 +4,7 @@ interface LogoProps {
   className?: string;
 }
 
-export function LinkTrailLogo({
+export function TrueTrafficLogo({
   size = 32,
   showWordmark = true,
   className = "",
@@ -41,7 +41,7 @@ export function LinkTrailLogo({
       </svg>
       {showWordmark && (
         <span className="text-[1.0625rem] font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-          LinkTrail
+          TrueTraffic
         </span>
       )}
     </span>

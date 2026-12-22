@@ -541,7 +541,7 @@ export function SettingsTab({
 
           <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
             {plan === "pro"
-              ? "You are on LinkTrail Pro ($5/mo or ₦5,000/mo) with expanded retention, custom alerts, and full AEO crawler history."
+              ? "You are on TrueTraffic Pro ($5/mo or ₦5,000/mo) with expanded retention, custom alerts, and full AEO crawler history."
               : "Free tier includes Smart Links, human-signal bot filtering, and AI crawler detection. Upgrade to Pro for unlimited alerts, extended retention, and custom domains."}
           </p>
 
@@ -594,7 +594,7 @@ export function SettingsTab({
           {plan === "free" && (
             <div className="mt-5 rounded-lg border border-teal-600/25 bg-teal-50/70 p-3.5 dark:border-teal-500/30 dark:bg-teal-950/35">
               <p className="text-xs font-semibold text-teal-900 dark:text-teal-200">
-                LinkTrail Pro: $5/mo or ₦5,000/mo
+                TrueTraffic Pro: $5/mo or ₦5,000/mo
               </p>
               <ul className="mt-2 space-y-1 text-[11px] text-teal-800/90 dark:text-teal-200/80">
                 <li>• Unlimited Smart Links &amp; custom domains</li>

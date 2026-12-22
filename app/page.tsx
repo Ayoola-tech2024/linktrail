@@ -4,8 +4,8 @@ import { CopyAgentPromptButton } from "@/components/CopyAgentPromptButton";
 import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome";
 import { SessionPreview } from "@/components/SessionPreview";
 
-const GITHUB_URL = "https://github.com/Ayoola-tech2024/linktrail";
-const APP_DOMAIN = "linktrail.damisile.name.ng";
+const GITHUB_URL = "https://github.com/__GH_TRUETRAFFIC_REPO__";
+const APP_DOMAIN = "truetraffic.damisile.name.ng";
 const APP_URL = `https://${APP_DOMAIN}`;
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ const PIPELINE_STEPS = [
     title: "Smart Redirect & Attribution",
     endpoint: "GET /r/[slug]",
     description:
-      "Share clean branded links across X, LinkedIn, GitHub, WhatsApp, and email. LinkTrail captures referrer, UTM params, city/country, and separates preview bots & AI crawlers before returning an instant HTTP 307 redirect.",
+      "Share clean branded links across X, LinkedIn, GitHub, WhatsApp, and email. TrueTraffic captures referrer, UTM params, city/country, and separates preview bots & AI crawlers before returning an instant HTTP 307 redirect.",
   },
   {
     step: "02",
@@ -175,23 +175,23 @@ const COMPARISON_ROWS = [
 
 const FAQS = [
   {
-    q: "What is LinkTrail?",
-    a: "LinkTrail is a smart link router, privacy-safe behavioral tracker, and AI crawler (AEO/GEO) intelligence platform. It shows you real human visitors with referrer/UTM attribution and plain-English timelines, while silently logging AI crawlers without buzzing your phone.",
+    q: "What is TrueTraffic?",
+    a: "TrueTraffic is a smart link router, privacy-safe behavioral tracker, and AI crawler (AEO/GEO) intelligence platform. It shows you real human visitors with referrer/UTM attribution and plain-English timelines, while silently logging AI crawlers without buzzing your phone.",
   },
   {
     q: "Why don't AI crawlers like Meta-ExternalAgent or GPTBot trigger my alerts?",
-    a: "LinkTrail combines multi-layer User-Agent matching (Meta-ExternalAgent, GPTBot, ClaudeBot, PerplexityBot, Bytespider, generic bots/headless tools), datacenter ASN checks, and human-signal verification. Alerts only fire when a real visitor scrolls, moves their pointer, taps, presses a key, or dwells visibly for 3+ seconds.",
+    a: "TrueTraffic combines multi-layer User-Agent matching (Meta-ExternalAgent, GPTBot, ClaudeBot, PerplexityBot, Bytespider, generic bots/headless tools), datacenter ASN checks, and human-signal verification. Alerts only fire when a real visitor scrolls, moves their pointer, taps, presses a key, or dwells visibly for 3+ seconds.",
   },
   {
     q: "What happens to AI crawler visits instead of getting deleted?",
     a: "They are logged silently into a dedicated crawler_events table and surfaced in the AI Crawlers / AEO tab. You can track which blog posts, docs, or product pages are being swept for AI search and training indexes without polluting your human visitor feed.",
   },
   {
-    q: "Does LinkTrail capture referrer and UTM parameters?",
+    q: "Does TrueTraffic capture referrer and UTM parameters?",
     a: "Yes. Every session captures document.referrer, referrer hostname, utm_source, utm_medium, utm_campaign, utm_term, utm_content, ?ref=, and AI referral sources. First-touch attribution is persisted across page transitions and displayed directly inside your Telegram/Discord alerts and dashboard.",
   },
   {
-    q: "Can I use LinkTrail on Shopify, WordPress, or Carrd without coding?",
+    q: "Can I use TrueTraffic on Shopify, WordPress, or Carrd without coding?",
     a: "Yes. Create smart links in the dashboard using one-click presets, then paste one <script> tag into your site header. No npm, build step, or developer setup required.",
   },
   {
@@ -206,7 +206,7 @@ const JSON_LD = {
     {
       "@type": "Organization",
       "@id": `${APP_URL}/#organization`,
-      name: "LinkTrail",
+      name: "TrueTraffic",
       url: APP_URL,
       logo: `${APP_URL}/logo.png`,
       sameAs: [GITHUB_URL],
@@ -215,7 +215,7 @@ const JSON_LD = {
       "@type": "WebSite",
       "@id": `${APP_URL}/#website`,
       url: APP_URL,
-      name: "LinkTrail",
+      name: "TrueTraffic",
       publisher: { "@id": `${APP_URL}/#organization` },
       description:
         "Real human visitors. Zero bot noise. Full AI crawler visibility. Smart link routing, referrer/UTM attribution, and silent AEO intelligence.",
@@ -223,7 +223,7 @@ const JSON_LD = {
     {
       "@type": "SoftwareApplication",
       "@id": `${APP_URL}/#software`,
-      name: "LinkTrail",
+      name: "TrueTraffic",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       url: APP_URL,
@@ -393,7 +393,7 @@ export default function Home() {
               </h2>
               <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
                 Stop waking up to datacenter crawler floods masquerading as
-                buyers. LinkTrail verifies human engagement first and routes AI
+                buyers. TrueTraffic verifies human engagement first and routes AI
                 indexers quietly to your AEO log.
               </p>
             </div>
@@ -655,7 +655,7 @@ export default function Home() {
                     <tr className="border-b border-slate-900/8 bg-slate-50/70 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                       <th className="px-5 py-3.5">Surface / Channel</th>
                       <th className="px-5 py-3.5">Platform Constraint</th>
-                      <th className="px-5 py-3.5">LinkTrail Strategy</th>
+                      <th className="px-5 py-3.5">TrueTraffic Strategy</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-900/8 dark:divide-slate-800">
@@ -768,7 +768,7 @@ export default function Home() {
                   <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-slate-200">
                     <code>{`{
   "mcpServers": {
-    "linktrail": {
+    "truetraffic": {
       "url": "https://${APP_DOMAIN}/api/mcp",
       "headers": { "Authorization": "Bearer <YOUR_API_KEY>" }
     }
@@ -792,7 +792,7 @@ export default function Home() {
                 Comparison
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
-                Why people switch to LinkTrail.
+                Why people switch to TrueTraffic.
               </h2>
             </div>
 
@@ -805,7 +805,7 @@ export default function Home() {
                       <th className="px-5 py-3.5">Basic Shorteners</th>
                       <th className="px-5 py-3.5">Heavy Analytics</th>
                       <th className="px-5 py-3.5 text-teal-700 dark:text-teal-400">
-                        LinkTrail
+                        TrueTraffic
                       </th>
                     </tr>
                   </thead>

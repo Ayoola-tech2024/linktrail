@@ -81,7 +81,7 @@ export async function GET(request: NextRequest) {
         status: 200,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Content-Disposition": 'attachment; filename="linktrail-events.json"',
+          "Content-Disposition": 'attachment; filename="truetraffic-events.json"',
           "X-Content-Type-Options": "nosniff",
         },
       });
@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="linktrail-events.csv"',
+        "Content-Disposition": 'attachment; filename="truetraffic-events.csv"',
         "X-Content-Type-Options": "nosniff",
       },
     });
@@ -157,7 +157,7 @@ export async function GET(request: NextRequest) {
           status: 200,
           headers: {
             "Content-Type": "application/json; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="linktrail-events.json"',
+            "Content-Disposition": 'attachment; filename="truetraffic-events.json"',
             "X-Content-Type-Options": "nosniff",
           },
         }
@@ -174,7 +174,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="linktrail-events.csv"',
+        "Content-Disposition": 'attachment; filename="truetraffic-events.csv"',
         "X-Content-Type-Options": "nosniff",
       },
     });

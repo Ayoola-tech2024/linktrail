@@ -27,7 +27,7 @@ const SCENARIOS: ChannelScenario[] = [
   {
     id: "linkedin",
     channel: "LinkedIn Bio",
-    shortLink: "linktrail.damisile.name.ng/r/li",
+    shortLink: "truetraffic.damisile.name.ng/r/li",
     location: "London, UK",
     device: "Desktop · Chrome",
     referrer: "linkedin.com",
@@ -62,7 +62,7 @@ const SCENARIOS: ChannelScenario[] = [
   {
     id: "github",
     channel: "GitHub README",
-    shortLink: "linktrail.damisile.name.ng/r/gh",
+    shortLink: "truetraffic.damisile.name.ng/r/gh",
     location: "San Francisco, US",
     device: "Desktop · Firefox",
     referrer: "github.com",
@@ -97,7 +97,7 @@ const SCENARIOS: ChannelScenario[] = [
   {
     id: "email",
     channel: "Email Signature",
-    shortLink: "linktrail.damisile.name.ng/r/cv",
+    shortLink: "truetraffic.damisile.name.ng/r/cv",
     location: "Lagos, NG",
     device: "Mobile · Safari",
     referrer: "Direct / Email",
@@ -132,7 +132,7 @@ const SCENARIOS: ChannelScenario[] = [
   {
     id: "store",
     channel: "Store / Affiliate",
-    shortLink: "linktrail.damisile.name.ng/r/ig-drop",
+    shortLink: "truetraffic.damisile.name.ng/r/ig-drop",
     location: "Lagos, NG",
     device: "Mobile · Safari",
     referrer: "instagram.com",

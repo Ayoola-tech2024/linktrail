@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { LinkTrailLogo } from "@/components/Logo";
+import { TrueTrafficLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const GITHUB_URL = "https://github.com/Ayoola-tech2024/linktrail";
-const APP_DOMAIN = "linktrail.damisile.name.ng";
+const GITHUB_URL = "https://github.com/__GH_TRUETRAFFIC_REPO__";
+const APP_DOMAIN = "truetraffic.damisile.name.ng";
 
 const HEADER_LINKS = [
   { href: "/#features", label: "Features", id: "nav-features" },
@@ -22,8 +22,8 @@ const FOOTER_PRODUCT_LINKS = [
 ];
 
 const FOOTER_COMPARE_LINKS = [
-  { href: "/vs/posthog", label: "LinkTrail vs PostHog" },
-  { href: "/vs/bitly", label: "LinkTrail vs Bitly" },
+  { href: "/vs/posthog", label: "TrueTraffic vs PostHog" },
+  { href: "/vs/bitly", label: "TrueTraffic vs Bitly" },
 ];
 
 const FOOTER_LEGAL_LINKS = [
@@ -42,8 +42,8 @@ export function MarketingHeader({ activePath }: { activePath?: string }) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-[#090D16]/90">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" id="nav-logo" aria-label="LinkTrail home">
-          <LinkTrailLogo size={30} />
+        <Link href="/" id="nav-logo" aria-label="TrueTraffic home">
+          <TrueTrafficLogo size={30} />
         </Link>
 
         <nav
@@ -125,7 +125,7 @@ export function MarketingHeader({ activePath }: { activePath?: string }) {
                 href="/vs/bitly"
                 className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
               >
-                LinkTrail vs Bitly
+                TrueTraffic vs Bitly
               </Link>
               <div className="my-1 border-t border-slate-900/8 dark:border-slate-800" />
               <Link
@@ -156,8 +156,8 @@ export function MarketingFooter() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link href="/" aria-label="LinkTrail home">
-              <LinkTrailLogo size={26} />
+            <Link href="/" aria-label="TrueTraffic home">
+              <TrueTrafficLogo size={26} />
             </Link>
             <p className="mt-3 max-w-sm text-xs leading-6 text-slate-500 dark:text-slate-400">
               {APP_DOMAIN} · Smart links, verified human attribution, and

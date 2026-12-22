@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://linktrail.damisile.name.ng"),
+  metadataBase: new URL("https://truetraffic.damisile.name.ng"),
   title: {
-    default: "LinkTrail: Smart Links & Plain-English Visitor Timelines",
-    template: "%s | LinkTrail",
+    default: "TrueTraffic: Smart Links & Plain-English Visitor Timelines",
+    template: "%s | TrueTraffic",
   },
   description:
-    "Know what happens after someone clicks your link. LinkTrail combines branded smart links with a ~3.4 KB gzipped privacy-safe script to track scroll depth, dwell time, and key actions in one plain-English timeline.",
+    "Know what happens after someone clicks your link. TrueTraffic combines branded smart links with a ~3.4 KB gzipped privacy-safe script to track scroll depth, dwell time, and key actions in one plain-English timeline.",
   keywords: [
     "smart link tracker",
     "link analytics",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Damisile Ayoola" }],
   creator: "Damisile Ayoola",
-  publisher: "LinkTrail",
+  publisher: "TrueTraffic",
   category: "Analytics & Link Management",
   robots: {
     index: true,
@@ -47,11 +47,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "LinkTrail: Know what happens after someone clicks your link",
+    title: "TrueTraffic: Know what happens after someone clicks your link",
     description:
       "Branded smart links + a ~3.4 KB gzipped privacy-safe embed script. Track scroll depth, dwell time, and key actions in one plain-English timeline.",
-    url: "https://linktrail.damisile.name.ng",
-    siteName: "LinkTrail",
+    url: "https://truetraffic.damisile.name.ng",
+    siteName: "TrueTraffic",
     type: "website",
     locale: "en_US",
     images: [
@@ -59,15 +59,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "LinkTrail: Smart Links, Human Attribution, and AI Crawler Tracking",
+        alt: "TrueTraffic: Smart Links, Human Attribution, and AI Crawler Tracking",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LinkTrail: Smart Links & Plain-English Visitor Timelines",
+    title: "TrueTraffic: Smart Links & Plain-English Visitor Timelines",
     description:
-      "Most link shorteners stop at the click. LinkTrail shows you how far visitors scroll, how long they stay, and pings you when they take action.",
+      "Most link shorteners stop at the click. TrueTraffic shows you how far visitors scroll, how long they stay, and pings you when they take action.",
     images: ["/og-image.png"],
   },
   verification: {

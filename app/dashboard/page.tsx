@@ -469,7 +469,7 @@ export default function DashboardPage({
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-[#FAFAF9] text-sm text-slate-500 dark:bg-[#090D16] dark:text-slate-400">
-          Loading your LinkTrail workspace...
+          Loading your TrueTraffic workspace...
         </div>
       }
     >

@@ -15,7 +15,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     target: "tour-tabs",
     tab: "overview",
-    title: "Your LinkTrail workspace tabs",
+    title: "Your TrueTraffic workspace tabs",
     body: "Switch cleanly between Overview, Smart Links, Verified Visitors, AI Crawlers / AEO, Setup & API, and Alerts & Settings.",
   },
   {

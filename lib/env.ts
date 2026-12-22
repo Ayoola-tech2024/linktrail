@@ -82,7 +82,7 @@ export function getAllowedOrigins(): string[] {
 }
 
 /**
- * Resolves the canonical public origin for LinkTrail (used in alert buttons,
+ * Resolves the canonical public origin for TrueTraffic (used in alert buttons,
  * embed snippets, and MCP responses).
  */
 export function getAppOrigin(req?: Request): string {
@@ -117,6 +117,6 @@ export function getAppOrigin(req?: Request): string {
     return vercelUrl.startsWith("http") ? vercelUrl : `https://${vercelUrl}`;
   }
 
-  return "https://linktrail.damisile.name.ng";
+  return "https://truetraffic.damisile.name.ng";
 }
 

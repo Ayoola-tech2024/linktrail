@@ -1,7 +1,7 @@
-# Project: LinkTrail Commercial SaaS Upgrade
+# Project: TrueTraffic Commercial SaaS Upgrade
 
 ## Overview
-Upgrade LinkTrail from a lightweight link-tracker hobby app into a commercial-grade **Human Visitor Attribution + AI Crawler (AEO/GEO) Intelligence SaaS** that:
+Upgrade TrueTraffic from a lightweight link-tracker hobby app into a commercial-grade **Human Visitor Attribution + AI Crawler (AEO/GEO) Intelligence SaaS** that:
 1. Eliminates bot/AI-crawler alert noise (Meta-ExternalAgent, GPTBot, ClaudeBot, PerplexityBot, Bytespider, datacenter ASNs, empty UAs).
 2. Captures full first-touch & per-hit attribution (`document.referrer`, `referrer_host`, `utm_*`, `?ref=`, AI referral sources).
 3. Fires Telegram/Discord alerts ONLY on verified human signals (scroll/pointer/touch/key or ≥3s visible tab dwell) or genuine conversions/human link clicks, with atomic per-session deduplication and per-workspace alert routing.
@@ -78,6 +78,6 @@ Upgrade LinkTrail from a lightweight link-tracker hobby app into a commercial-gr
 - `export function getAllowedOrigins(): string[]`
 
 ### `public/t.js` ↔ Portfolio & External Sites
-- Preserves `<script src="https://linktrail.damisile.name.ng/s.js?k=<owner_uuid>" defer></script>`
+- Preserves `<script src="https://truetraffic.damisile.name.ng/s.js?k=<owner_uuid>" defer></script>`
 - Preserves `/ingest` endpoint and `[data-pl-event]` declarative tracking
 - Emits `human_verified` event once per session on real user interaction (`pointermove`, `touchstart`, `keydown`, `scroll > 0`) OR `>= 3000ms` of visible tab dwell (`document.visibilityState === "visible"`).

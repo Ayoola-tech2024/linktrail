@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome";
 
-const APP_URL = "https://linktrail.damisile.name.ng";
+const APP_URL = "https://truetraffic.damisile.name.ng";
 const PAGE_URL = `${APP_URL}/ai-crawler-tracking`;
 
 export const metadata: Metadata = {
   title: "AI Crawler Tracking & Bot-Free Human Analytics",
   description:
-    "Separate real human readers from AI crawlers and headless bots. LinkTrail uses a 0-100 Human Score, silently logs GPTBot, ClaudeBot, PerplexityBot, and Meta-ExternalAgent, and sends zero false Telegram alerts.",
+    "Separate real human readers from AI crawlers and headless bots. TrueTraffic uses a 0-100 Human Score, silently logs GPTBot, ClaudeBot, PerplexityBot, and Meta-ExternalAgent, and sends zero false Telegram alerts.",
   alternates: {
     canonical: PAGE_URL,
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description:
       "See which AI crawlers sweep your pages without inflating visitor counts or buzzing your phone. Real proof: 132 bot hits caught silently with 0 false alerts.",
     url: PAGE_URL,
-    siteName: "LinkTrail",
+    siteName: "TrueTraffic",
     type: "website",
     locale: "en_US",
     images: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "LinkTrail AI Crawler Tracking and Silent AEO Logging",
+        alt: "TrueTraffic AI Crawler Tracking and Silent AEO Logging",
       },
     ],
   },
@@ -139,19 +139,19 @@ const ROBOTS_EXCERPT = `{
 const FAQS = [
   {
     q: "Why did my analytics spike with zero sales or replies?",
-    a: "Most sudden spikes come from link preview fetchers, headless browsers, or AI indexers sweeping every page on your site. Standard trackers count those hits as visitors. LinkTrail routes them into crawler_events instead so your human stats and Telegram alerts stay quiet and trustworthy.",
+    a: "Most sudden spikes come from link preview fetchers, headless browsers, or AI indexers sweeping every page on your site. Standard trackers count those hits as visitors. TrueTraffic routes them into crawler_events instead so your human stats and Telegram alerts stay quiet and trustworthy.",
   },
   {
-    q: "How does LinkTrail tell a real human apart from a bot?",
+    q: "How does TrueTraffic tell a real human apart from a bot?",
     a: "Every session starts with a 0-100 Human Score combining request headers, automation signals (like HeadlessChrome or WebDriver), and on-page behavior from the ~3.4 KB gzipped /s.js script. A visitor emits human_verified only after 3 seconds of visible tab dwell or real interaction such as scrolling, pointer movement, touch, or key presses.",
   },
   {
     q: "Should I block AI crawlers or let them read my site?",
-    a: "For most creators, stores, and SaaS teams, blocking AI search crawlers hurts discovery inside ChatGPT, Perplexity, and Claude. LinkTrail takes the opposite approach: welcome them via robots.ts, point them to /llms.txt and /llms-full.txt, and log their hits silently so they never pollute human metrics.",
+    a: "For most creators, stores, and SaaS teams, blocking AI search crawlers hurts discovery inside ChatGPT, Perplexity, and Claude. TrueTraffic takes the opposite approach: welcome them via robots.ts, point them to /llms.txt and /llms-full.txt, and log their hits silently so they never pollute human metrics.",
   },
   {
     q: "Can I check my AI crawler logs inside Claude or Cursor?",
-    a: "Yes. On LinkTrail Pro ($5 / ₦5,000 mo), you can connect the remote MCP server at /api/mcp and call the get_ai_crawler_stats tool directly from Claude Desktop, Claude Code, Cursor, or Windsurf.",
+    a: "Yes. On TrueTraffic Pro ($5 / ₦5,000 mo), you can connect the remote MCP server at /api/mcp and call the get_ai_crawler_stats tool directly from Claude Desktop, Claude Code, Cursor, or Windsurf.",
   },
   {
     q: "How heavy is the tracking script on my website?",
@@ -219,7 +219,7 @@ export default function AiCrawlerTrackingPage() {
               <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-400">
                 Ever seen a sudden traffic jump on your store or blog with zero
                 real replies? Most analytics tools mix human buyers with Meta,
-                OpenAI, and headless bots. LinkTrail verifies real readers with
+                OpenAI, and headless bots. TrueTraffic verifies real readers with
                 a 0-100 Human Score and quietly records every AI crawler sweep
                 in a separate log with zero false Telegram alerts.
               </p>
@@ -262,7 +262,7 @@ export default function AiCrawlerTrackingPage() {
                 132 bot hits caught silently. 0 false phone alerts.
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                Real numbers pulled straight from LinkTrail&apos;s own live MCP
+                Real numbers pulled straight from TrueTraffic&apos;s own live MCP
                 endpoint over a 7-day window. Every real reader stayed separate
                 from automated crawlers.
               </p>
@@ -439,7 +439,7 @@ export default function AiCrawlerTrackingPage() {
                   0-100 Human Score
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                  LinkTrail inspects user agents, automation signatures
+                  TrueTraffic inspects user agents, automation signatures
                   (HeadlessChrome, WebDriver, AI indexers), and session timing
                   to score every visit from 0 to 100 before triggering alerts.
                 </p>
@@ -488,11 +488,11 @@ export default function AiCrawlerTrackingPage() {
                 Bot Directory
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-                AI crawlers &amp; search bots LinkTrail tracks
+                AI crawlers &amp; search bots TrueTraffic tracks
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
                 Whether you want to know if ChatGPT is citing your docs or why
-                Meta hit every page at 3 AM, LinkTrail identifies the crawler
+                Meta hit every page at 3 AM, TrueTraffic identifies the crawler
                 clearly.
               </p>
             </div>
@@ -535,7 +535,7 @@ export default function AiCrawlerTrackingPage() {
                 <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
                   Good discoverability means welcoming AI search crawlers on
                   your public pages while keeping private dashboards closed. On
-                  LinkTrail itself,{" "}
+                  TrueTraffic itself,{" "}
                   <code className="font-mono text-xs">app/robots.ts</code>{" "}
                   explicitly invites search and AI answer bots to read our pages
                   alongside{" "}
@@ -666,7 +666,7 @@ export default function AiCrawlerTrackingPage() {
                 <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
                   Start on the free Starter tier today with one{" "}
                   <code className="font-mono text-xs">~3.4 KB gzipped</code>{" "}
-                  script tag, or explore how LinkTrail connects to AI tools via
+                  script tag, or explore how TrueTraffic connects to AI tools via
                   MCP.
                 </p>
               </div>

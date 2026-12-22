@@ -294,7 +294,7 @@ function formatTelegramHtml(payload: AlertPayload): string {
   const signalSummary = formatSignalSummary(payload);
 
   const lines = [
-    `<b>LinkTrail · ${escapeHtml(badge)}</b>`,
+    `<b>TrueTraffic · ${escapeHtml(badge)}</b>`,
     `<b>Source:</b> ${escapeHtml(source)}`,
     `<b>Target:</b> ${escapeHtml(target)}`,
     `<b>Visitor:</b> ${escapeHtml(location)} · ${escapeHtml(device)}`,
@@ -343,7 +343,7 @@ function buildDiscordEmbed(payload: AlertPayload) {
 
   const dashboardUrl = `${getAppOrigin()}/dashboard`;
   return {
-    title: `LinkTrail · ${badge}`,
+    title: `TrueTraffic · ${badge}`,
     url: dashboardUrl,
     color: HIGH_VALUE_EVENTS.has(payload.eventName)
       ? 0x10b981

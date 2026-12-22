@@ -1,6 +1,6 @@
-export const DEFAULT_LINKTRAIL_ORIGIN = "https://linktrail.damisile.name.ng";
+export const DEFAULT_TRUETRAFFIC_ORIGIN = "https://truetraffic.damisile.name.ng";
 /**
- * Tracks a custom behavioral event via the embedded LinkTrail script.
+ * Tracks a custom behavioral event via the embedded TrueTraffic script.
  * Safe to call during SSR (no-ops when `window` is undefined).
  */
 export function track(eventName, properties) {
@@ -10,7 +10,7 @@ export function track(eventName, properties) {
     window.linktrail?.track(eventName, properties);
 }
 /**
- * Returns the current stitched LinkTrail session ID, or null if unavailable.
+ * Returns the current stitched TrueTraffic session ID, or null if unavailable.
  */
 export function getSessionId() {
     if (typeof window === "undefined") {
@@ -20,12 +20,12 @@ export function getSessionId() {
 }
 /**
  * Returns the script URL to embed in your HTML/layout.
- * Pass `firstParty: true` when using `withLinkTrailRewrites()` in Next.js.
+ * Pass `firstParty: true` when using `withTrueTrafficRewrites()` in Next.js.
  */
 export function getScriptSrc(options) {
     if (options?.firstParty) {
         return "/s.js";
     }
-    const base = (options?.origin ?? DEFAULT_LINKTRAIL_ORIGIN).replace(/\/+$/, "");
+    const base = (options?.origin ?? DEFAULT_TRUETRAFFIC_ORIGIN).replace(/\/+$/, "");
     return `${base}/s.js`;
 }

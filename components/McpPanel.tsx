@@ -40,7 +40,7 @@ export function McpPanel({ appOrigin, defaultExpanded = false }: McpPanelProps) 
   const [revokingId, setRevokingId] = useState<string | null>(null);
 
   const mcpUrl = `${appOrigin}/api/mcp`;
-  const keyPlaceholder = newRawKey || "<YOUR_LINKTRAIL_API_KEY>";
+  const keyPlaceholder = newRawKey || "<YOUR_TRUETRAFFIC_API_KEY>";
 
   const snippets: Record<ToolTab, { hint: string; code: string }> = {
     cursor: {

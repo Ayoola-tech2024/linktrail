@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { LinkTrailLogo } from "@/components/Logo";
+import { TrueTrafficLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function AdminLogin() {
@@ -42,8 +42,8 @@ export function AdminLogin() {
     <div className="flex min-h-screen flex-col bg-[#FAFAF9] dark:bg-[#090D16]">
       <header className="border-b border-slate-900/8 bg-[#FAFAF9]/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#090D16]/90">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="Back to LinkTrail home">
-            <LinkTrailLogo size={28} />
+          <Link href="/" aria-label="Back to TrueTraffic home">
+            <TrueTrafficLogo size={28} />
           </Link>
           <div className="flex items-center gap-3">
             <Link
@@ -63,7 +63,7 @@ export function AdminLogin() {
             Admin Access
           </p>
           <h1 className="mt-2 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-            Sign in to LinkTrail
+            Sign in to TrueTraffic
           </h1>
           <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
             Enter your admin password to view platform-wide links and timelines.

@@ -3,23 +3,23 @@ import Link from "next/link";
 import { CopyAgentPromptButton } from "@/components/CopyAgentPromptButton";
 import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome";
 
-const APP_URL = "https://linktrail.damisile.name.ng";
+const APP_URL = "https://truetraffic.damisile.name.ng";
 const PAGE_URL = `${APP_URL}/mcp`;
 const MCP_ENDPOINT = `${APP_URL}/api/mcp`;
 
 export const metadata: Metadata = {
   title: "Remote MCP Server for Link & Traffic Analytics",
   description:
-    "Connect Claude, Cursor, Windsurf, or Claude Code to LinkTrail via Streamable HTTP MCP. 8 live tools to create smart links, check human traffic, and inspect AI crawler sweeps.",
+    "Connect Claude, Cursor, Windsurf, or Claude Code to TrueTraffic via Streamable HTTP MCP. 8 live tools to create smart links, check human traffic, and inspect AI crawler sweeps.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: "LinkTrail MCP Server: Manage Links & Analytics From Your AI Client",
+    title: "TrueTraffic MCP Server: Manage Links & Analytics From Your AI Client",
     description:
       "Ask Claude or Cursor how your links performed this week, create branded /r/ links, and read silent AI crawler logs using 8 live JSON-RPC 2.0 tools.",
     url: PAGE_URL,
-    siteName: "LinkTrail",
+    siteName: "TrueTraffic",
     type: "website",
     locale: "en_US",
     images: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "LinkTrail Remote MCP Server with 8 Live Analytics Tools",
+        alt: "TrueTraffic Remote MCP Server with 8 Live Analytics Tools",
       },
     ],
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Remote MCP Server for Link & Traffic Analytics",
     description:
-      "Connect Claude Desktop, Claude Code, Cursor, or Windsurf to LinkTrail using 8 live MCP tools over Streamable HTTP.",
+      "Connect Claude Desktop, Claude Code, Cursor, or Windsurf to TrueTraffic using 8 live MCP tools over Streamable HTTP.",
     images: ["/og-image.png"],
   },
 };
@@ -60,9 +60,9 @@ const MCP_TOOLS: McpToolDoc[] = [
     name: "list_links",
     category: "Smart Links",
     summary:
-      "List all Smart Links in the authenticated LinkTrail workspace with human click counts.",
+      "List all Smart Links in the authenticated TrueTraffic workspace with human click counts.",
     examplePrompt:
-      "Show me all my LinkTrail short links and which one has the most real human clicks.",
+      "Show me all my TrueTraffic short links and which one has the most real human clicks.",
     params: [],
   },
   {
@@ -71,7 +71,7 @@ const MCP_TOOLS: McpToolDoc[] = [
     summary:
       "Create a new branded Smart Link (/r/<slug>) that tracks clicks, edge location, and stitches visitor sessions.",
     examplePrompt:
-      "Create a LinkTrail link at /r/shop-drop pointing to https://example.com/drop tagged instagram with click alerts turned on.",
+      "Create a TrueTraffic link at /r/shop-drop pointing to https://example.com/drop tagged instagram with click alerts turned on.",
     params: [
       {
         name: "slug",
@@ -152,7 +152,7 @@ const MCP_TOOLS: McpToolDoc[] = [
     name: "delete_link",
     category: "Smart Links",
     summary: "Delete a Smart Link by its slug or UUID.",
-    examplePrompt: "Delete the old LinkTrail slug promo-october.",
+    examplePrompt: "Delete the old TrueTraffic slug promo-october.",
     params: [
       {
         name: "slug",
@@ -288,8 +288,8 @@ const PLAIN_ENGLISH_PROMPTS = [
 
 const CURSOR_CONFIG = `{
   "mcpServers": {
-    "linktrail": {
-      "url": "https://linktrail.damisile.name.ng/api/mcp",
+    "truetraffic": {
+      "url": "https://truetraffic.damisile.name.ng/api/mcp",
       "headers": {
         "Authorization": "Bearer lt_live_YOUR_API_KEY"
       }
@@ -297,17 +297,17 @@ const CURSOR_CONFIG = `{
   }
 }`;
 
-const CLAUDE_CODE_CMD = `claude mcp add --transport http linktrail https://linktrail.damisile.name.ng/api/mcp \\
+const CLAUDE_CODE_CMD = `claude mcp add --transport http linktrail https://truetraffic.damisile.name.ng/api/mcp \\
   --header "Authorization: Bearer lt_live_YOUR_API_KEY"`;
 
 const CLAUDE_DESKTOP_CONFIG = `{
   "mcpServers": {
-    "linktrail": {
+    "truetraffic": {
       "command": "npx",
       "args": [
         "-y",
         "mcp-remote",
-        "https://linktrail.damisile.name.ng/api/mcp",
+        "https://truetraffic.damisile.name.ng/api/mcp",
         "--header",
         "Authorization: Bearer lt_live_YOUR_API_KEY"
       ]
@@ -315,19 +315,19 @@ const CLAUDE_DESKTOP_CONFIG = `{
   }
 }`;
 
-const SDK_NEXT_CONFIG = `import { withLinkTrailRewrites } from "@linktrail/sdk/next";
+const SDK_NEXT_CONFIG = `import { withTrueTrafficRewrites } from "@truetraffic/sdk/next";
 
 export default {
   async rewrites() {
-    return [...withLinkTrailRewrites("https://linktrail.damisile.name.ng")];
+    return [...withTrueTrafficRewrites("https://truetraffic.damisile.name.ng")];
   },
 };`;
 
-const SDK_TRACK_EXAMPLE = `import { track } from "@linktrail/sdk";
+const SDK_TRACK_EXAMPLE = `import { track } from "@truetraffic/sdk";
 
 track("checkout_start", { plan: "pro", currency: "USD" });`;
 
-const CURL_EXAMPLE = `curl -sS -X POST https://linktrail.damisile.name.ng/api/mcp \\
+const CURL_EXAMPLE = `curl -sS -X POST https://truetraffic.damisile.name.ng/api/mcp \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer lt_live_YOUR_API_KEY" \\
   -d '{
@@ -342,24 +342,24 @@ const CURL_EXAMPLE = `curl -sS -X POST https://linktrail.damisile.name.ng/api/mc
 
 const FAQS = [
   {
-    q: "Do I need to be a developer to use LinkTrail MCP?",
-    a: "No. Once you paste your LinkTrail API key into Claude Desktop, Cursor, or Windsurf once, you can ask plain-English questions like 'how did my links do this week?' or 'create a short link for my weekend sale' without touching a dashboard or writing code.",
+    q: "Do I need to be a developer to use TrueTraffic MCP?",
+    a: "No. Once you paste your TrueTraffic API key into Claude Desktop, Cursor, or Windsurf once, you can ask plain-English questions like 'how did my links do this week?' or 'create a short link for my weekend sale' without touching a dashboard or writing code.",
   },
   {
-    q: "What protocol and authentication does the LinkTrail MCP server use?",
-    a: "LinkTrail runs a remote Streamable HTTP MCP server (linktrail-mcp v1.1.0) at https://linktrail.damisile.name.ng/api/mcp using JSON-RPC 2.0 and protocol version 2024-11-05. Requests authenticate with a Bearer token (lt_live_...) and are rate-limited to 60 requests per minute per IP and per key.",
+    q: "What protocol and authentication does the TrueTraffic MCP server use?",
+    a: "TrueTraffic runs a remote Streamable HTTP MCP server (truetraffic-mcp v1.1.0) at https://truetraffic.damisile.name.ng/api/mcp using JSON-RPC 2.0 and protocol version 2024-11-05. Requests authenticate with a Bearer token (lt_live_...) and are rate-limited to 60 requests per minute per IP and per key.",
   },
   {
     q: "How many MCP tools are available?",
     a: "There are 8 live tools: list_links, create_link, update_link, delete_link, get_link_stats, get_stats, get_ai_crawler_stats, and get_recent_timelines.",
   },
   {
-    q: "Which LinkTrail plan includes MCP API keys?",
-    a: "The Free Starter plan ($0 / ₦0 mo) includes 5 smart links, 1,000 human events per month, and AI crawler logging. Personal MCP API keys (/api/mcp) are included on LinkTrail Pro ($5 / ₦5,000 mo), along with unlimited smart links and 50,000 human events per month.",
+    q: "Which TrueTraffic plan includes MCP API keys?",
+    a: "The Free Starter plan ($0 / ₦0 mo) includes 5 smart links, 1,000 human events per month, and AI crawler logging. Personal MCP API keys (/api/mcp) are included on TrueTraffic Pro ($5 / ₦5,000 mo), along with unlimited smart links and 50,000 human events per month.",
   },
   {
-    q: "How does @linktrail/sdk work alongside the MCP server?",
-    a: "The MCP server lets AI assistants read analytics and manage links, while @linktrail/sdk (v0.1.0) helps Next.js and TypeScript apps proxy the ~3.4 KB gzipped /s.js script first-party via withLinkTrailRewrites from @linktrail/sdk/next and send custom events with track().",
+    q: "How does @truetraffic/sdk work alongside the MCP server?",
+    a: "The MCP server lets AI assistants read analytics and manage links, while @truetraffic/sdk (v0.1.0) helps Next.js and TypeScript apps proxy the ~3.4 KB gzipped /s.js script first-party via withTrueTrafficRewrites from @truetraffic/sdk/next and send custom events with track().",
   },
 ];
 
@@ -422,7 +422,7 @@ export default function McpPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-teal-600/20 bg-teal-50/80 px-3 py-1 font-mono text-[11px] font-medium text-teal-800 dark:border-teal-400/25 dark:bg-teal-950/50 dark:text-teal-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0d9488] dark:bg-[#2dd4bf]" />
-                linktrail-mcp v1.1.0 · Protocol 2024-11-05 · 8 Live Tools
+                truetraffic-mcp v1.1.0 · Protocol 2024-11-05 · 8 Live Tools
               </div>
 
               <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50">
@@ -430,7 +430,7 @@ export default function McpPage() {
               </h1>
 
               <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-400">
-                LinkTrail ships with a live remote MCP server at{" "}
+                TrueTraffic ships with a live remote MCP server at{" "}
                 <code className="rounded bg-slate-900/6 px-1.5 py-0.5 font-mono text-sm text-slate-900 dark:bg-slate-800 dark:text-teal-300">
                   /api/mcp
                 </code>
@@ -479,7 +479,7 @@ export default function McpPage() {
                   Streamable HTTP JSON-RPC 2.0
                 </p>
                 <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-                  MCP 2024-11-05 · linktrail-mcp 1.1.0
+                  MCP 2024-11-05 · truetraffic-mcp 1.1.0
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
@@ -520,7 +520,7 @@ export default function McpPage() {
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
                 Whether you run a Shopify drop, share affiliate links on X, or
-                ship SaaS from Cursor, connecting LinkTrail turns your analytics
+                ship SaaS from Cursor, connecting TrueTraffic turns your analytics
                 into a quick conversation.
               </p>
             </div>
@@ -563,7 +563,7 @@ export default function McpPage() {
                   All 8 live MCP tools
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                  Every tool below runs against your live LinkTrail workspace
+                  Every tool below runs against your live TrueTraffic workspace
                   with strict parameter validation and your personal API key
                   scope.
                 </p>
@@ -671,7 +671,7 @@ export default function McpPage() {
                 <code className="rounded bg-slate-900/6 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">
                   lt_live_
                 </code>
-                ) in your LinkTrail dashboard Settings tab, then paste one of
+                ) in your TrueTraffic dashboard Settings tab, then paste one of
                 the configs below.
               </p>
             </div>
@@ -739,12 +739,12 @@ export default function McpPage() {
                   Companion Package
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-                  @linktrail/sdk v0.1.0
+                  @truetraffic/sdk v0.1.0
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
                   Pair the MCP server with{" "}
                   <code className="rounded bg-slate-900/6 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">
-                    @linktrail/sdk
+                    @truetraffic/sdk
                   </code>{" "}
                   to proxy the{" "}
                   <strong className="font-medium text-slate-900 dark:text-slate-100">
@@ -756,18 +756,18 @@ export default function McpPage() {
                 <ul className="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                   <li>
                     <code className="font-mono text-xs text-slate-900 dark:text-slate-200">
-                      @linktrail/sdk/next
+                      @truetraffic/sdk/next
                     </code>{" "}
                     exports{" "}
                     <code className="font-mono text-xs">
-                      withLinkTrailRewrites
+                      withTrueTrafficRewrites
                     </code>{" "}
                     to proxy <code className="font-mono text-xs">/s.js</code> and{" "}
                     <code className="font-mono text-xs">/ingest</code>.
                   </li>
                   <li>
                     <code className="font-mono text-xs text-slate-900 dark:text-slate-200">
-                      @linktrail/sdk
+                      @truetraffic/sdk
                     </code>{" "}
                     exports SSR-safe{" "}
                     <code className="font-mono text-xs">track()</code>,{" "}
@@ -823,7 +823,7 @@ export default function McpPage() {
                 </p>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                   5 smart links, 1,000 human events/mo, silent AI crawler log,
-                  and Telegram or Discord alerts. Great for testing LinkTrail on
+                  and Telegram or Discord alerts. Great for testing TrueTraffic on
                   your main bio or landing page.
                 </p>
               </div>
@@ -877,10 +877,10 @@ export default function McpPage() {
             <div className="rounded-2xl border border-slate-900/10 bg-white p-8 sm:p-10 dark:border-slate-800 dark:bg-slate-900/70">
               <div className="max-w-2xl">
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                  Ready to connect LinkTrail to your AI workflow?
+                  Ready to connect TrueTraffic to your AI workflow?
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                  Start free in under a minute, or compare how LinkTrail stacks
+                  Start free in under a minute, or compare how TrueTraffic stacks
                   up against heavier product analytics and basic link
                   shorteners.
                 </p>
