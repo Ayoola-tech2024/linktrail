@@ -189,12 +189,12 @@ export default function PrivacyPage() {
               If you have privacy questions, deletion requests, or security
               concerns, please reach out via our GitHub repository at{" "}
               <a
-                href="https://github.com/__GH_TRUETRAFFIC_REPO__"
+                href="https://github.com/Ayoola-tech2024/linktrail"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
               >
-                github.com/__GH_TRUETRAFFIC_REPO__
+                github.com/Ayoola-tech2024/linktrail
               </a>
               .
             </p>

@@ -21,6 +21,8 @@ export interface AdminLinkRow {
   destination_url: string;
   source_tag: string;
   notify_on_click: boolean;
+  expires_at?: string | null;
+  max_clicks?: number | null;
   created_at: string;
   click_count: number;
 }

@@ -42,24 +42,46 @@ export async function GET(
     | "destination_url"
     | "source_tag"
     | "notify_on_click"
+    | "expires_at"
+    | "max_clicks"
     | "user_id"
   > | null = null;
 
   try {
-    const rows = (await sql`
-      select id, slug, destination_url, source_tag, notify_on_click, user_id
-      from public.links
-      where slug = ${parsedSlug.data}
-      limit 1
-    `) as Pick<
+    let rows: Pick<
       LinkRecord,
       | "id"
       | "slug"
       | "destination_url"
       | "source_tag"
       | "notify_on_click"
+      | "expires_at"
+      | "max_clicks"
       | "user_id"
     >[];
+    try {
+      rows = (await sql`
+        select id, slug, destination_url, source_tag, notify_on_click, expires_at, max_clicks, user_id
+        from public.links
+        where slug = ${parsedSlug.data}
+        limit 1
+      `) as typeof rows;
+    } catch (colErr) {
+      const code =
+        typeof colErr === "object" && colErr !== null && "code" in colErr
+          ? String((colErr as { code?: unknown }).code)
+          : "";
+      if (code === "42703") {
+        rows = (await sql`
+          select id, slug, destination_url, source_tag, notify_on_click, user_id
+          from public.links
+          where slug = ${parsedSlug.data}
+          limit 1
+        `) as typeof rows;
+      } else {
+        throw colErr;
+      }
+    }
 
     link = rows[0] ?? null;
   } catch (err) {
@@ -72,6 +94,46 @@ export async function GET(
 
   if (!link) {
     return NextResponse.json({ error: "Link not found" }, { status: 404 });
+  }
+
+  // Enforce optional expiration date
+  if (link.expires_at && new Date(link.expires_at).getTime() <= Date.now()) {
+    return new NextResponse(
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Link Expired | TrueTraffic</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#090d16;color:#f8fafc;padding:24px;text-align:center}.card{max-width:420px;border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:32px;background:#0f172a}a{color:#2dd4bf;text-decoration:none;font-weight:600}</style></head><body><div class="card"><h1 style="margin:0 0 8px;font-size:22px">This link has expired</h1><p style="margin:0 0 20px;color:#94a3b8;font-size:14px;line-height:1.5">The owner set an expiration date on <code style="color:#f8fafc">/r/${link.slug}</code>.</p><a href="https://truetraffic.damisile.name.ng">Powered by TrueTraffic &rarr;</a></div></body></html>`,
+      {
+        status: 410,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+        },
+      }
+    );
+  }
+
+  // Enforce optional human click cap
+  if (typeof link.max_clicks === "number" && link.max_clicks > 0) {
+    try {
+      const capRows = await sql`
+        select count(*)::int as cnt
+        from public.events
+        where link_id = ${link.id} and event_name = 'link_click' and is_bot = false
+      `;
+      const usedClicks = Number((capRows[0] as { cnt?: number })?.cnt ?? 0);
+      if (usedClicks >= link.max_clicks) {
+        return new NextResponse(
+          `<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Link Limit Reached | TrueTraffic</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#090d16;color:#f8fafc;padding:24px;text-align:center}.card{max-width:420px;border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:32px;background:#0f172a}a{color:#2dd4bf;text-decoration:none;font-weight:600}</style></head><body><div class="card"><h1 style="margin:0 0 8px;font-size:22px">Click limit reached</h1><p style="margin:0 0 20px;color:#94a3b8;font-size:14px;line-height:1.5">This Smart Link (<code style="color:#f8fafc">/r/${link.slug}</code>) has reached its maximum number of visits.</p><a href="https://truetraffic.damisile.name.ng">Powered by TrueTraffic &rarr;</a></div></body></html>`,
+          {
+            status: 410,
+            headers: {
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "no-store",
+            },
+          }
+        );
+      }
+    } catch {
+      // Fail open on transient count errors so legitimate redirects never break
+    }
   }
 
   const sessionId = crypto.randomUUID();

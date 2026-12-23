@@ -54,6 +54,31 @@ export const SlugSchema = z
   )
   .transform((s) => s.toLowerCase());
 
+const OptionalExpirySchema = z
+  .union([z.string(), z.null(), z.undefined()])
+  .transform((val) => {
+    if (!val || typeof val !== "string" || val.trim() === "") return null;
+    const d = new Date(val);
+    return Number.isNaN(d.getTime()) ? "__INVALID__" : d.toISOString();
+  })
+  .refine((val) => val !== "__INVALID__", {
+    message: "Expiry must be a valid date/time",
+  });
+
+const OptionalMaxClicksSchema = z
+  .union([z.number(), z.string(), z.null(), z.undefined()])
+  .transform((val) => {
+    if (val === null || val === undefined || val === "") return null;
+    const num = typeof val === "string" ? Number(val) : val;
+    if (!Number.isInteger(num) || num < 1 || num > 10_000_000) {
+      return "__INVALID__" as unknown as number;
+    }
+    return num;
+  })
+  .refine((val) => val !== ("__INVALID__" as unknown as number), {
+    message: "Max clicks must be a whole number between 1 and 10,000,000",
+  });
+
 export const CreateLinkSchema = z.object({
   slug: SlugSchema,
   destination_url: HttpUrlSchema,
@@ -63,6 +88,8 @@ export const CreateLinkSchema = z.object({
     .min(1, "Source tag is required")
     .max(64, "Source tag must be 64 characters or fewer"),
   notify_on_click: z.boolean().optional().default(false),
+  expires_at: OptionalExpirySchema.optional(),
+  max_clicks: OptionalMaxClicksSchema.optional(),
 });
 
 export const UpdateLinkSchema = z
@@ -71,6 +98,8 @@ export const UpdateLinkSchema = z
     destination_url: HttpUrlSchema.optional(),
     source_tag: z.string().trim().min(1).max(64).optional(),
     notify_on_click: z.boolean().optional(),
+    expires_at: OptionalExpirySchema.optional(),
+    max_clicks: OptionalMaxClicksSchema.optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided for update",
@@ -123,6 +152,8 @@ export type LinkRecord = {
   destination_url: string;
   source_tag: string;
   notify_on_click: boolean;
+  expires_at?: string | null;
+  max_clicks?: number | null;
   created_at: string;
   user_id: string | null;
 };

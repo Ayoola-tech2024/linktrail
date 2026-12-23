@@ -75,7 +75,7 @@ Neon Serverless PostgreSQL + Per-Workspace Alerts (Telegram / Discord)
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/__GH_TRUETRAFFIC_REPO__.git
+git clone https://github.com/Ayoola-tech2024/linktrail.git
 cd linktrail
 npm install
 ```

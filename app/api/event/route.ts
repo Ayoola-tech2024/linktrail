@@ -1,9 +1,15 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { computeHumanScore, extractAttribution } from "@/lib/attribution";
+import { isValidUuid } from "@/lib/auth";
 import { classifyRequest, parseDevice } from "@/lib/bot";
 import { buildCorsHeaders, isOriginAllowed } from "@/lib/cors";
 import { getDb } from "@/lib/db";
-import { dispatchAlert, HIGH_VALUE_EVENTS } from "@/lib/notify";
+import {
+  dispatchAlert,
+  getWorkspaceNotificationSettings,
+  HIGH_VALUE_EVENTS,
+} from "@/lib/notify";
+import { getPlanDefinition } from "@/lib/plans";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { decodeEdgeHeader } from "@/lib/redirect";
 import { EventIngestSchema } from "@/lib/types";
@@ -233,6 +239,29 @@ export async function POST(request: NextRequest) {
 
       const linkId = initialRows[0]?.link_id ?? null;
       const ownerUserId = owner_id ?? initialRows[0]?.owner_user_id ?? null;
+
+      // Enforce monthly human event cap per workspace plan (fail open on transient error)
+      if (ownerUserId && isValidUuid(ownerUserId)) {
+        try {
+          const settings = await getWorkspaceNotificationSettings(ownerUserId);
+          const plan = getPlanDefinition(settings?.plan);
+          const monthRows = await sql`
+            select count(*)::int as cnt
+            from public.events
+            where owner_user_id = ${ownerUserId}::uuid
+              and is_bot = false
+              and created_at >= date_trunc('month', now())
+          `;
+          const usedThisMonth = Number(
+            (monthRows[0] as { cnt?: number })?.cnt ?? 0
+          );
+          if (usedThisMonth >= plan.maxEventsPerMonth) {
+            return;
+          }
+        } catch {
+          // Fail open if usage lookup fails transiently
+        }
+      }
 
       const signalTrigger =
         typeof properties.signal_trigger === "string"

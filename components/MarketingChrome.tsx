@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TrueTrafficLogo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const GITHUB_URL = "https://github.com/__GH_TRUETRAFFIC_REPO__";
+const GITHUB_URL = "https://github.com/Ayoola-tech2024/linktrail";
 const APP_DOMAIN = "truetraffic.damisile.name.ng";
 
 const HEADER_LINKS = [

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { QrCodeCard } from "@/components/dashboard/QrCodeCard";
 import {
   appendUtmParams,
   normalizeSlug,
@@ -42,11 +44,23 @@ export function SmartLinksTab({
   const [sourceTag, setSourceTag] = useState("store");
   const [notifyOnClick, setNotifyOnClick] = useState(true);
   const [showUtmBuilder, setShowUtmBuilder] = useState(false);
+  const [showLimits, setShowLimits] = useState(false);
+  const [expiresAt, setExpiresAt] = useState("");
+  const [maxClicks, setMaxClicks] = useState("");
   const [utmSource, setUtmSource] = useState("");
   const [utmMedium, setUtmMedium] = useState("");
   const [utmCampaign, setUtmCampaign] = useState("");
   const [creating, setCreating] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [upgradePrompt, setUpgradePrompt] = useState(false);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    const update = () => setNowMs(Date.now());
+    update();
+    const id = window.setInterval(update, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const [linkQuery, setLinkQuery] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -54,6 +68,8 @@ export function SmartLinksTab({
   const [editDestination, setEditDestination] = useState("");
   const [editSource, setEditSource] = useState("");
   const [editNotify, setEditNotify] = useState(true);
+  const [editExpiresAt, setEditExpiresAt] = useState("");
+  const [editMaxClicks, setEditMaxClicks] = useState("");
   const [editError, setEditError] = useState<string | null>(null);
   const [savingEdit, setSavingEdit] = useState(false);
 
@@ -90,11 +106,13 @@ export function SmartLinksTab({
       setUtmSource(preset.source);
     }
     setFormError(null);
+    setUpgradePrompt(false);
   };
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
     setFormError(null);
+    setUpgradePrompt(false);
 
     if (slugValidationError) {
       setFormError(slugValidationError);
@@ -107,6 +125,15 @@ export function SmartLinksTab({
       campaign: utmCampaign,
     });
 
+    const parsedMaxClicks = maxClicks.trim() ? Number(maxClicks) : null;
+    if (
+      parsedMaxClicks !== null &&
+      (!Number.isInteger(parsedMaxClicks) || parsedMaxClicks < 1)
+    ) {
+      setFormError("Max human clicks must be a whole number of at least 1.");
+      return;
+    }
+
     setCreating(true);
     try {
       const res = await fetch("/api/links", {
@@ -117,16 +144,20 @@ export function SmartLinksTab({
           destination_url: finalDestination,
           source_tag: sourceTag.trim(),
           notify_on_click: notifyOnClick,
+          expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
+          max_clicks: parsedMaxClicks,
         }),
       });
 
       const data = (await res.json().catch(() => ({}))) as {
         link?: AdminLinkRow;
         error?: string;
+        upgrade_required?: boolean;
       };
 
       if (!res.ok || !data.link) {
         setFormError(data.error || "Could not create smart link.");
+        setUpgradePrompt(Boolean(data.upgrade_required));
         setCreating(false);
         return;
       }
@@ -137,6 +168,8 @@ export function SmartLinksTab({
       setUtmSource("");
       setUtmMedium("");
       setUtmCampaign("");
+      setExpiresAt("");
+      setMaxClicks("");
       setCreating(false);
       onNotify(`Created /r/${data.link.slug}`, "success");
       onRefresh();
@@ -192,6 +225,14 @@ export function SmartLinksTab({
     setEditDestination(link.destination_url);
     setEditSource(link.source_tag);
     setEditNotify(link.notify_on_click);
+    setEditExpiresAt(
+      link.expires_at
+        ? new Date(link.expires_at).toISOString().slice(0, 16)
+        : ""
+    );
+    setEditMaxClicks(
+      typeof link.max_clicks === "number" ? String(link.max_clicks) : ""
+    );
     setEditError(null);
     setConfirmDeleteId(null);
   };
@@ -235,6 +276,10 @@ export function SmartLinksTab({
           destination_url: trimmedDest,
           source_tag: nextSource,
           notify_on_click: editNotify,
+          expires_at: editExpiresAt
+            ? new Date(editExpiresAt).toISOString()
+            : null,
+          max_clicks: editMaxClicks.trim() ? Number(editMaxClicks) : null,
         }),
       });
 
@@ -258,6 +303,12 @@ export function SmartLinksTab({
                 destination_url: data.link?.destination_url ?? trimmedDest,
                 source_tag: data.link?.source_tag ?? nextSource,
                 notify_on_click: data.link?.notify_on_click ?? editNotify,
+                expires_at:
+                  data.link?.expires_at ??
+                  (editExpiresAt ? new Date(editExpiresAt).toISOString() : null),
+                max_clicks:
+                  data.link?.max_clicks ??
+                  (editMaxClicks.trim() ? Number(editMaxClicks) : null),
               }
             : item
         )
@@ -488,6 +539,58 @@ export function SmartLinksTab({
               )}
             </div>
 
+            {/* Optional Expiry & Click Cap */}
+            <div className="rounded-lg border border-slate-900/8 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+              <button
+                type="button"
+                onClick={() => setShowLimits((prev) => !prev)}
+                className="flex w-full items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-200"
+              >
+                <span>Optional Expiry &amp; Click Limit</span>
+                <span className="font-mono text-[11px] text-teal-700 dark:text-teal-400">
+                  {showLimits ? "Hide" : "Set limits"}
+                </span>
+              </button>
+
+              {showLimits && (
+                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="link-expires"
+                      className="block text-[11px] font-medium text-slate-600 dark:text-slate-400"
+                    >
+                      Expires at (optional)
+                    </label>
+                    <input
+                      id="link-expires"
+                      type="datetime-local"
+                      value={expiresAt}
+                      onChange={(e) => setExpiresAt(e.target.value)}
+                      className="mt-1 w-full rounded-md border border-slate-900/12 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="link-max-clicks"
+                      className="block text-[11px] font-medium text-slate-600 dark:text-slate-400"
+                    >
+                      Max human clicks
+                    </label>
+                    <input
+                      id="link-max-clicks"
+                      type="number"
+                      min={1}
+                      max={10000000}
+                      value={maxClicks}
+                      onChange={(e) => setMaxClicks(e.target.value)}
+                      placeholder="e.g. 500"
+                      className="mt-1 w-full rounded-md border border-slate-900/12 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
             <label className="flex items-start gap-2.5 rounded-lg border border-slate-900/8 bg-slate-50/70 p-3 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
               <input
                 type="checkbox"
@@ -506,12 +609,20 @@ export function SmartLinksTab({
             </label>
 
             {formError && (
-              <p
+              <div
                 role="alert"
                 className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
               >
-                {formError}
-              </p>
+                <p>{formError}</p>
+                {upgradePrompt && (
+                  <Link
+                    href="/dashboard?tab=settings"
+                    className="mt-2 inline-block font-semibold underline"
+                  >
+                    Upgrade in Alerts &amp; Settings &rarr;
+                  </Link>
+                )}
+              </div>
             )}
 
             <button
@@ -616,6 +727,33 @@ export function SmartLinksTab({
                           />
                         </div>
 
+                        <div className="grid gap-2.5 sm:grid-cols-2">
+                          <div>
+                            <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                              Expires at (optional)
+                            </label>
+                            <input
+                              type="datetime-local"
+                              value={editExpiresAt}
+                              onChange={(e) => setEditExpiresAt(e.target.value)}
+                              className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                              Max human clicks
+                            </label>
+                            <input
+                              type="number"
+                              min={1}
+                              value={editMaxClicks}
+                              onChange={(e) => setEditMaxClicks(e.target.value)}
+                              placeholder="Unlimited"
+                              className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                            />
+                          </div>
+                        </div>
+
                         <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
                           <input
                             type="checkbox"
@@ -672,6 +810,19 @@ export function SmartLinksTab({
                                 UTM
                               </span>
                             )}
+                            {link.expires_at && (
+                              <span className="rounded bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                                {nowMs !== null &&
+                                new Date(link.expires_at).getTime() <= nowMs
+                                  ? "Expired"
+                                  : `Exp ${new Date(link.expires_at).toLocaleDateString()}`}
+                              </span>
+                            )}
+                            {typeof link.max_clicks === "number" && (
+                              <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                                Cap {link.click_count}/{link.max_clicks}
+                              </span>
+                            )}
                             <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                               {link.click_count} human click
                               {link.click_count === 1 ? "" : "s"}
@@ -693,9 +844,9 @@ export function SmartLinksTab({
                           <button
                             type="button"
                             onClick={() => setShareLink(link)}
-                            className="rounded-md border border-slate-900/10 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                            className="rounded-md border border-teal-600/30 bg-teal-50/70 px-2.5 py-1 text-xs font-medium text-teal-800 hover:bg-teal-100/70 dark:border-teal-500/30 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-900/60"
                           >
-                            Share
+                            QR / Share
                           </button>
                           <button
                             type="button"
@@ -797,6 +948,11 @@ export function SmartLinksTab({
             </div>
 
             <div className="mt-4 space-y-3">
+              <QrCodeCard
+                url={`${appOrigin}/r/${shareLink.slug}`}
+                slug={shareLink.slug}
+              />
+
               <div>
                 <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
                   Short Link

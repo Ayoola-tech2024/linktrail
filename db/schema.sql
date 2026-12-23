@@ -232,3 +232,27 @@ create table if not exists public.workspace_settings (
   updated_at timestamptz not null default now()
 );
 
+-- ============================================================================
+-- Phase 4 & 6: Link Expiry, Click Caps & Uptime Monitors
+-- ============================================================================
+alter table public.links
+  add column if not exists expires_at timestamptz;
+alter table public.links
+  add column if not exists max_clicks integer;
+
+create table if not exists public.uptime_monitors (
+  id uuid primary key default gen_random_uuid(),
+  owner_user_id uuid not null,
+  name text not null,
+  url text not null,
+  last_status int,
+  last_latency_ms int,
+  is_up boolean,
+  last_checked_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_uptime_monitors_owner
+  on public.uptime_monitors(owner_user_id);
+
+

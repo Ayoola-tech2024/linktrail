@@ -137,26 +137,51 @@ async function DashboardContent({
     const sql = getDb();
 
     // Core queries
-    const linkRowsPromise = isSuperAdmin
-      ? sql`
-          select
-            l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.created_at,
-            count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
-          from public.links l
-          left join public.events e on e.link_id = l.id
-          group by l.id
-          order by l.created_at desc
-        `
-      : sql`
-          select
-            l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.created_at,
-            count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
-          from public.links l
-          left join public.events e on e.link_id = l.id
-          where l.user_id = ${uid}
-          group by l.id
-          order by l.created_at desc
-        `;
+    const linkRowsPromise = (async () => {
+      try {
+        return isSuperAdmin
+          ? await sql`
+              select
+                l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.expires_at, l.max_clicks, l.created_at,
+                count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
+              from public.links l
+              left join public.events e on e.link_id = l.id
+              group by l.id
+              order by l.created_at desc
+            `
+          : await sql`
+              select
+                l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.expires_at, l.max_clicks, l.created_at,
+                count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
+              from public.links l
+              left join public.events e on e.link_id = l.id
+              where l.user_id = ${uid}
+              group by l.id
+              order by l.created_at desc
+            `;
+      } catch {
+        return isSuperAdmin
+          ? await sql`
+              select
+                l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.created_at,
+                count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
+              from public.links l
+              left join public.events e on e.link_id = l.id
+              group by l.id
+              order by l.created_at desc
+            `
+          : await sql`
+              select
+                l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.created_at,
+                count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
+              from public.links l
+              left join public.events e on e.link_id = l.id
+              where l.user_id = ${uid}
+              group by l.id
+              order by l.created_at desc
+            `;
+      }
+    })();
 
     const summaryRowsPromise = isSuperAdmin
       ? sinceIso

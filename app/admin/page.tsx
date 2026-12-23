@@ -138,15 +138,29 @@ async function AdminContent({
     const sql = getDb();
 
     const [linkRows, summaryRows, pageRows] = await Promise.all([
-      sql`
-        select
-          l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.created_at,
-          count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
-        from public.links l
-        left join public.events e on e.link_id = l.id
-        group by l.id
-        order by l.created_at desc
-      `,
+      (async () => {
+        try {
+          return await sql`
+            select
+              l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.expires_at, l.max_clicks, l.created_at,
+              count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
+            from public.links l
+            left join public.events e on e.link_id = l.id
+            group by l.id
+            order by l.created_at desc
+          `;
+        } catch {
+          return await sql`
+            select
+              l.id, l.slug, l.destination_url, l.source_tag, l.notify_on_click, l.created_at,
+              count(e.id) filter (where e.event_name = 'link_click' and e.is_bot = false)::int as click_count
+            from public.links l
+            left join public.events e on e.link_id = l.id
+            group by l.id
+            order by l.created_at desc
+          `;
+        }
+      })(),
       sinceIso
         ? sql`
             select
