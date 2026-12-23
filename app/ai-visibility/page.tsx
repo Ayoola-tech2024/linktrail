@@ -49,7 +49,7 @@ export default function AiVisibilityPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <MarketingHeader />
       <main className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
         <div className="mb-10">

@@ -312,7 +312,7 @@ export default function Home() {
         {/* Hero */}
         <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:px-8 lg:pb-24">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 min-w-0">
               <p className="animate-fade-up font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
                 Smart links · Human attribution · AEO intelligence
               </p>
@@ -372,7 +372,7 @@ export default function Home() {
               </dl>
             </div>
 
-            <div className="animate-fade-up-delay-2 lg:col-span-6">
+            <div className="animate-fade-up-delay-2 lg:col-span-6 min-w-0">
               <SessionPreview />
             </div>
           </div>
@@ -400,7 +400,7 @@ export default function Home() {
 
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {/* Real Human Alert */}
-              <div className="rounded-2xl border border-teal-600/30 bg-[#FAFAF9] p-6 shadow-xs dark:border-teal-500/30 dark:bg-slate-900/90">
+              <div className="min-w-0 rounded-2xl border border-teal-600/30 bg-[#FAFAF9] p-6 shadow-xs dark:border-teal-500/30 dark:bg-slate-900/90">
                 <div className="flex items-center justify-between gap-2 border-b border-slate-900/8 pb-3 dark:border-slate-800">
                   <span className="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">
                     @linkTrail_bot · Telegram
@@ -435,7 +435,7 @@ export default function Home() {
               </div>
 
               {/* AI Crawler Sweep */}
-              <div className="rounded-2xl border border-amber-500/30 bg-[#FAFAF9] p-6 shadow-xs dark:border-amber-500/30 dark:bg-slate-900/90">
+              <div className="min-w-0 rounded-2xl border border-amber-500/30 bg-[#FAFAF9] p-6 shadow-xs dark:border-amber-500/30 dark:bg-slate-900/90">
                 <div className="flex items-center justify-between gap-2 border-b border-slate-900/8 pb-3 dark:border-slate-800">
                   <span className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400">
                     crawler_events · AEO Intelligence
@@ -689,7 +689,7 @@ export default function Home() {
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 min-w-0">
                 <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
                   Drop-In Integration
                 </p>
@@ -722,7 +722,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="space-y-4 lg:col-span-7">
+              <div className="space-y-4 lg:col-span-7 min-w-0">
                 <div className="overflow-hidden rounded-xl border border-slate-900/12 bg-slate-950 text-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
                     <span className="font-mono text-xs text-slate-400">

@@ -21,7 +21,7 @@ async function LoginGate() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<AuthForm mode="login" />}>
       <LoginGate />
     </Suspense>
   );

@@ -463,7 +463,7 @@ export default function McpPage() {
 
             {/* Connection Specs Bar */}
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Endpoint
                 </p>
@@ -471,7 +471,7 @@ export default function McpPage() {
                   {MCP_ENDPOINT}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Transport &amp; Protocol
                 </p>
@@ -482,7 +482,7 @@ export default function McpPage() {
                   MCP 2024-11-05 · truetraffic-mcp 1.1.0
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Authentication
                 </p>
@@ -493,7 +493,7 @@ export default function McpPage() {
                   Authorization: Bearer lt_live_...
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Rate Limits
                 </p>
@@ -529,7 +529,7 @@ export default function McpPage() {
               {PLAIN_ENGLISH_PROMPTS.map((item) => (
                 <div
                   key={item.persona}
-                  className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
+                  className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -677,7 +677,7 @@ export default function McpPage() {
             </div>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <h3 className="text-base font-semibold">
                   Cursor &amp; Windsurf
                 </h3>
@@ -691,7 +691,7 @@ export default function McpPage() {
                 </pre>
               </div>
 
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <h3 className="text-base font-semibold">Claude Desktop</h3>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Bridge Streamable HTTP into{" "}
@@ -703,7 +703,7 @@ export default function McpPage() {
                 </pre>
               </div>
 
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <h3 className="text-base font-semibold">Claude Code CLI</h3>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Register the remote HTTP server in one terminal command.
@@ -713,7 +713,7 @@ export default function McpPage() {
                 </pre>
               </div>
 
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <h3 className="text-base font-semibold">
                   Direct JSON-RPC 2.0 (cURL)
                 </h3>
@@ -734,7 +734,7 @@ export default function McpPage() {
         <section className="border-b border-slate-900/8 dark:border-slate-800/80">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
             <div className="grid items-start gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-5 min-w-0">
                 <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#0d9488] dark:text-[#2dd4bf]">
                   Companion Package
                 </p>
@@ -785,8 +785,8 @@ export default function McpPage() {
                 </div>
               </div>
 
-              <div className="space-y-4 lg:col-span-7">
-                <div className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="space-y-4 lg:col-span-7 min-w-0">
+                <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
                   <p className="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
                     next.config.ts
                   </p>
@@ -794,7 +794,7 @@ export default function McpPage() {
                     <code>{SDK_NEXT_CONFIG}</code>
                   </pre>
                 </div>
-                <div className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
+                <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
                   <p className="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
                     Custom event tracking
                   </p>
@@ -811,7 +811,7 @@ export default function McpPage() {
         <section className="border-b border-slate-900/8 bg-white/70 dark:border-slate-800/80 dark:bg-slate-950/40">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
             <div className="grid gap-5 md:grid-cols-2">
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <p className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Starter
                 </p>
@@ -857,7 +857,7 @@ export default function McpPage() {
               {FAQS.map((item) => (
                 <div
                   key={item.q}
-                  className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
+                  className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
                 >
                   <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
                     {item.q}
@@ -874,7 +874,7 @@ export default function McpPage() {
         {/* Final CTA & Cross-links */}
         <section>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-slate-900/10 bg-white p-8 sm:p-10 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-8 sm:p-10 dark:border-slate-800 dark:bg-slate-900/70">
               <div className="max-w-2xl">
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                   Ready to connect TrueTraffic to your AI workflow?

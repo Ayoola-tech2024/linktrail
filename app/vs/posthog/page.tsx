@@ -153,7 +153,7 @@ const JSON_LD = {
 
 export default function VsPostHogPage() {
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-slate-900 transition-colors dark:bg-[#090D16] dark:text-slate-50">
+    <div className="min-h-screen overflow-x-clip bg-[#FAFAF9] text-slate-900 transition-colors dark:bg-[#090D16] dark:text-slate-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
@@ -208,7 +208,7 @@ export default function VsPostHogPage() {
         {/* Honest Split */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-teal-600/25 bg-white p-6 dark:border-teal-500/30 dark:bg-slate-900/70">
+            <div className="min-w-0 rounded-2xl border border-teal-600/25 bg-white p-6 dark:border-teal-500/30 dark:bg-slate-900/70">
               <div className="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
                 When TrueTraffic is the better fit
               </div>
@@ -238,7 +238,7 @@ export default function VsPostHogPage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/50">
+            <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/50">
               <div className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 When PostHog is the better fit
               </div>
@@ -314,7 +314,7 @@ export default function VsPostHogPage() {
         {/* Dual audience cards */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-900/8 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="min-w-0 rounded-2xl border border-slate-900/8 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
               <div className="font-mono text-xs font-medium uppercase tracking-wider text-teal-700 dark:text-teal-400">
                 For Store Owners, Affiliates &amp; Creators
               </div>
@@ -329,7 +329,7 @@ export default function VsPostHogPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-900/8 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="min-w-0 rounded-2xl border border-slate-900/8 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
               <div className="font-mono text-xs font-medium uppercase tracking-wider text-teal-700 dark:text-teal-400">
                 For Developers &amp; AI Builders
               </div>
@@ -352,7 +352,7 @@ export default function VsPostHogPage() {
 
         {/* Verified live proof */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-slate-900/10 bg-slate-900 p-6 text-white sm:p-8 dark:border-teal-500/25 dark:bg-slate-900/90">
+          <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-slate-900 p-6 text-white sm:p-8 dark:border-teal-500/25 dark:bg-slate-900/90">
             <div className="font-mono text-xs font-medium uppercase tracking-wider text-teal-300">
               Verified live proof (Dec 19-21, 2026)
             </div>
@@ -403,7 +403,7 @@ export default function VsPostHogPage() {
             {FAQS.map((item) => (
               <div
                 key={item.q}
-                className="rounded-2xl border border-slate-900/8 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
+                className="min-w-0 rounded-2xl border border-slate-900/8 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
               >
                 <h3 className="text-sm font-semibold text-slate-950 dark:text-white">
                   {item.q}
@@ -418,7 +418,7 @@ export default function VsPostHogPage() {
 
         {/* Cross-links & CTA */}
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-teal-600/20 bg-teal-50/70 p-8 text-center dark:border-teal-500/30 dark:bg-teal-950/30">
+          <div className="min-w-0 rounded-2xl border border-teal-600/20 bg-teal-50/70 p-8 text-center dark:border-teal-500/30 dark:bg-teal-950/30">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
               Try TrueTraffic in two minutes
             </h2>

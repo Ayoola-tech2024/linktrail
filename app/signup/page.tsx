@@ -21,7 +21,7 @@ async function SignupGate() {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<AuthForm mode="signup" />}>
       <SignupGate />
     </Suspense>
   );

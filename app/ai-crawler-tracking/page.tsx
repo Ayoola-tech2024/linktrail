@@ -270,7 +270,7 @@ export default function AiCrawlerTrackingPage() {
 
             {/* KPI Cards */}
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Real Human Visitors (7d)
                 </p>
@@ -281,7 +281,7 @@ export default function AiCrawlerTrackingPage() {
                   Verified with dwell &amp; interaction signals
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Human Events (7d)
                 </p>
@@ -292,7 +292,7 @@ export default function AiCrawlerTrackingPage() {
                   Scroll depth, clicks, and dwell milestones
                 </p>
               </div>
-              <div className="rounded-2xl border border-teal-600/25 bg-teal-50/60 p-6 dark:border-teal-400/25 dark:bg-teal-950/30">
+              <div className="min-w-0 rounded-2xl border border-teal-600/25 bg-teal-50/60 p-6 dark:border-teal-400/25 dark:bg-teal-950/30">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-teal-800 dark:text-teal-300">
                   Silent Bot Hits Caught
                 </p>
@@ -303,7 +303,7 @@ export default function AiCrawlerTrackingPage() {
                   Logged cleanly to <code className="font-mono">crawler_events</code>
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   False Telegram Buzzes
                 </p>
@@ -318,7 +318,7 @@ export default function AiCrawlerTrackingPage() {
 
             {/* Bot Breakdown + Real Readers */}
             <div className="mt-8 grid gap-6 lg:grid-cols-12">
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 lg:col-span-5 min-w-0 dark:border-slate-800 dark:bg-slate-900/70">
                 <h3 className="text-base font-semibold">
                   Silent bot breakdown (132 hits)
                 </h3>
@@ -373,7 +373,7 @@ export default function AiCrawlerTrackingPage() {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 lg:col-span-7 min-w-0 dark:border-slate-800 dark:bg-slate-900/70">
                 <h3 className="text-base font-semibold">
                   Real human readers captured in the same window
                 </h3>
@@ -431,7 +431,7 @@ export default function AiCrawlerTrackingPage() {
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-3">
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <span className="font-mono text-xs font-semibold text-[#0d9488] dark:text-[#2dd4bf]">
                   01
                 </span>
@@ -444,7 +444,7 @@ export default function AiCrawlerTrackingPage() {
                   to score every visit from 0 to 100 before triggering alerts.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <span className="font-mono text-xs font-semibold text-[#0d9488] dark:text-[#2dd4bf]">
                   02
                 </span>
@@ -462,7 +462,7 @@ export default function AiCrawlerTrackingPage() {
                   <code className="font-mono text-xs">human_verified</code>.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <span className="font-mono text-xs font-semibold text-[#0d9488] dark:text-[#2dd4bf]">
                   03
                 </span>
@@ -501,7 +501,7 @@ export default function AiCrawlerTrackingPage() {
               {TRACKED_CRAWLERS.map((bot) => (
                 <div
                   key={bot.name}
-                  className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70"
+                  className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70"
                 >
                   <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {bot.owner}
@@ -525,7 +525,7 @@ export default function AiCrawlerTrackingPage() {
         <section className="border-b border-slate-900/8 dark:border-slate-800/80">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
             <div className="grid items-start gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 min-w-0">
                 <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#0d9488] dark:text-[#2dd4bf]">
                   AEO &amp; GEO Readiness
                 </p>
@@ -579,7 +579,7 @@ export default function AiCrawlerTrackingPage() {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 lg:col-span-6 min-w-0 dark:border-slate-800 dark:bg-slate-900/70">
                 <p className="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
                   app/robots.ts (excerpt)
                 </p>
@@ -595,7 +595,7 @@ export default function AiCrawlerTrackingPage() {
         <section className="border-b border-slate-900/8 bg-white/70 dark:border-slate-800/80 dark:bg-slate-950/40">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
             <div className="grid gap-5 md:grid-cols-2">
-              <div className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70">
                 <p className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Starter
                 </p>
@@ -641,7 +641,7 @@ export default function AiCrawlerTrackingPage() {
               {FAQS.map((item) => (
                 <div
                   key={item.q}
-                  className="rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
+                  className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70"
                 >
                   <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
                     {item.q}
@@ -658,7 +658,7 @@ export default function AiCrawlerTrackingPage() {
         {/* Final CTA & Cross-links */}
         <section>
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-slate-900/10 bg-white p-8 sm:p-10 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-white p-8 sm:p-10 dark:border-slate-800 dark:bg-slate-900/70">
               <div className="max-w-2xl">
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                   See real readers clearly, silence the bot noise

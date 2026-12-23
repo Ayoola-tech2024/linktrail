@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function VsBetterStackPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen overflow-x-clip bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <MarketingHeader />
       <main className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
         <span className="inline-flex items-center rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300">
