@@ -68,7 +68,7 @@ const USE_CASES = [
 const PRICING_TIERS = [
   {
     id: "free",
-    name: "Free",
+    name: "Starter",
     tagline: "Everything you need to kill bot noise on day one.",
     priceUsd: "$0",
     priceNgn: "₦0",
@@ -77,32 +77,69 @@ const PRICING_TIERS = [
     ctaHref: "/signup",
     highlighted: false,
     features: [
-      "5 smart links",
-      "1,000 human events / month",
-      "AI crawler detection & silent AEO log",
-      "7-day history & session timelines",
-      "Telegram & Discord alerts",
+      "10 Smart Links (/r/slug) + QR codes",
+      "5,000 human events / month",
+      "0-100 Human Score + bot filtering",
+      "Silent AI crawler (AEO/GEO) log",
+      "7-day visitor timelines",
+      "1 uptime monitor + Telegram/Discord alerts",
+    ],
+  },
+  {
+    id: "creator",
+    name: "Creator",
+    tagline: "For solo builders, online stores, and affiliates.",
+    priceUsd: "$5",
+    priceNgn: "₦5,000",
+    cadence: "/ month",
+    ctaLabel: "Start Creator",
+    ctaHref: "/signup?plan=creator",
+    highlighted: false,
+    features: [
+      "Unlimited Smart Links + source tags",
+      "50,000 human events / month",
+      "90-day history + CSV/JSON export",
+      "Quiet hours & custom alert rules",
+      "5 uptime & latency monitors",
+      "Personal MCP API keys (/api/mcp)",
     ],
   },
   {
     id: "pro",
-    name: "Pro",
-    tagline: "For growing creators, stores, founders, and AI teams.",
-    priceUsd: "$5",
-    priceNgn: "₦5,000",
+    name: "Growth Pro",
+    tagline: "For growing SaaS products, stores, and SEO/AEO teams.",
+    priceUsd: "$12",
+    priceNgn: "₦12,000",
     cadence: "/ month",
-    ctaLabel: "Upgrade to Pro",
+    ctaLabel: "Upgrade to Growth Pro",
     ctaHref: "/signup?plan=pro",
     highlighted: true,
     features: [
-      "Unlimited smart links",
-      "50,000 human events / month",
-      "Full AEO / AI crawler analytics & sweep detection",
-      "Quiet hours & custom alert rules",
-      "CSV / JSON data export",
-      "Personal MCP API keys (/api/mcp)",
-      "1-year event retention",
+      "Everything in Creator, plus:",
+      "250,000 human events / month",
+      "1-year event & AI crawler retention",
+      "15 uptime & SSL monitors",
+      "AI referral attribution (ChatGPT, Claude, Perplexity)",
       "Priority support",
+    ],
+  },
+  {
+    id: "agency",
+    name: "Scale / Agency",
+    tagline: "For agencies and teams managing multiple client sites.",
+    priceUsd: "$29",
+    priceNgn: "₦29,000",
+    cadence: "/ month",
+    ctaLabel: "Choose Agency",
+    ctaHref: "/signup?plan=agency",
+    highlighted: false,
+    features: [
+      "Unlimited Smart Links across client sites",
+      "1,000,000 human events / month",
+      "50 uptime monitors + instant down alerts",
+      "Multi-client AEO & funnel reporting",
+      "365-day full retention & bulk exports",
+      "Dedicated onboarding",
     ],
   },
 ];
@@ -196,7 +233,7 @@ const FAQS = [
   },
   {
     q: "Can I pay in NGN (₦) or USD ($)?",
-    a: "Yes. Start on the Free plan ($0 / ₦0 forever). When you need unlimited links, 50,000 monthly human events, quiet hours, CSV/JSON export, MCP API keys, and 1-year retention, Pro is $5/month or ₦5,000/month.",
+    a: "Yes. Start on Starter ($0 / ₦0 forever). Upgrade anytime via Paystack in NGN or USD: Creator is $5 / ₦5,000 mo, Growth Pro is $12 / ₦12,000 mo, and Scale / Agency is $29 / ₦29,000 mo.",
   },
 ];
 
@@ -232,11 +269,11 @@ const JSON_LD = {
       publisher: { "@id": `${APP_URL}/#organization` },
       author: { "@id": `${APP_URL}/#organization` },
       description:
-        "A smart link router and ~3.4 KB gzipped (12.2 KB raw) website tracker that verifies real human visitors with a 0-100 Human Score, captures referrer/UTM attribution, sends clean Telegram/Discord alerts, and silently logs AI crawlers for AEO/GEO visibility.",
+        "A smart link router and ~3.4 KB gzipped (12.2 KB raw) website tracker that verifies real human visitors with a 0-100 Human Score, captures referrer/UTM attribution, sends clean Telegram/Discord alerts, monitors uptime, and silently logs AI crawlers for AEO/GEO visibility.",
       offers: [
         {
           "@type": "Offer",
-          name: "Free",
+          name: "Starter (Free)",
           price: "0",
           priceCurrency: "USD",
           url: `${APP_URL}/signup`,
@@ -245,10 +282,10 @@ const JSON_LD = {
         },
         {
           "@type": "Offer",
-          name: "Pro (USD)",
+          name: "Creator (USD)",
           price: "5",
           priceCurrency: "USD",
-          url: `${APP_URL}/signup?plan=pro`,
+          url: `${APP_URL}/signup?plan=creator`,
           availability: "https://schema.org/InStock",
           priceValidUntil: "2027-12-31",
           priceSpecification: {
@@ -260,16 +297,31 @@ const JSON_LD = {
         },
         {
           "@type": "Offer",
-          name: "Pro (NGN)",
-          price: "5000",
-          priceCurrency: "NGN",
+          name: "Growth Pro (USD)",
+          price: "12",
+          priceCurrency: "USD",
           url: `${APP_URL}/signup?plan=pro`,
           availability: "https://schema.org/InStock",
           priceValidUntil: "2027-12-31",
           priceSpecification: {
             "@type": "UnitPriceSpecification",
-            price: "5000",
-            priceCurrency: "NGN",
+            price: "12",
+            priceCurrency: "USD",
+            unitText: "MONTH",
+          },
+        },
+        {
+          "@type": "Offer",
+          name: "Scale / Agency (USD)",
+          price: "29",
+          priceCurrency: "USD",
+          url: `${APP_URL}/signup?plan=agency`,
+          availability: "https://schema.org/InStock",
+          priceValidUntil: "2027-12-31",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: "29",
+            priceCurrency: "USD",
             unitText: "MONTH",
           },
         },
@@ -320,10 +372,10 @@ export default function Home() {
                 Real human visitors. Zero bot noise. Full AI crawler visibility.
               </h1>
               <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg dark:text-slate-300">
-                Built for creators, store owners, affiliates, founders, and
-                developers. See exactly where real buyers and readers came from
-                (referrer + UTM), get Telegram alerts only after human
-                engagement, and silently track AI crawlers indexing your site.
+                Bitly stops at the click. PostHog takes an hour to configure.
+                Better Stack only checks uptime. TrueTraffic combines smart
+                links, verified human visitor timelines, silent AI crawler
+                tracking, and live uptime alerts in one lightweight script.
               </p>
 
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
@@ -548,21 +600,21 @@ export default function Home() {
           id="pricing"
           className="border-t border-slate-900/8 py-16 sm:py-20 dark:border-slate-800/80"
         >
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-teal-400">
                 Pricing (USD / NGN)
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
-                Honest pricing built to scale with you.
+                One price instead of Bitly + PostHog + Better Stack.
               </h2>
               <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
                 Start free with zero credit card required. Upgrade anytime in
-                USD or NGN.
+                USD or NGN via Paystack.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {PRICING_TIERS.map((tier) => (
                 <div
                   key={tier.id}

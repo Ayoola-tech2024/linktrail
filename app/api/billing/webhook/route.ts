@@ -26,7 +26,10 @@ export async function POST(request: NextRequest) {
   if (payload.event === "charge.success") {
     const ownerUserId = payload.data?.metadata?.owner_user_id;
     const plan = payload.data?.metadata?.plan;
-    if (ownerUserId && (plan === "pro" || plan === "agency")) {
+    if (
+      ownerUserId &&
+      (plan === "creator" || plan === "pro" || plan === "agency")
+    ) {
       const sql = getDb();
       await sql`
         insert into public.workspace_settings (owner_user_id, plan, updated_at)

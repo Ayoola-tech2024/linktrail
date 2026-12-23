@@ -121,7 +121,7 @@ async function DashboardContent({
   let chartEvents: { created_at: string; is_bot: boolean }[] = [];
   let crawlerTimestamps: string[] = [];
   let aiCrawlerCount = 0;
-  let plan: "free" | "pro" = "free";
+  let plan: "free" | "creator" | "pro" | "agency" = "free";
   let dbError: string | undefined;
 
   let stats: AdminStats = {
@@ -394,7 +394,9 @@ async function DashboardContent({
           select plan from public.workspace_settings where owner_user_id = ${uid} limit 1
         `;
         const rawPlan = (planRows[0] as { plan?: string } | undefined)?.plan;
-        if (rawPlan === "pro") plan = "pro";
+        if (rawPlan === "creator" || rawPlan === "pro" || rawPlan === "agency") {
+          plan = rawPlan;
+        }
       } catch {
         plan = "free";
       }

@@ -5,7 +5,7 @@ import { getAppOrigin } from "@/lib/env";
 import { PLANS, type PlanId } from "@/lib/plans";
 
 const CheckoutSchema = z.object({
-  plan: z.enum(["pro", "agency"]),
+  plan: z.enum(["creator", "pro", "agency"]),
   currency: z.enum(["NGN", "USD"]).default("NGN"),
 });
 

@@ -30,7 +30,7 @@ interface AdminDashboardProps {
   appOrigin: string;
   workspaceLabel?: string;
   embedKey?: string | null;
-  plan?: "free" | "pro";
+  plan?: "free" | "creator" | "pro" | "agency";
   initialRange?: RangeKey;
   chartData?: TrafficChartPoint[];
   dbError?: string;
@@ -66,7 +66,7 @@ export function AdminDashboard({
   const [prevInitialRange, setPrevInitialRange] = useState<RangeKey>(initialRange);
   const [links, setLinks] = useState<AdminLinkRow[]>(initialLinks);
   const [prevInitialLinks, setPrevInitialLinks] = useState<AdminLinkRow[]>(initialLinks);
-  const [plan, setPlan] = useState<"free" | "pro">(initialPlan);
+  const [plan, setPlan] = useState<"free" | "creator" | "pro" | "agency">(initialPlan);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [tourOpen, setTourOpen] = useState(false);
   const [liveRefresh, setLiveRefresh] = useState(false);

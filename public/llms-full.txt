@@ -46,8 +46,10 @@ Real metrics queried from the live TrueTraffic MCP server after the Dec 19 bot-i
 - **Verified real reader engagement:** visits from `google.com`, `t.co` (X), and `aocr.org`, including Bengaluru IN (1m 22s, 100% scroll), Singapore SG (59s, 100% scroll), Liangxiang CN (43s, 100% scroll), Mühlacker DE (1m 43s, 100% scroll), and Lagos NG Mobile (24s from `t.co`, 20s from Google).
 
 ## Pricing
-- **Free Starter:** `$0 / ₦0 mo`
-- **Pro:** `$5 / ₦5,000 mo`
+- **Starter (Free):** `$0 / ₦0 forever` (10 Smart Links, 5,000 human events/mo, 7-day history, 1 uptime monitor)
+- **Creator:** `$5 / ₦5,000 mo` (Unlimited Smart Links, 50,000 events/mo, 90-day history, 5 uptime monitors, MCP API keys)
+- **Growth Pro:** `$12 / ₦12,000 mo` (250,000 events/mo, 1-year retention, 15 uptime monitors, AI referral attribution)
+- **Scale / Agency:** `$29 / ₦29,000 mo` (1,000,000 events/mo, 50 uptime monitors, multi-client AEO & funnel reporting)
 
 ## Companion SDK (`@truetraffic/sdk` `v0.1.0`)
 Located in `packages/sdk`:

@@ -21,7 +21,7 @@ export interface WorkspaceNotificationSettings {
   quietHoursEnd: number | null;
   timezone: string;
   digestEnabled: boolean;
-  plan: "free" | "pro";
+  plan: "free" | "creator" | "pro" | "agency";
 }
 
 export interface AlertPayload {
@@ -154,7 +154,10 @@ export async function getWorkspaceNotificationSettings(
           : null,
       timezone: row.timezone?.trim() || "UTC",
       digestEnabled: Boolean(row.digest_enabled),
-      plan: row.plan === "pro" ? "pro" : "free",
+      plan:
+        row.plan === "creator" || row.plan === "pro" || row.plan === "agency"
+          ? row.plan
+          : "free",
     };
   } catch {
     // Table may not exist yet on an unmigrated database.

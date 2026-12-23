@@ -3,10 +3,20 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { WorkspaceSettingsDto } from "@/components/dashboard/types";
 
+interface UptimeMonitorRow {
+  id: string;
+  name: string;
+  url: string;
+  last_status: number | null;
+  last_latency_ms: number | null;
+  is_up: boolean | null;
+  last_checked_at: string | null;
+}
+
 interface SettingsTabProps {
   activeLinksCount: number;
   humanEventsCount: number;
-  onPlanLoaded?: (plan: "free" | "pro") => void;
+  onPlanLoaded?: (plan: "free" | "creator" | "pro" | "agency") => void;
   onNotify: (message: string, tone: "success" | "error") => void;
 }
 
@@ -52,8 +62,8 @@ const COMMON_TIMEZONES = [
   "Asia/Tokyo",
 ];
 
-const FREE_LINKS_LIMIT = 5;
-const FREE_EVENTS_LIMIT = 1000;
+const FREE_LINKS_LIMIT = 10;
+const FREE_EVENTS_LIMIT = 5000;
 
 export function SettingsTab({
   activeLinksCount,
@@ -81,7 +91,13 @@ export function SettingsTab({
   const [quietHoursEnd, setQuietHoursEnd] = useState<string>("");
   const [timezone, setTimezone] = useState("UTC");
   const [digestEnabled, setDigestEnabled] = useState(false);
-  const [plan, setPlan] = useState<"free" | "pro">("free");
+  const [plan, setPlan] = useState<"free" | "creator" | "pro" | "agency">("free");
+  const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null);
+  const [currency, setCurrency] = useState<"NGN" | "USD">("NGN");
+  const [monitors, setMonitors] = useState<UptimeMonitorRow[]>([]);
+  const [monitorName, setMonitorName] = useState("");
+  const [monitorUrl, setMonitorUrl] = useState("");
+  const [monitorBusy, setMonitorBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -127,12 +143,119 @@ export function SettingsTab({
       } finally {
         if (active) setLoading(false);
       }
+      try {
+        const upRes = await fetch("/api/uptime");
+        const upData = (await upRes.json().catch(() => ({}))) as {
+          monitors?: UptimeMonitorRow[];
+        };
+        if (active && upRes.ok && Array.isArray(upData.monitors)) {
+          setMonitors(upData.monitors);
+        }
+      } catch {
+        // Ignore uptime load error if unmigrated
+      }
     };
     void load();
     return () => {
       active = false;
     };
   }, [onPlanLoaded]);
+
+  const handleCheckout = async (targetPlan: "creator" | "pro" | "agency") => {
+    setCheckoutLoading(targetPlan);
+    try {
+      const res = await fetch("/api/billing/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan: targetPlan, currency }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        authorization_url?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.authorization_url) {
+        onNotify(
+          data.error || "Paystack checkout is not configured yet.",
+          "error"
+        );
+      } else {
+        window.location.assign(data.authorization_url);
+      }
+    } catch {
+      onNotify("Network error starting checkout.", "error");
+    } finally {
+      setCheckoutLoading(null);
+    }
+  };
+
+  const handleAddMonitor = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!monitorName.trim() || !monitorUrl.trim()) return;
+    setMonitorBusy(true);
+    try {
+      const res = await fetch("/api/uptime", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: monitorName.trim(),
+          url: monitorUrl.trim(),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        monitor?: UptimeMonitorRow;
+        error?: string;
+      };
+      if (!res.ok || !data.monitor) {
+        onNotify(data.error || "Could not add uptime monitor.", "error");
+      } else {
+        setMonitors((prev) => [data.monitor!, ...prev]);
+        setMonitorName("");
+        setMonitorUrl("");
+        onNotify("Uptime monitor added and checked!", "success");
+      }
+    } catch {
+      onNotify("Network error adding monitor.", "error");
+    } finally {
+      setMonitorBusy(false);
+    }
+  };
+
+  const handleCheckMonitor = async (id: string) => {
+    setMonitorBusy(true);
+    try {
+      const res = await fetch("/api/uptime", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ check_id: id }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        monitor?: UptimeMonitorRow;
+      };
+      if (res.ok && data.monitor) {
+        setMonitors((prev) =>
+          prev.map((m) => (m.id === id ? data.monitor! : m))
+        );
+        onNotify("Monitor pinged.", "success");
+      }
+    } finally {
+      setMonitorBusy(false);
+    }
+  };
+
+  const handleDeleteMonitor = async (id: string) => {
+    setMonitorBusy(true);
+    try {
+      const res = await fetch(`/api/uptime?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setMonitors((prev) => prev.filter((m) => m.id !== id));
+        onNotify("Monitor removed.", "success");
+      }
+    } finally {
+      setMonitorBusy(false);
+    }
+  };
 
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
@@ -521,7 +644,7 @@ export function SettingsTab({
         </div>
       </form>
 
-      {/* Workspace Plan Card */}
+      {/* Workspace Plan & Uptime Sidebar */}
       <aside className="space-y-4 lg:col-span-4">
         <div className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80">
           <div className="flex items-center justify-between gap-2">
@@ -530,19 +653,25 @@ export function SettingsTab({
             </h3>
             <span
               className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${
-                plan === "pro"
+                plan !== "free"
                   ? "bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950"
                   : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
               }`}
             >
-              {plan === "pro" ? "Pro" : "Free"}
+              {plan === "agency"
+                ? "Agency"
+                : plan === "pro"
+                  ? "Growth Pro"
+                  : plan === "creator"
+                    ? "Creator"
+                    : "Starter"}
             </span>
           </div>
 
           <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {plan === "pro"
-              ? "You are on TrueTraffic Pro ($5/mo or ₦5,000/mo) with expanded retention, custom alerts, and full AEO crawler history."
-              : "Free tier includes Smart Links, human-signal bot filtering, and AI crawler detection. Upgrade to Pro for unlimited alerts, extended retention, and custom domains."}
+            {plan === "free"
+              ? "Starter includes 10 Smart Links, 5,000 events/mo, human-signal bot filtering, and silent AI crawler tracking."
+              : `Your workspace is active on TrueTraffic ${plan.toUpperCase()} with expanded retention, uptime monitors, and exports.`}
           </p>
 
           <div className="mt-4 space-y-3">
@@ -593,19 +722,150 @@ export function SettingsTab({
 
           {plan === "free" && (
             <div className="mt-5 rounded-lg border border-teal-600/25 bg-teal-50/70 p-3.5 dark:border-teal-500/30 dark:bg-teal-950/35">
-              <p className="text-xs font-semibold text-teal-900 dark:text-teal-200">
-                TrueTraffic Pro: $5/mo or ₦5,000/mo
-              </p>
-              <ul className="mt-2 space-y-1 text-[11px] text-teal-800/90 dark:text-teal-200/80">
-                <li>• Unlimited Smart Links &amp; custom domains</li>
-                <li>• Quiet hours &amp; multi-channel routing</li>
-                <li>• 12-month AI crawler / AEO retention</li>
-                <li>• Priority support &amp; CSV/JSON exports</li>
-              </ul>
-              <p className="mt-3 text-[11px] text-slate-600 dark:text-slate-300">
-                Early access billing via Paystack (NGN) &amp; card (USD) is rolling out soon. Reply to your welcome email or reach out to upgrade your workspace.
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-teal-900 dark:text-teal-200">
+                  Upgrade Workspace
+                </p>
+                <div className="inline-flex rounded-md border border-teal-600/25 bg-white p-0.5 text-[10px] font-semibold dark:bg-slate-900">
+                  <button
+                    type="button"
+                    onClick={() => setCurrency("NGN")}
+                    className={`rounded px-1.5 py-0.5 ${
+                      currency === "NGN"
+                        ? "bg-teal-600 text-white"
+                        : "text-slate-600 dark:text-slate-300"
+                    }`}
+                  >
+                    NGN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrency("USD")}
+                    className={`rounded px-1.5 py-0.5 ${
+                      currency === "USD"
+                        ? "bg-teal-600 text-white"
+                        : "text-slate-600 dark:text-slate-300"
+                    }`}
+                  >
+                    USD
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-3 space-y-2">
+                {[
+                  { id: "creator" as const, label: "Creator", ngn: "₦5,000", usd: "$5" },
+                  { id: "pro" as const, label: "Growth Pro", ngn: "₦12,000", usd: "$12" },
+                  { id: "agency" as const, label: "Scale / Agency", ngn: "₦29,000", usd: "$29" },
+                ].map((tier) => (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    disabled={checkoutLoading !== null}
+                    onClick={() => void handleCheckout(tier.id)}
+                    className="flex w-full items-center justify-between rounded-lg border border-teal-600/25 bg-white px-3 py-2 text-left text-xs font-medium text-slate-900 transition hover:border-teal-600 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-teal-400"
+                  >
+                    <span>
+                      {checkoutLoading === tier.id ? "Starting..." : tier.label}
+                    </span>
+                    <span className="font-mono font-semibold text-teal-700 dark:text-teal-400">
+                      {currency === "NGN" ? `${tier.ngn}/mo` : `${tier.usd}/mo`}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+                Instant Paystack checkout (cards, bank transfer, USSD).
               </p>
             </div>
+          )}
+        </div>
+
+        {/* Uptime & Latency Monitors */}
+        <div className="rounded-xl border border-slate-900/10 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/80">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              Uptime Monitors
+            </h3>
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              {monitors.length} active
+            </span>
+          </div>
+          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+            Check HTTP status and response time for your store or API.
+          </p>
+
+          <form onSubmit={handleAddMonitor} className="mt-3 space-y-2">
+            <input
+              type="text"
+              value={monitorName}
+              onChange={(e) => setMonitorName(e.target.value)}
+              placeholder="Site name (e.g. Storefront)"
+              className="w-full rounded-lg border border-slate-900/12 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            />
+            <div className="flex gap-2">
+              <input
+                type="url"
+                value={monitorUrl}
+                onChange={(e) => setMonitorUrl(e.target.value)}
+                placeholder="https://yoursite.com"
+                className="min-w-0 flex-1 rounded-lg border border-slate-900/12 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              />
+              <button
+                type="submit"
+                disabled={monitorBusy}
+                className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60 dark:bg-teal-500 dark:text-slate-950"
+              >
+                Add
+              </button>
+            </div>
+          </form>
+
+          {monitors.length > 0 && (
+            <ul className="mt-4 space-y-2">
+              {monitors.map((m) => (
+                <li
+                  key={m.id}
+                  className="rounded-lg border border-slate-900/8 bg-slate-50/70 p-2.5 text-xs dark:border-slate-800 dark:bg-slate-950/60"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-semibold text-slate-900 dark:text-slate-100">
+                      {m.name}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                        m.is_up
+                          ? "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
+                          : "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300"
+                      }`}
+                    >
+                      {m.is_up ? `UP ${m.last_latency_ms ?? 0}ms` : "DOWN"}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate font-mono text-[10px] text-slate-500">
+                    {m.url}
+                  </p>
+                  <div className="mt-2 flex gap-2">
+                    <button
+                      type="button"
+                      disabled={monitorBusy}
+                      onClick={() => void handleCheckMonitor(m.id)}
+                      className="text-[11px] font-medium text-teal-700 hover:underline dark:text-teal-400"
+                    >
+                      Ping now
+                    </button>
+                    <button
+                      type="button"
+                      disabled={monitorBusy}
+                      onClick={() => void handleDeleteMonitor(m.id)}
+                      className="text-[11px] font-medium text-slate-500 hover:text-red-600"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </aside>

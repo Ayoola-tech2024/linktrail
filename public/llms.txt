@@ -18,8 +18,10 @@ Built for both non-developers (store owners, affiliate marketers, creators, free
 - Verified real readers from `google.com`, `t.co` (X), and `aocr.org` across Bengaluru IN (1m 22s, 100% scroll), Singapore SG (59s, 100% scroll), Liangxiang CN (43s, 100% scroll), Mühlacker DE (1m 43s, 100% scroll), and Lagos NG Mobile (24s from `t.co`, 20s from Google).
 
 ## Pricing
-- **Free Starter:** `$0 / ₦0 mo`
-- **Pro:** `$5 / ₦5,000 mo`
+- **Starter (Free):** `$0 / ₦0 forever` (10 Smart Links, 5,000 human events/mo, 7-day history, 1 uptime monitor)
+- **Creator:** `$5 / ₦5,000 mo` (Unlimited Smart Links, 50,000 events/mo, 90-day history, 5 uptime monitors, MCP API keys)
+- **Growth Pro:** `$12 / ₦12,000 mo` (250,000 events/mo, 1-year retention, 15 uptime monitors, AI referral attribution)
+- **Scale / Agency:** `$29 / ₦29,000 mo` (1,000,000 events/mo, 50 uptime monitors, multi-client AEO & funnel reporting)
 
 ## Remote MCP Server (`https://truetraffic.damisile.name.ng/api/mcp`)
 Streamable HTTP JSON-RPC 2.0 endpoint (`2024-11-05`) with Bearer API key auth (`lt_live_...`, 60 req/min per IP and per key) for Cursor, Claude Desktop, and Windsurf. All 8 live tools:
@@ -34,8 +36,10 @@ Streamable HTTP JSON-RPC 2.0 endpoint (`2024-11-05`) with Bearer API key auth (`
 
 ## Key Pages
 - [Home](https://truetraffic.damisile.name.ng/): Product overview, interactive timeline preview, pricing, and setup snippets.
+- [AI Visibility Checker](https://truetraffic.damisile.name.ng/ai-visibility): Free 0-100 AEO/GEO readiness check for any domain.
 - [TrueTraffic vs PostHog](https://truetraffic.damisile.name.ng/vs/posthog): Why teams and non-developers choose simple human timelines over heavy analytics suites.
 - [TrueTraffic vs Bitly](https://truetraffic.damisile.name.ng/vs/bitly): Seeing what happens after the click, not just redirect counts.
+- [TrueTraffic vs Better Stack](https://truetraffic.damisile.name.ng/vs/better-stack): Uptime checks combined with real human visitor alerts and smart links.
 - [Remote MCP Server](https://truetraffic.damisile.name.ng/mcp): Setup guide and full list of 8 live AI agent tools.
 - [AI Crawler Tracking (AEO/GEO)](https://truetraffic.damisile.name.ng/ai-crawler-tracking): Silent logging for AI search bots with zero alert noise.
 - [Create Account](https://truetraffic.damisile.name.ng/signup): Free workspace signup with Google OAuth or email/password.

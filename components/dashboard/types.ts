@@ -97,7 +97,7 @@ export interface WorkspaceSettingsDto {
   quietHoursEnd: number | null;
   timezone: string;
   digestEnabled: boolean;
-  plan: "free" | "pro";
+  plan: "free" | "creator" | "pro" | "agency";
 }
 
 export const SLUG_REGEX = /^[a-z0-9][a-z0-9_-]*$/;
