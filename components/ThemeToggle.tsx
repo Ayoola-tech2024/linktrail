@@ -15,7 +15,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label="Toggle color theme"
       title="Toggle color theme"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/12 bg-white text-slate-700 transition-all hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#374151] transition-colors hover:bg-[#F2F0EC] hover:text-[#111827] dark:border-white/10 dark:bg-[#13161B] dark:text-[#D1D5DB] dark:hover:bg-white/10 dark:hover:text-white"
     >
       {/* Sun icon shown in dark mode */}
       <svg

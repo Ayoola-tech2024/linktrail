@@ -45,7 +45,7 @@ export function TrueTrafficLogo({
         <circle cx="82" cy="20" r="6.5" fill="#2DD4BF" />
       </svg>
       {showWordmark && (
-        <span className="text-[1.0625rem] font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+        <span className="font-display text-[1.125rem] font-semibold tracking-[-0.02em] text-[#111827] dark:text-white">
           TrueTraffic
         </span>
       )}

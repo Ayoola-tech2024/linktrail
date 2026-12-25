@@ -11,189 +11,120 @@ interface TimelineStep {
 
 interface ChannelScenario {
   id: string;
-  channel: string;
-  shortLink: string;
-  location: string;
-  device: string;
-  referrer: string;
-  utm?: string;
-  scoreLabel: string;
-  scoreTone: "human" | "muted";
-  alertNote: string;
+  tab: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  tone: "human" | "muted";
+  footerNote: string;
   steps: TimelineStep[];
 }
 
 const SCENARIOS: ChannelScenario[] = [
   {
-    id: "linkedin",
-    channel: "LinkedIn Bio",
-    shortLink: "truetraffic.damisile.name.ng/r/li",
-    location: "London, UK",
-    device: "Desktop · Chrome",
-    referrer: "linkedin.com",
-    utm: "utm_source=linkedin",
-    scoreLabel: "Human Score 91/100",
-    scoreTone: "human",
-    alertNote: "Telegram alert sent on download_cv",
+    id: "store",
+    tab: "Store",
+    title: "Lagos, Nigeria · iPhone",
+    subtitle: "Came from Instagram bio (/r/ig-drop)",
+    badge: "Real person",
+    tone: "human",
+    footerNote: "Telegram alert sent when they started checkout",
     steps: [
       {
-        time: "14:02:11",
-        label: "Clicked LinkedIn Smart Link (/r/li)",
-        detail: "307 redirect → ?__pl=9f4a...8c21 · referrer: linkedin.com",
+        time: "7:12 pm",
+        label: "Tapped your Instagram link",
+        detail: "Opened the linen overshirt product page.",
       },
       {
-        time: "14:02:12",
-        label: "Landed on /portfolio",
-        detail: "Session stitched · URL cleaned via replaceState",
+        time: "7:13 pm",
+        label: "Scrolled through most of the page",
+        detail: "Real phone touch and 1 minute 46 seconds reading.",
       },
       {
-        time: "14:03:04",
-        label: "Scrolled 75% down page",
-        detail: "human_verified · Active dwell time: 2m 14s",
-      },
-      {
-        time: "14:04:19",
-        label: "Triggered download_cv",
-        detail: "High-intent interaction · Notification dispatched",
+        time: "7:14 pm",
+        label: "Clicked Checkout",
+        detail: "Alert sent to your phone right away.",
         highlight: true,
       },
     ],
   },
   {
-    id: "github",
-    channel: "GitHub README",
-    shortLink: "truetraffic.damisile.name.ng/r/gh",
-    location: "San Francisco, US",
-    device: "Desktop · Firefox",
-    referrer: "github.com",
-    utm: "utm_medium=readme",
-    scoreLabel: "Human Score 94/100",
-    scoreTone: "human",
-    alertNote: "Telegram alert sent on contact_click",
+    id: "portfolio",
+    tab: "Portfolio",
+    title: "London, UK · Desktop",
+    subtitle: "Came from LinkedIn (/r/li)",
+    badge: "Real person",
+    tone: "human",
+    footerNote: "Telegram alert sent when they downloaded your CV",
     steps: [
       {
-        time: "09:18:03",
-        label: "Clicked GitHub Profile Link (/r/gh)",
-        detail: "307 redirect → ?__pl=3d19...a04e · utm_medium=readme",
+        time: "2:02 pm",
+        label: "Clicked your LinkedIn bio link",
+        detail: "Landed directly on your portfolio.",
       },
       {
-        time: "09:18:04",
-        label: "Landed on /projects/linktrail",
-        detail: "Preview bots filtered · Human session verified",
+        time: "2:03 pm",
+        label: "Read for 2 minutes 14 seconds",
+        detail: "Scrolled down to your case studies.",
       },
       {
-        time: "09:19:22",
-        label: "Navigated to /architecture",
-        detail: "SPA route change captured · Scrolled 100%",
-      },
-      {
-        time: "09:20:05",
-        label: "Triggered contact_click",
-        detail: "Active dwell 3m 02s · Notification dispatched",
+        time: "2:04 pm",
+        label: "Downloaded your CV",
+        detail: "You know a real person checked your work.",
         highlight: true,
       },
     ],
   },
   {
     id: "email",
-    channel: "Email Signature",
-    shortLink: "truetraffic.damisile.name.ng/r/cv",
-    location: "Lagos, NG",
-    device: "Mobile · Safari",
-    referrer: "Direct / Email",
-    utm: "ref=signature",
-    scoreLabel: "Human Score 86/100",
-    scoreTone: "human",
-    alertNote: "Alert sent on verified human signal",
+    tab: "Email",
+    title: "Bengaluru, India · Desktop",
+    subtitle: "Came from Google search",
+    badge: "Real person",
+    tone: "human",
+    footerNote: "Verified by real scroll and reading time",
     steps: [
       {
-        time: "16:41:09",
-        label: "Clicked Email Signature Link (/r/cv)",
-        detail: "No fragile 1x1 pixel · Deterministic click signal",
+        time: "9:25 am",
+        label: "Found your article on Google",
+        detail: "No short link needed for direct site visits.",
       },
       {
-        time: "16:41:10",
-        label: "Landed on /resume",
-        detail: "Session stitched · Edge geo resolved",
+        time: "9:26 am",
+        label: "Read all the way to the bottom",
+        detail: "100% scroll depth in 1 minute 22 seconds.",
       },
       {
-        time: "16:41:58",
-        label: "Scrolled 50% down page",
-        detail: "human_verified · Active dwell time: 1m 08s",
-      },
-      {
-        time: "16:42:31",
-        label: "Triggered book_intro_call",
-        detail: "High-intent interaction · Notification dispatched",
-        highlight: true,
-      },
-    ],
-  },
-  {
-    id: "store",
-    channel: "Store / Affiliate",
-    shortLink: "truetraffic.damisile.name.ng/r/ig-drop",
-    location: "Lagos, NG",
-    device: "Mobile · Safari",
-    referrer: "instagram.com",
-    utm: "utm_source=ig_bio",
-    scoreLabel: "Human Score 89/100",
-    scoreTone: "human",
-    alertNote: "Telegram alert sent on checkout_start",
-    steps: [
-      {
-        time: "19:12:04",
-        label: "Clicked Instagram Bio / Affiliate Link (/r/ig-drop)",
-        detail: "307 redirect → ?__pl=7b2e...4f10 · utm_source=ig_bio",
-      },
-      {
-        time: "19:12:05",
-        label: "Landed on /products/linen-overshirt",
-        detail: "First-party /s.js · Zero input scraping",
-      },
-      {
-        time: "19:13:18",
-        label: "Scrolled 75% down product page",
-        detail: "human_verified · Active dwell time: 1m 46s",
-      },
-      {
-        time: "19:13:52",
-        label: "Triggered checkout_start",
-        detail: "High-intent buyer · Notification dispatched",
+        time: "9:27 am",
+        label: "Opened your contact page",
+        detail: "Logged cleanly in one single story.",
         highlight: true,
       },
     ],
   },
   {
     id: "crawler",
-    channel: "AI Crawler (Muted)",
-    shortLink: "damisile.name.ng/blog/*",
-    location: "DeKalb, US (Datacenter)",
-    device: "Bot · AI Indexer",
-    referrer: "No referrer",
-    scoreLabel: "Muted · AEO Logged",
-    scoreTone: "muted",
-    alertNote: "0 Telegram buzzes sent",
+    tab: "Bots",
+    title: "DeKalb, US · Datacenter",
+    subtitle: "Meta AI crawler sweeping your blog",
+    badge: "Silenced",
+    tone: "muted",
+    footerNote: "Zero phone alerts sent",
     steps: [
       {
-        time: "06:41:02",
-        label: "Meta-ExternalAgent swept /blog",
-        detail: "Matched AI crawler UA + datacenter ASN · Logged to crawler_events",
+        time: "6:41 am",
+        label: "Meta-ExternalAgent opened your blog",
+        detail: "Recognized as an automated AI crawler.",
       },
       {
-        time: "06:42:18",
-        label: "Meta-ExternalAgent hit 9 blog posts",
-        detail: "No scroll, no pointermove, stateless session UUIDs",
+        time: "6:43 am",
+        label: "Checked 9 posts in a few minutes",
+        detail: "Zero scrolling, zero mouse movement.",
       },
       {
-        time: "06:44:09",
-        label: "GPTBot crawled /case-studies",
-        detail: "Classified as ai_crawler · Silently tracked for AEO visibility",
-      },
-      {
-        time: "06:44:10",
-        label: "Phone stayed completely silent",
-        detail: "Stored in AI Crawlers / AEO tab with zero alert noise",
+        time: "6:44 am",
+        label: "Saved quietly to your AI log",
+        detail: "Good for search indexing. Kept out of your real feed.",
         highlight: true,
       },
     ],
@@ -201,136 +132,111 @@ const SCENARIOS: ChannelScenario[] = [
 ];
 
 export function SessionPreview() {
-  const [activeId, setActiveId] = useState<string>("linkedin");
+  const [activeId, setActiveId] = useState<string>("store");
   const active = SCENARIOS.find((s) => s.id === activeId) ?? SCENARIOS[0];
-  const isMuted = active.scoreTone === "muted";
+  const isMuted = active.tone === "muted";
 
   return (
-    <div
-      id="timeline"
-      className="rounded-2xl border border-slate-900/10 bg-white p-5 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.12)] transition-colors sm:p-6 dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-[0_16px_44px_-16px_rgba(0,0,0,0.6)]"
-    >
-      <div className="flex flex-col gap-3 border-b border-slate-900/8 pb-4 dark:border-slate-800">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <div id="timeline" className="mx-auto max-w-3xl">
+      <div className="mb-5 flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
+        {SCENARIOS.map((scenario) => {
+          const isSelected = scenario.id === active.id;
+          return (
+            <button
+              key={scenario.id}
+              type="button"
+              onClick={() => setActiveId(scenario.id)}
+              className={`rounded-full px-3 py-1.5 text-[13px] font-medium transition-all sm:px-4 sm:text-sm ${
+                isSelected
+                  ? "bg-[#111827] text-white dark:bg-white dark:text-[#0B0D10]"
+                  : "text-[#4B5563] hover:bg-black/[0.04] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:bg-white/[0.06] dark:hover:text-white"
+              }`}
+            >
+              {scenario.tab}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="overflow-hidden rounded-3xl border border-black/8 bg-white p-6 shadow-[0_30px_80px_-36px_rgba(17,24,39,0.18)] sm:p-9 dark:border-white/10 dark:bg-[#13161B] dark:shadow-[0_32px_80px_-30px_rgba(0,0,0,0.65)]">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/6 pb-6 dark:border-white/8">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {isMuted ? "Silent AI Crawler Log" : "Stitched Session Timeline"}
+            <p className="font-display text-xl font-semibold tracking-tight text-[#111827] dark:text-white">
+              {active.title}
             </p>
-            <p className="mt-0.5 font-mono text-xs text-teal-700 dark:text-teal-400">
-              {active.shortLink}
+            <p className="mt-1 text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+              {active.subtitle}
             </p>
           </div>
           <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
               isMuted
-                ? "bg-amber-50 text-amber-800 ring-1 ring-amber-600/20 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-500/30"
-                : "bg-teal-50 text-teal-800 ring-1 ring-teal-600/20 dark:bg-teal-950/60 dark:text-teal-300 dark:ring-teal-500/30"
+                ? "bg-amber-50 text-amber-800 dark:bg-amber-500/12 dark:text-amber-300"
+                : "bg-teal-50 text-[#0F766E] dark:bg-teal-500/12 dark:text-teal-300"
             }`}
           >
-            {active.scoreLabel}
+            {active.badge}
           </span>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Channel examples"
-          className="flex flex-wrap gap-1 rounded-lg border border-slate-900/10 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950"
-        >
-          {SCENARIOS.map((scenario) => {
-            const isSelected = scenario.id === active.id;
-            return (
-              <button
-                key={scenario.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveId(scenario.id)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-all ${
-                  isSelected
-                    ? "bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-slate-50"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-                }`}
-              >
-                {scenario.channel}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px]">
-        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-          ref: {active.referrer}
-        </span>
-        {active.utm && (
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            {active.utm}
-          </span>
-        )}
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>
-          {active.location} · {active.device}
-        </span>
-        <span
-          className={`font-mono ${
-            isMuted
-              ? "text-amber-700 dark:text-amber-400"
-              : "text-teal-700 dark:text-teal-400"
-          }`}
-        >
-          {active.alertNote}
-        </span>
-      </div>
-
-      <ol className="mt-5 space-y-4">
-        {active.steps.map((step, idx) => (
-          <li
-            key={`${active.id}-${step.time}`}
-            style={{ animationDelay: `${idx * 70}ms` }}
-            className="animate-step-in relative flex gap-3.5"
-          >
-            {idx < active.steps.length - 1 && (
+        <ol className="mt-7 space-y-6">
+          {active.steps.map((step, idx) => (
+            <li
+              key={`${active.id}-${step.time}`}
+              style={{ animationDelay: `${idx * 65}ms` }}
+              className="animate-step-in relative flex gap-4"
+            >
+              {idx < active.steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[5px] top-5 h-[calc(100%+12px)] w-px bg-black/8 dark:bg-white/10"
+                />
+              )}
               <span
                 aria-hidden="true"
-                className="absolute left-[7px] top-5 h-[calc(100%+4px)] w-px bg-slate-200 dark:bg-slate-700/80"
+                className={`mt-2 h-[11px] w-[11px] shrink-0 rounded-full ${
+                  step.highlight
+                    ? isMuted
+                      ? "bg-amber-500"
+                      : "bg-[#0F766E] dark:bg-teal-400"
+                    : "bg-[#D1D5DB] dark:bg-white/25"
+                }`}
               />
-            )}
-            <span
-              aria-hidden="true"
-              className={`mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 transition-colors ${
-                step.highlight
-                  ? isMuted
-                    ? "border-amber-600 bg-amber-500 dark:border-amber-400 dark:bg-amber-400"
-                    : "border-teal-600 bg-teal-500 dark:border-teal-400 dark:bg-teal-400"
-                  : "border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-900"
-              }`}
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p
-                  className={`text-sm font-medium ${
-                    step.highlight
-                      ? isMuted
-                        ? "text-amber-800 dark:text-amber-300"
-                        : "text-teal-800 dark:text-teal-300"
-                      : "text-slate-900 dark:text-slate-100"
-                  }`}
-                >
-                  {step.label}
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p
+                    className={`text-[15px] font-semibold ${
+                      step.highlight
+                        ? isMuted
+                          ? "text-amber-800 dark:text-amber-300"
+                          : "text-[#0F766E] dark:text-teal-300"
+                        : "text-[#111827] dark:text-white"
+                    }`}
+                  >
+                    {step.label}
+                  </p>
+                  <span className="text-xs text-[#9CA3AF] dark:text-[#6B7280]">
+                    {step.time}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">
+                  {step.detail}
                 </p>
-                <span className="font-mono text-xs text-slate-400 dark:text-slate-500">
-                  {step.time}
-                </span>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                {step.detail}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ol>
+
+        <p
+          className={`mt-7 border-t border-black/6 pt-5 text-sm font-medium dark:border-white/8 ${
+            isMuted
+              ? "text-amber-700 dark:text-amber-300"
+              : "text-[#0F766E] dark:text-teal-300"
+          }`}
+        >
+          {active.footerNote}
+        </p>
+      </div>
     </div>
   );
 }
