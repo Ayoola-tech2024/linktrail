@@ -48,4 +48,4 @@ Streamable HTTP JSON-RPC 2.0 endpoint (`2024-11-05`) with Bearer API key auth (`
 - [Terms of Service](https://truetraffic.damisile.name.ng/terms): Usage terms for TrueTraffic workspaces and APIs.
 - [Full Technical Specification](https://truetraffic.damisile.name.ng/llms-full.txt): Complete architecture, 8-tool MCP reference, verification proof, and FAQ.
 - [MCP API Endpoint](https://truetraffic.damisile.name.ng/api/mcp): Live Streamable HTTP JSON-RPC 2.0 discovery and tool endpoint.
-- [GitHub Repository](https://github.com/Ayoola-tech2024/linktrail): Open-source Next.js + Neon PostgreSQL codebase and `@truetraffic/sdk`.
+- [GitHub Repository](https://github.com/Ayoola-tech2024/trueTraffic): Open-source Next.js + Neon PostgreSQL codebase and `@truetraffic/sdk`.

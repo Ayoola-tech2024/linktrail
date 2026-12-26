@@ -138,4 +138,4 @@ Located in `packages/sdk`:
 - [Terms of Service](https://truetraffic.damisile.name.ng/terms): Terms governing TrueTraffic usage.
 - [Concise LLM Index](https://truetraffic.damisile.name.ng/llms.txt): Scannable summary for AI assistants.
 - [MCP API Endpoint](https://truetraffic.damisile.name.ng/api/mcp): Live Streamable HTTP JSON-RPC 2.0 endpoint.
-- [GitHub Repository](https://github.com/Ayoola-tech2024/linktrail): Source code and `@truetraffic/sdk`.
+- [GitHub Repository](https://github.com/Ayoola-tech2024/trueTraffic): Source code and `@truetraffic/sdk`.

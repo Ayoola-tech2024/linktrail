@@ -6,7 +6,7 @@ import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome";
 import { PricingSection, type MarketingPlan } from "@/components/PricingSection";
 import { SessionPreview } from "@/components/SessionPreview";
 
-const GITHUB_URL = "https://github.com/Ayoola-tech2024/linktrail";
+const GITHUB_URL = "https://github.com/Ayoola-tech2024/trueTraffic";
 const APP_DOMAIN = "truetraffic.damisile.name.ng";
 const APP_URL = `https://${APP_DOMAIN}`;
 

@@ -161,12 +161,12 @@ export default function TermsPage() {
               TrueTraffic after updates take effect constitutes acceptance of the
               revised Terms. Questions may be directed to{" "}
               <a
-                href="https://github.com/Ayoola-tech2024/linktrail"
+                href="https://github.com/Ayoola-tech2024/trueTraffic"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
               >
-                github.com/Ayoola-tech2024/linktrail
+                github.com/Ayoola-tech2024/trueTraffic
               </a>
               .
             </p>
