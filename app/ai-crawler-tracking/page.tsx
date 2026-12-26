@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "TrueTraffic AI Crawler Tracking and Silent AEO Logging",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "AI Crawler Tracking & Bot-Free Human Analytics",
     description:
       "Keep real human timelines clean while logging OAI-SearchBot, ClaudeBot, PerplexityBot, and meta-webindexer silently.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
 };
 

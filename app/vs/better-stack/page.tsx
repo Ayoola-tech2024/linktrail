@@ -11,6 +11,30 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${APP_URL}/vs/better-stack`,
   },
+  openGraph: {
+    title: "TrueTraffic vs Better Stack",
+    description:
+      "Compare TrueTraffic and Better Stack for uptime checks, real human visitor alerts, smart links, and silent AI crawler tracking.",
+    url: `${APP_URL}/vs/better-stack`,
+    siteName: "TrueTraffic",
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png?v=2",
+        width: 1200,
+        height: 630,
+        alt: "TrueTraffic vs Better Stack comparison",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TrueTraffic vs Better Stack",
+    description:
+      "Uptime checks combined with real human visitor timelines and quiet bot filtering.",
+    images: ["/og-image.png?v=2"],
+  },
 };
 
 export default function VsBetterStackPage() {

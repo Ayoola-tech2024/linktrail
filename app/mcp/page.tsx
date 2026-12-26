@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "TrueTraffic Remote MCP Server with 8 Live Analytics Tools",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Remote MCP Server for Link & Traffic Analytics",
     description:
       "Connect Claude Desktop, Claude Code, Cursor, or Windsurf to TrueTraffic using 8 live MCP tools over Streamable HTTP.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
 };
 

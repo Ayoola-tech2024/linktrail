@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "TrueTraffic vs PostHog comparison",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "TrueTraffic vs PostHog: Which Tracker Fits Your Site?",
     description:
       "When to pick PostHog's full product analytics suite vs TrueTraffic's ~3.4 KB smart link attribution, 0-100 Human Score, and silent AI crawler logs.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
 };
 

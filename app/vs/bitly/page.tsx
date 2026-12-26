@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "TrueTraffic vs Bitly comparison",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "TrueTraffic vs Bitly: Clicks Only or Full Human Timelines?",
     description:
       "When to pick Bitly for enterprise short links and QR codes vs TrueTraffic for post-click attribution, bot filtering, and AI crawler tracking.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
 };
 
