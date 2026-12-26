@@ -127,9 +127,11 @@ Located in `packages/sdk`:
 - **Can I self-host TrueTraffic?** Yes. TrueTraffic is open source (Next.js App Router, TypeScript, Tailwind CSS, Neon PostgreSQL) with a 1-click Vercel deploy option.
 
 ## Page Directory
-- [Home](https://truetraffic.damisile.name.ng/): Product overview, interactive timeline preview, pricing, and setup snippets.
+- [Home](https://truetraffic.damisile.name.ng/): Product overview ("See who clicked, and what they did next"), interactive timeline preview, pricing, and setup snippets.
+- [AI Visibility Checker](https://truetraffic.damisile.name.ng/ai-visibility): Free 0-100 AEO/GEO readiness check for any domain.
 - [TrueTraffic vs PostHog](https://truetraffic.damisile.name.ng/vs/posthog): Comparison against heavy product analytics suites.
 - [TrueTraffic vs Bitly](https://truetraffic.damisile.name.ng/vs/bitly): Comparison against redirect-only link shorteners.
+- [TrueTraffic vs Better Stack](https://truetraffic.damisile.name.ng/vs/better-stack): Uptime checks combined with real human visitor alerts and smart links.
 - [Remote MCP Server](https://truetraffic.damisile.name.ng/mcp): Guide to connecting Cursor, Claude Desktop, and Windsurf to the 8 live MCP tools.
 - [AI Crawler Tracking (AEO/GEO)](https://truetraffic.damisile.name.ng/ai-crawler-tracking): How TrueTraffic separates AI crawler sweeps from real human visits.
 - [Create Account](https://truetraffic.damisile.name.ng/signup): Free workspace signup.
@@ -138,4 +140,5 @@ Located in `packages/sdk`:
 - [Terms of Service](https://truetraffic.damisile.name.ng/terms): Terms governing TrueTraffic usage.
 - [Concise LLM Index](https://truetraffic.damisile.name.ng/llms.txt): Scannable summary for AI assistants.
 - [MCP API Endpoint](https://truetraffic.damisile.name.ng/api/mcp): Live Streamable HTTP JSON-RPC 2.0 endpoint.
+- [npm SDK (`@truetraffic/sdk`)](https://www.npmjs.com/package/@truetraffic/sdk): Published v0.1.0 TypeScript helper and Next.js proxy.
 - [GitHub Repository](https://github.com/Ayoola-tech2024/trueTraffic): Source code and `@truetraffic/sdk`.

@@ -36,10 +36,57 @@ export const metadata: Metadata = {
   },
 };
 
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: APP_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "AI Visibility Checker",
+          item: PAGE_URL,
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What does the AI Visibility Checker test?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "It checks seven signals used by AI search engines: HTTP reachability, robots.txt, whether major AI crawlers are allowed, sitemap.xml, llms.txt, JSON-LD structured data, and canonical plus Open Graph tags.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Is the AI Visibility Checker free?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. You can check any public domain free with no account required. If you want ongoing tracking of when AI crawlers actually visit your pages, sign up for a free TrueTraffic Starter workspace.",
+          },
+        },
+      ],
+    },
+  ],
+};
+
 export default function AiVisibilityLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
+      {children}
+    </>
+  );
 }

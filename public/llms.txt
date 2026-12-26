@@ -1,16 +1,16 @@
 # TrueTraffic
 
-> TrueTraffic is a smart link router and privacy-safe analytics tool that connects link clicks to real human on-page behavior in a plain-English timeline, while silently logging AI crawlers and bots so your alerts stay quiet.
+> TrueTraffic: See who clicked, and what they did next. Link shorteners stop at the click and bots pad your numbers. TrueTraffic filters out fake traffic, shows how far real people read and what they clicked, pings your phone only when it matters, and silently logs AI crawlers.
 
 Built for both non-developers (store owners, affiliate marketers, creators, freelancers) and developers or AI builders who want clean data, simple setup, and a remote MCP server.
 
 ## What TrueTraffic Does
-- **Smart Links (`/r/[slug]`):** Branded short links that capture traffic source, edge country/city, and device type, classify preview bots and AI crawlers, and redirect via HTTP 307 with an ephemeral `?__pl=<session_id>` parameter.
+- **Smart Links (`/r/[slug]`):** Branded short links with downloadable QR codes (PNG and SVG), optional expiry dates, and human click caps. Captures traffic source, edge country/city, and device type, classifies preview bots and AI crawlers, and redirects via HTTP 307 with an ephemeral `?__pl=<session_id>` parameter.
 - **Lightweight Embed Script (`/s.js`, `~3.4 KB gzipped / 12.2 KB raw`):** Zero-dependency script (`public/t.js`) for Shopify, Webflow, Carrd, WordPress, and Next.js. Tracks page views, SPA route changes, `human_verified` engagement (scroll, pointer, touch, keydown, or 3s visible dwell), scroll depth (25%, 50%, 75%, 100%), active dwell time, first-touch UTM/referrer attribution, and declarative `[data-pl-event]` clicks.
 - **0-100 Human Score & Plain-English Timelines:** Scores every session from 0 to 100 based on real engagement signals, stitches clicks and on-page behavior into chronological timelines, and sends instant Telegram or Discord alerts only for real human activity.
 - **Silent AI Crawler / AEO & GEO Logging (`crawler_events`):** Logs automated sweeps from AI crawlers and headless browsers (`Meta-ExternalAgent`, `meta-webindexer`, `GPTBot`, `ClaudeBot`, `PerplexityBot`, `HeadlessChrome`, `WebDriver`) in a separate muted table with zero false Telegram buzzes.
 - **Privacy-Safe & Ad-Blocker Resilient:** Uses neutral first-party routes (`/s.js`, `/ingest`, `/api/pulse`), never captures keystrokes or form inputs, and requires zero third-party cookies.
-- **Companion SDK (`@truetraffic/sdk` `v0.1.0`):** Includes `track()` for React/Vite/Vue/Svelte apps and the `withTrueTrafficRewrites` helper from `@truetraffic/sdk/next` for first-party Next.js proxying.
+- **Companion SDK (npm `@truetraffic/sdk` `v0.1.0`):** Published on npm. Includes `track()` for React/Vite/Vue/Svelte apps and the `withTrueTrafficRewrites` helper from `@truetraffic/sdk/next` for first-party Next.js proxying.
 
 ## Verified Live Metrics (Dec 19-21, 2026)
 - 52 human visitors and 275 human events (7-day window).
