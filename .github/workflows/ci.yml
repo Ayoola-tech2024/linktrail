@@ -23,3 +23,6 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+        env:
+          NEON_AUTH_COOKIE_SECRET: ci-build-placeholder-not-a-real-secret-32chars
+          NEON_AUTH_BASE_URL: https://example.com/auth
