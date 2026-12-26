@@ -68,9 +68,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "TrueTraffic: See who clicked, and what they did next",
       },
     ],
@@ -80,7 +81,7 @@ export const metadata: Metadata = {
     title: "TrueTraffic: See who clicked, and what they did next",
     description:
       "Link shorteners stop at the click. TrueTraffic filters out bots, shows what real visitors did on your page, and alerts you only when it matters.",
-    images: ["/og-image.png"],
+    images: ["/og-image.png?v=2"],
   },
   verification: {
     google: "Iuh6HsXwskTeKqW3dD6VRjeTmsb9Wxc2k3q_4kolimQ",
