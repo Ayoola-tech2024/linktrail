@@ -19,21 +19,21 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     number: "01",
-    title: "Create a short link",
+    title: "Share a trackable link",
     description:
-      "Turn any page into a clean link with a built-in QR code, optional expiry date, or click limit.",
+      "Create a clean short link or QR code for Instagram, WhatsApp, email, ads, or your CV. Add an expiry date or click limit anytime.",
   },
   {
     number: "02",
-    title: "Paste one line on your site",
+    title: "Follow what happens next",
     description:
-      "Works on Shopify, WordPress, Webflow, Carrd, or Next.js. No cookies and no slowdown.",
+      "Paste one line on Shopify, WordPress, Webflow, Carrd, or Next.js. See how far visitors scroll, how long they stay, and what they tap.",
   },
   {
     number: "03",
-    title: "Hear only from real people",
+    title: "Get pinged only when it counts",
     description:
-      "Get Telegram or Discord alerts when someone actually reads or clicks, while bots stay quiet.",
+      "Telegram and Discord alerts fire for real human visits and key actions, while scrapers and AI crawlers stay muted.",
   },
 ];
 
@@ -41,22 +41,22 @@ const AUDIENCES = [
   {
     title: "Online stores",
     description:
-      "See which Instagram post, WhatsApp drop, or ad sent buyers who scrolled and started checkout.",
+      "Know whether that Instagram post, WhatsApp drop, or influencer shoutout sent real buyers who scrolled and hit Checkout.",
   },
   {
-    title: "Creators and affiliates",
+    title: "Affiliates and creators",
     description:
-      "Know which bio link actually works instead of trusting click totals padded by bots.",
+      "Prove which link actually keeps people reading instead of trusting click counts inflated by preview bots.",
   },
   {
-    title: "Founders and portfolios",
+    title: "Founders and job seekers",
     description:
-      "Get a tap on the shoulder when a real person reads your work or downloads your CV.",
+      "Know when a real recruiter, client, or founder opens your portfolio, reads your case studies, and downloads your CV.",
   },
   {
-    title: "Developers and AI tools",
+    title: "Marketers and builders",
     description:
-      "Connect Cursor, Claude, or Windsurf to create links and pull live stats in seconds.",
+      "See which AI engines crawl your pages for search, or pull live visitor timelines straight into Cursor and Claude.",
   },
 ];
 
@@ -172,7 +172,7 @@ const JSON_LD = {
       name: "TrueTraffic",
       publisher: { "@id": `${APP_URL}/#organization` },
       description:
-        "Short links, real visitor timelines, and quiet bot filtering. Know when a real person reads your page, not when a scraper passes through.",
+        "Link shorteners stop at the click and bots pad your numbers. TrueTraffic filters out fake traffic, shows what real visitors read and click, and pings your phone only when it matters.",
     },
     {
       "@type": "SoftwareApplication",
@@ -280,13 +280,14 @@ export default function Home() {
         {/* Hero */}
         <section className="px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="animate-fade-up text-balance text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.035em] text-[#111827] sm:text-6xl lg:text-[4.5rem] dark:text-white">
-              Know who actually clicked.
+            <h1 className="animate-fade-up text-balance text-[2.65rem] font-semibold leading-[1.06] tracking-[-0.035em] text-[#111827] sm:text-6xl lg:text-[4.25rem] dark:text-white">
+              See who clicked, and what they did next.
             </h1>
             <p className="animate-fade-up-delay-1 mx-auto mt-6 max-w-2xl text-balance text-lg leading-relaxed text-[#4B5563] sm:text-xl dark:text-[#9CA3AF]">
-              Short links, real visitor timelines, and quiet bot filtering. See
-              when a real person reads your page, not when a scraper passes
-              through.
+              Link shorteners stop at the click and bots pad your numbers.
+              TrueTraffic filters out fake traffic, shows how far real people
+              read and what they clicked, and pings your phone only when it
+              matters.
             </p>
             <div className="animate-fade-up-delay-2 mt-9 flex flex-wrap items-center justify-center gap-3.5">
               <Link
@@ -298,11 +299,11 @@ export default function Home() {
                 Start free
               </Link>
               <a
-                href="#how-it-works"
+                href="#timeline"
                 id="hero-demo-cta"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-black/12 bg-white px-7 text-[15px] font-medium text-[#111827] transition-colors hover:bg-[#F2F0EC] dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/8"
               >
-                See how it works
+                See a real visit
               </a>
             </div>
             <p className="animate-fade-up-delay-3 mt-5 text-sm text-[#6B7280] dark:text-[#6B7280]">
@@ -354,7 +355,8 @@ export default function Home() {
                 </div>
               </div>
               <p className="mt-10 text-sm text-[#9CA3AF] dark:text-[#6B7280]">
-                Measured during a live 7-day run on damisile.name.ng.
+                Measured during a real 7-day run on damisile.name.ng. Every bot
+                hit stayed silent.
               </p>
             </Reveal>
           </div>
@@ -366,12 +368,12 @@ export default function Home() {
             <Reveal>
               <div className="max-w-2xl">
                 <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#111827] sm:text-5xl sm:leading-[1.1] dark:text-white">
-                  Your phone only buzzes for real people.
+                  Real interest vs. wasted clicks.
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-lg dark:text-[#9CA3AF]">
-                  Bots and AI scrapers inflate normal charts and spam your
-                  notifications. We separate them automatically before an alert
-                  ever leaves the server.
+                  Normal trackers mix bots and buyers together. TrueTraffic
+                  separates them automatically so you know what is actually
+                  working.
                 </p>
               </div>
             </Reveal>
@@ -381,10 +383,10 @@ export default function Home() {
                 <div className="flex h-full flex-col justify-between rounded-3xl border border-black/8 bg-white p-8 sm:p-10 dark:border-white/10 dark:bg-[#13161B]">
                   <div>
                     <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-[#0F766E] dark:bg-teal-500/12 dark:text-teal-300">
-                      Alert sent to Telegram
+                      Real human · Alert sent
                     </span>
                     <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-[#111827] dark:text-white">
-                      Someone from London just read your page for 1m 42s.
+                      Someone from London read your page for 1m 42s.
                     </h3>
                     <p className="mt-3 text-base leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
                       Came from X, scrolled 75% of the way down, and clicked
@@ -401,14 +403,14 @@ export default function Home() {
                 <div className="flex h-full flex-col justify-between rounded-3xl bg-[#F2F0EC] p-8 sm:p-10 dark:bg-[#111419]">
                   <div>
                     <span className="inline-block rounded-full bg-amber-100/80 px-3 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
-                      Silenced automatically
+                      Bot · Silenced
                     </span>
                     <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-[#111827] dark:text-white">
                       Meta AI crawled 9 blog posts in five minutes.
                     </h3>
                     <p className="mt-3 text-base leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
-                      Tucked quietly into your AI Crawler log so you still know
-                      search engines are reading you, without waking your phone.
+                      Saved quietly in your AI Crawler log so you still see AI
+                      search indexing, without waking your phone.
                     </p>
                   </div>
                   <p className="mt-8 border-t border-black/8 pt-5 text-sm text-[#6B7280] dark:border-white/8 dark:text-[#9CA3AF]">
@@ -429,7 +431,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <h2 className="max-w-xl text-3xl font-semibold tracking-[-0.025em] text-[#111827] sm:text-5xl sm:leading-[1.1] dark:text-white">
-                Up and running in two minutes.
+                From click to action in three steps.
               </h2>
             </Reveal>
 
@@ -462,11 +464,11 @@ export default function Home() {
             <Reveal>
               <div className="max-w-2xl">
                 <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#111827] sm:text-5xl sm:leading-[1.1] dark:text-white">
-                  Simple for everyone. Ready for builders.
+                  Built for people who care if a click is real.
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-[#4B5563] sm:text-lg dark:text-[#9CA3AF]">
-                  Replaces the parts of Bitly, PostHog, and Better Stack you
-                  actually need, in one calm dashboard.
+                  Stop paying for fake reach or digging through heavy dashboards
+                  nobody wants to open.
                 </p>
               </div>
             </Reveal>
@@ -584,12 +586,12 @@ export default function Home() {
         <section className="px-5 pb-28 pt-10 sm:px-8 sm:pb-36">
           <Reveal>
             <div className="mx-auto max-w-4xl rounded-[2rem] bg-[#111827] px-6 py-16 text-center text-white sm:px-14 sm:py-20 dark:bg-[#13161B] dark:ring-1 dark:ring-white/10">
-              <h2 className="text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
-                Stop counting bots as visitors.
+              <h2 className="text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+                Stop guessing what happens after a click.
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-300 sm:text-lg">
-                Set up your first short link in under a minute and see who
-                actually shows up.
+              <p className="mx-auto mt-4 max-w-md text-balance text-base leading-relaxed text-neutral-300 sm:text-lg">
+                Start free, share one link or paste one line, and see real human
+                visits in minutes.
               </p>
               <div className="mt-9">
                 <Link

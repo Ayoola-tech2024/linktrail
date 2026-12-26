@@ -155,8 +155,8 @@ export function MarketingFooter() {
               <TrueTrafficLogo size={26} />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">
-              Short links, real visitor timelines, and quiet bot filtering for
-              people who want honest numbers.
+              See who clicked, what they did next, and keep bots out of your
+              numbers.
             </p>
             <p className="mt-4 text-xs text-[#9CA3AF] dark:text-[#6B7280]">
               {APP_DOMAIN}

@@ -27,11 +27,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://truetraffic.damisile.name.ng"),
   title: {
-    default: "TrueTraffic: Know who actually clicked",
+    default: "TrueTraffic: See who clicked, and what they did next",
     template: "%s | TrueTraffic",
   },
   description:
-    "Short links, real visitor timelines, and quiet bot filtering. Know when a real person reads your page, not when a scraper passes through.",
+    "Link shorteners stop at the click and bots pad your numbers. TrueTraffic filters out fake traffic, shows what real visitors read and click, and pings your phone only when it matters.",
   keywords: [
     "smart link tracker",
     "link analytics",
@@ -59,9 +59,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "TrueTraffic: Know who actually clicked",
+    title: "TrueTraffic: See who clicked, and what they did next",
     description:
-      "Short links, real visitor timelines, and quiet bot filtering. See where real people come from, how far they read, and ignore the bots.",
+      "Link shorteners stop at the click and bots pad your numbers. See real visitors, how far they read, what they clicked, and keep bots quiet.",
     url: "https://truetraffic.damisile.name.ng",
     siteName: "TrueTraffic",
     type: "website",
@@ -71,15 +71,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "TrueTraffic: Short links, real visitor timelines, and quiet bot filtering",
+        alt: "TrueTraffic: See who clicked, and what they did next",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TrueTraffic: Know who actually clicked",
+    title: "TrueTraffic: See who clicked, and what they did next",
     description:
-      "Short links stop at the click. TrueTraffic shows you who is real, how long they stayed, and silences the bots.",
+      "Link shorteners stop at the click. TrueTraffic filters out bots, shows what real visitors did on your page, and alerts you only when it matters.",
     images: ["/og-image.png"],
   },
   verification: {
