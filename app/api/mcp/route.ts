@@ -302,26 +302,6 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const auth = await authenticateApiKey(request);
-  if (!auth) {
-    return jsonRpcError(
-      null,
-      -32001,
-      "Unauthorized. Provide a valid TrueTraffic API key in 'Authorization: Bearer lt_live_...'.",
-      401
-    );
-  }
-
-  const keyRl = checkRateLimit(`mcp-key:${auth.keyId}`, 60, 60_000);
-  if (!keyRl.allowed) {
-    return jsonRpcError(
-      null,
-      -32000,
-      "Rate limit exceeded for this API key. Maximum 60 requests per minute.",
-      429
-    );
-  }
-
   const appOrigin = getAppOrigin(request);
 
   let body: JsonRpcRequest;
@@ -339,7 +319,8 @@ export async function POST(request: NextRequest) {
     return jsonRpcError(id, -32600, "Invalid Request: missing method", 400);
   }
 
-  // Notifications have no id and require 202 Accepted / empty body
+  // Allow unauthenticated MCP discovery (handshake, ping, notifications, tool schemas)
+  // so directories like Glama can inspect tools cleanly. All tools/call requests still require an API key.
   if (method.startsWith("notifications/")) {
     return new NextResponse(null, { status: 202, headers: CORS_HEADERS });
   }
@@ -363,6 +344,26 @@ export async function POST(request: NextRequest) {
   }
 
   if (method === "tools/call") {
+    const auth = await authenticateApiKey(request);
+    if (!auth) {
+      return jsonRpcError(
+        id,
+        -32001,
+        "Unauthorized. Provide a valid TrueTraffic API key in 'Authorization: Bearer lt_live_...'.",
+        401
+      );
+    }
+
+    const keyRl = checkRateLimit(`mcp-key:${auth.keyId}`, 60, 60_000);
+    if (!keyRl.allowed) {
+      return jsonRpcError(
+        id,
+        -32000,
+        "Rate limit exceeded for this API key. Maximum 60 requests per minute.",
+        429
+      );
+    }
+
     const toolName = String(params.name ?? "");
     const args =
       params.arguments && typeof params.arguments === "object"
